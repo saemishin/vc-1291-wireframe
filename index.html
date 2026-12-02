@@ -559,9 +559,11 @@ select.sf-Input { padding-right:var(--spacing08); }
 @keyframes reservation-spin { to { transform:rotate(360deg); } }
 
 /* E1–S17: existing service email footer reference */
-.email-footer { border-top:1px solid var(--neutral200); margin-top:var(--spacing30); padding-top:var(--spacing30); color:var(--neutral400); text-align:right; font-size:11px; line-height:1.7; overflow-wrap:anywhere; }
-.email-footer .email-copyright { font-weight:700; margin-bottom:var(--spacing04); }
-.email-footer a { color:var(--primary300); text-decoration:underline; }
+.email .sf-Table td { white-space:normal; overflow-wrap:anywhere; }
+.email-footer { margin-top:var(--spacing20); color:var(--neutral400); text-align:left; font-size:13px; font-weight:500; line-height:20px; overflow-wrap:anywhere; }
+.email-footer div + div { margin-top:2px; }
+.email-footer a { color:inherit; text-decoration:none; }
+.email-footer a:hover,.email-footer a:focus-visible { text-decoration:underline; }
 .email-footer p { margin:var(--spacing08) 0 0; }
 
 /* Bulk failures are subordinate to the result summary. */
@@ -1336,7 +1338,7 @@ window.WF_DATA = {
         "대상 구성원은 결과 확정 시점의 실제 이름·사번을 표시한다. 예약 내용 표에는 성공·실패 모두 예약 항목과 목표값만 표시한다.",
         "적용 실패 시 이번 예약으로 어떤 정보도 추가 수정하지 않고 다른 범위의 처리 결과는 되돌리지 않는다. 실패 원인·후속 조치 레이블 없이 원인에 맞는 설명 한 문단만 표시한다.",
         "일시적인 시스템 오류만 최초 실행 포함 총 3회 시도한 뒤 실패로 확정한다. 중간 재시도에는 이메일을 발송하지 않고 최종 결과 확정 후 한 번만 안내한다.",
-        "값이 없으면 없음, 여러 값은 콤마로 구분해 모두 표시한다. 본문 끝에는 구분선과 우측 정렬 공통 푸터를 표시하며 저작권 연도는 서비스 공통 기준을 따른다.",
+        "값이 없으면 없음, 여러 값은 콤마로 구분해 모두 표시한다. 긴 목표값은 셀 안에서 줄바꿈해 전체를 표시한다. 본문 끝에는 세 줄의 공통 푸터를 왼쪽 정렬한다.",
         "이메일 제목에 [Shopl] 접두사를 붙이지 않는다. 성공은 `vc_1291_40`, 실패는 `vc_1291_44`를 제목과 상단 문장에 함께 사용한다.",
         "예약자 이메일 등록 여부·유효성은 예약 생성 조건이 아니다. 발송 시점의 최신 계정 이메일을 사용하고 메일 발송 실패는 확정된 예약 적용 결과를 되돌리지 않는다."
       ]
@@ -1538,11 +1540,20 @@ if(reserved){if(existing)body+=`<div class="sf-Callout warning reset-existing-wa
 return modal(t('resetTitle'),body,reservationViewButton(state.resetScope,true)+registrationExitButton('취소','data-action="cancel-dialog"')+reservationButton('확인',`data-action="submit-reset" ${reserved&&(!state.date[key]||registrationPending())?'disabled':''}`,true,reserved&&registrationPending()),false,false).replace('class="sf-Modal"','class="sf-Modal reset-confirm"');}
 function bulkConflict(){return bulkSaveDialog(true);}
 function statusScreen(){if(state.status==='complete')return `<div class="edit-shell"><div class="edit-heading">구성원 관리</div><div class="edit-main"><div class="sf-Card">${table(['이름','사번','직무'],[['김민지','A-1024','매장직']])}</div><div class="status-toast" role="status"><span class="success-check">${shoplIcon('Check')}</span>${h(t('registered'))}</div></div></div>`;const old=state.requestError;const toast=state.status==='network'?t('registerError'):state.status==='permission'?t('permissionError'):state.status==='race'?t('raceError'):'';state.requestError='';if(!state.date.status&&!state.dateInput.status)state.date.status='2026-11-20';let result=scheduleDialog('status',state.status==='race');if(state.status==='permission')result=result.replace('data-action="submit"','disabled data-action="submit"');if(toast)result=result.replace('class="mock-backdrop"','class="mock-backdrop has-status-toast"').replace(/<\/div>$/,`<div class="status-toast preview-error-toast" role="alert"><span class="error-mark" aria-hidden="true">!</span>${h(toast)}</div></div>`);state.requestError=old;return result;}
-function emailFooter(fallback=false){return `<footer class="email-footer"><div class="email-copyright">Copyright © 2025. Shopl &amp; Company, Inc. All rights reserved.</div><div>샤플앤컴퍼니 <a href="mailto:support@shoplworks.com">support@shoplworks.com</a></div><div>서울특별시 강남구 도곡로 111 미진빌딩 8층</div>${fallback?`<p class="fallback-footer">${h(t('fallbackDetail'))}</p>`:''}</footer>`;}
+function emailFooter(fallback=false){return `<footer class="email-footer"><div>Copyright Shopl &amp; Company, Inc. All rights reserved.</div><div>샤플앤컴퍼니 · 문의 <a href="mailto:support@shoplworks.com">support@shoplworks.com</a></div><div>서울특별시 강남구 도곡로 111 미진빌딩 8층</div>${fallback?`<p class="fallback-footer">${h(t('fallbackDetail'))}</p>`:''}</footer>`;}
 function emailFrame(subject,body,fallback=false){if(fallback){subject='구성원 정보 수정 예약의 처리 결과를 안내드립니다.';}return `<div class="mail-client"><div class="mail-subject">${h(subject)}</div><div class="mail-pad"><article class="email"><div class="email-brand">shopl</div>${body}${emailFooter(fallback)}</article></div></div>`;}
 function commonInfo(result,bulk=false){const entries=[[t('creator'),'김서연'],[t('createdDate'),'2026.11.12'],[t('dateLabel'),'2026.11.20'],[t('result'),result],[t('processedAt'),'2026.11.20 00:03']];return `<dl>${entries.filter(([k])=>!bulk||k!==t('result')).map(([k,v])=>`<dt>${h(k)}</dt><dd${k===t('result')?' class="result-emphasis"':''}>${h(v)}</dd>`).join('')}</dl>`;}
 function modificationTable(rows){return `<span class="section-label">${h(t('reservedChanges'))}</span>${reservationValueTable(rows)}`;}
-function individualEmail(kind='applied',fallback=false){const fail=kind==='failed';const result=t(fail?'failed':'applied');const rows=fail&&state.failure==='duplicate'?[['이메일','minji@example.com','minji.new@example.com']]:fail&&state.failure==='target'?[['고정 근무지','강남점','역삼점']]:[['직무','매장직','점장']];const detail=fail?t(state.failure+'Detail'):'';let body=`<h2>${h(t(fail?'individualFailureHeading':'individualSuccessHeading'))}</h2>${commonInfo(result)}${person()}${modificationTable(rows)}${detail?`<p class="detail">${h(detail)}</p>`:''}`;return emailFrame(t(fail?'individualFailureHeading':'individualSuccessHeading'),body,fallback);}
+function individualEmail(kind = 'applied', fallback = false) {
+  const failed = kind === 'failed';
+  const rows = failed && state.failure === 'target'
+    ? [['소속 그룹', '강남1팀', '강남2팀'], ['리더 권한', '없음', '강남2팀']]
+    : [['이메일', 'kim@shopl.com', 'kim.shopl@shopl.com'], ['직무/직급', '사원', '대리']];
+  const heading = t(failed ? 'individualFailureHeading' : 'individualSuccessHeading');
+  const detail = failed ? `<p class="detail">${h(t(state.failure + 'Detail'))}</p>` : '';
+  const body = `<h2>${h(heading)}</h2>${commonInfo(t(failed ? 'failed' : 'applied'))}${person('김샤플', '1024')}${modificationTable(rows)}${detail}`;
+  return emailFrame(heading, body, fallback);
+}
 function bulkEmail(fallback=false){
 const samples={partial:{total:10,applied:7,partial:2,failed:1,names:[['김샤플 (1024)',['직무','이메일','담당 근무지'],['그룹']],['이샤플 (1025)',['담당 근무지'],['직무','직급']],['박샤플 (1026)',['직무','이메일','담당 근무지'],[]]]},success:{total:10,applied:10,partial:0,failed:0,names:[]},failed:{total:3,applied:0,partial:0,failed:3,names:[['김샤플 (1024)',['직무','이메일','담당 근무지']],['이샤플 (1025)',['담당 근무지']],['박샤플 (1026)',['직무','직급']]]}};
 const sample=samples[fallback?({bulk:'partial',bulkFailed:'failed',bulkSuccess:'success'}[state.fallback]||'partial'):state.bulk];
@@ -1555,7 +1566,7 @@ function controls(id){
 const listControls=['S12','S14','S18'].includes(id)?selectControl('listSampleSize','검토할 목록 개수',[['small','기존 예시'],['20','20개'],['21','21개'],['41','41개']]):'';if(id==='S14')return listControls;if(id==='S16')return selectControl('cancelPreview','검토할 요청 상태',[['success','정상 처리'],['pending','취소 요청 중'],['executing','실행 중'],['completed','처리 완료'],['cancelled','이미 취소'],['replaced','새 예약으로 교체'],['network','통신 오류'],['permission','현재 권한 없음']]);if(id==='S15'&&isConfirmationDetail())return '<p>확인창에서 연 상세는 조회 전용이며 닫기만 제공합니다.</p>';if(id==='S17')return selectControl('immediatePreview','저장 요청 상태',[
   ['success','정상 처리'],['pending','저장 요청 중'],['gone','취소 대상 0건'],
   ['replaced','새 예약으로 교체'],['executing','예약 실행 중'],['network','통신 오류'],['permission','권한 오류']
- ]);if(['S12','S18'].includes(id))return listControls+selectControl('cancelPreview','검토할 요청 상태',[['success','정상 처리'],['network','통신 오류'],['permission','현재 권한 없음']]);if(id==='E3')return selectControl('replacementMailMode','검토할 발송 유형',[['single','단건'],['bulk','일괄 · 수신자별 묶음']]);if(id==='E4')return selectControl('cancelEmailCase','검토할 취소 케이스',[['standalone','단독 취소'],['single','즉시 수정 · 단건'],['bulk','즉시 수정 · 일괄']]);if(id==='S5')return selectControl('bulkPageKind','기존 일괄 수정 페이지',bulkPageKinds)+`<label><input type="checkbox" data-control="bulkUploadReady" ${state.bulkUploadReady?'checked':''}> 파일 적용·검증 완료 예시</label><label><input type="checkbox" data-control="bulkCollision" ${state.bulkCollision?'checked':''}> 같은 범위에 기존 예약이 있는 예시</label><label><input type="checkbox" data-control="bulkNoChanges" ${state.bulkNoChanges?'checked':''}> 실제 변경 0건 예시</label>`;if(['S1','S2','S3','S4'].includes(id))return `<label><input type="checkbox" data-control="individualCollision" ${state.individualCollision?'checked':''}> 같은 범위에 기존 예약이 있는 예시</label>`;if(id==='S6'||id==='S7')return selectControl('reservationScope','진입한 기존 수정 화면',scopeOptions);if(['S8','S9','S10'].includes(id))return selectControl('resetScope','초기화할 정보',[['fixed','고정근무지'],['assigned','담당근무지']])+(['S8','S9','S10'].includes(id)?selectControl('resetExistingKind','기존 예약에 담긴 내용 (비교 대상)',[['none','기존 예약 없음'],['reset','근무지 초기화'],['change','다른 근무지로 수정']]):'');if(id==='S11')return `<label><input type="checkbox" data-control="bulkCollision" ${state.bulkCollision?'checked':''}> 기존 예약이 있는 예시로 등록</label>`;if(id==='S13')return selectControl('status','검토할 상태',[['complete','예약 등록 완료'],['loading','예약 등록 중'],['network','통신 오류'],['permission','현재 권한 없음'],['race','비교 중인 기존 예약이 교체됨']]);if(id==='E1')return selectControl('individualResult','검토할 결과',[['applied','적용 완료'],['failed','적용 실패']])+(state.individualResult==='failed'?selectControl('failure','검토할 실패 원인',[['inactive','구성원 상태'],['duplicate','이메일·휴대폰 번호·사번 등 중복'],['target','그룹·근무지 사용 불가'],['settings','관련 고객사 설정'],['system','최종 시스템 오류']]):'');if(id==='E2')return selectControl('bulk','검토할 결과',[['partial','일부 실패 포함 · 10명'],['success','전원 적용 완료 · 10명'],['failed','전원 실패 · 3명']]);if(id==='E6')return selectControl('fallback','대체 수신 이메일',[['individualApplied','개별 적용 완료'],['individual','개별 실패 결과'],['bulkSuccess','일괄 전원 적용 완료'],['bulk','일괄 일부 실패 결과'],['bulkFailed','일괄 전원 실패 결과']]);return '';}
+ ]);if(['S12','S18'].includes(id))return listControls+selectControl('cancelPreview','검토할 요청 상태',[['success','정상 처리'],['network','통신 오류'],['permission','현재 권한 없음']]);if(id==='E3')return selectControl('replacementMailMode','검토할 발송 유형',[['single','단건'],['bulk','일괄 · 수신자별 묶음']]);if(id==='E4')return selectControl('cancelEmailCase','검토할 취소 케이스',[['standalone','단독 취소'],['single','즉시 수정 · 단건'],['bulk','즉시 수정 · 일괄']]);if(id==='S5')return selectControl('bulkPageKind','기존 일괄 수정 페이지',bulkPageKinds)+`<label><input type="checkbox" data-control="bulkUploadReady" ${state.bulkUploadReady?'checked':''}> 파일 적용·검증 완료 예시</label><label><input type="checkbox" data-control="bulkCollision" ${state.bulkCollision?'checked':''}> 같은 범위에 기존 예약이 있는 예시</label><label><input type="checkbox" data-control="bulkNoChanges" ${state.bulkNoChanges?'checked':''}> 실제 변경 0건 예시</label>`;if(['S1','S2','S3','S4'].includes(id))return `<label><input type="checkbox" data-control="individualCollision" ${state.individualCollision?'checked':''}> 같은 범위에 기존 예약이 있는 예시</label>`;if(id==='S6'||id==='S7')return selectControl('reservationScope','진입한 기존 수정 화면',scopeOptions);if(['S8','S9','S10'].includes(id))return selectControl('resetScope','초기화할 정보',[['fixed','고정근무지'],['assigned','담당근무지']])+(['S8','S9','S10'].includes(id)?selectControl('resetExistingKind','기존 예약에 담긴 내용 (비교 대상)',[['none','기존 예약 없음'],['reset','근무지 초기화'],['change','다른 근무지로 수정']]):'');if(id==='S11')return `<label><input type="checkbox" data-control="bulkCollision" ${state.bulkCollision?'checked':''}> 기존 예약이 있는 예시로 등록</label>`;if(id==='S13')return selectControl('status','검토할 상태',[['complete','예약 등록 완료'],['loading','예약 등록 중'],['network','통신 오류'],['permission','현재 권한 없음'],['race','비교 중인 기존 예약이 교체됨']]);if(id==='E1')return selectControl('individualResult','검토할 결과',[['applied','E1-1 · 적용 완료'],['failed','E1-2 · 적용 실패']])+(state.individualResult==='failed'?selectControl('failure','검토할 실패 원인',[['inactive','E1-F1 · 대상 구성원 수정 불가'],['duplicate','E1-F2 · 예약 목표값 중복'],['target','E1-F3 · 그룹·근무지 사용 불가'],['settings','E1-F4 · 관련 고객사 설정 변경'],['system','E1-F5 · 일시 오류 3회 지속']]):'');if(id==='E2')return selectControl('bulk','검토할 결과',[['partial','일부 실패 포함 · 10명'],['success','전원 적용 완료 · 10명'],['failed','전원 실패 · 3명']]);if(id==='E6')return selectControl('fallback','대체 수신 이메일',[['individualApplied','개별 적용 완료'],['individual','개별 실패 결과'],['bulkSuccess','일괄 전원 적용 완료'],['bulk','일괄 일부 실패 결과'],['bulkFailed','일괄 전원 실패 결과']]);return '';}
 function selectControl(key,label,options){return `<fieldset class="wf-case-group"><legend>${h(label)}</legend><div class="wf-case-options">${options.map(([value,text])=>`<button type="button" class="wf-case-option" data-control="${key}" value="${h(value)}" aria-pressed="${state[key]===value}">${h(text)}</button>`).join('')}</div></fieldset>`;}
 document.addEventListener('click',e=>{const button=e.target.closest('.wf-case-option');if(!button)return;if(manager.cancelTimer||manager.immediateTimer)return;const key=button.dataset.control,value=button.value;button.dispatchEvent(new Event('change',{bubbles:true}));document.querySelectorAll('.wf-case-option').forEach(next=>{if(next.dataset.control===key&&next.value===value)next.focus({preventScroll:true});});});
 /* Review-only reservation model. No service requests or persistence. */
@@ -2284,7 +2295,7 @@ Policy_01_용어_및_처리_단위.md
 
 - 기본 용어는 ‘수정’으로 통일한다. 직무·직급을 바꾸는 기능도 ‘승격’으로 표현하지 않는다.
 - 화면·표·이메일의 날짜 이름은 ‘예약 적용일’이다. 두 예약을 비교할 때는 ‘기존 예약 적용일’, ‘새 예약 적용일’로 구분한다.
-- ‘예약 내용’ 표에는 구성원별로 실제 예약한 항목과 그 목표값을 표시한다. 두 열짜리 표의 열 제목은 ‘정보’와 ‘수정할 내용’이다. 예를 들어 직급을 사원에서 과장으로 예약했다면 ‘직급 | 과장’으로 표시한다. 예약 내역 표시를 위해 수정 전 값을 별도로 보관할 필요는 없다.
+- ‘예약 내용’ 표에는 구성원별로 실제 예약한 항목과 그 목표값을 표시한다. 두 열짜리 표의 열 제목은 ‘정보’와 ‘수정할 내용’이다. 예를 들어 직급을 사원에서 과장으로 예약했다면 ‘직무/직급 | 과장’으로 표시한다. 예약 내역 표시를 위해 수정 전 값을 별도로 보관할 필요는 없다.
 
 ## 2. 수정 범위
 
@@ -2704,12 +2715,13 @@ Policy_05_이메일_알림.md
 - 결과 이메일에는 해당 구성원의 처리가 끝난 시점의 이름·사번을 표시한다. 일괄 결과의 구성원별 확정 시점은 그 구성원의 남은 모든 범위 결과가 확정된 시점이다. 성공했다면 수정 후 실제 값, 실패했다면 실제로 남아 있는 이름·사번을 보여준다. 관리자에게 대신 보내는 E6도 같다.
 - E3 예약 변경 알림은 기존 예약 취소·새 예약 등록이 완료된 시점의 이름·사번을 보여준다. 단독 취소 알림은 취소 완료 시점, 즉시 저장에 따른 취소 알림은 저장·취소 완료 시점의 이름·사번을 보여준다.
 - 검증 후 추가 수정 없이 완료한 범위도 결과 이메일에 반영한다. 개별 예약은 개별 결과 이메일로 안내하고, 일괄 예약은 해당 구성원의 다른 범위 결과와 함께 기존 일괄 결과 이메일에 집계한다.
-- 개별 결과 이메일의 ‘예약 내용’ 표는 실제 예약한 항목을 `정보 | 수정할 내용` 두 열로 표시한다. 관리자 대체 수신에도 같은 표를 사용한다.
+- 개별 결과 이메일의 ‘예약 내용’ 표는 실제 예약한 항목을 원래 수정 화면의 순서대로 `정보 | 수정할 내용` 두 열에 표시한다. 관리자 대체 수신에도 같은 표를 사용한다.
+- 이메일 본문 표의 긴 목표값은 셀 너비에 맞춰 줄바꿈하고 행 높이를 늘려 전체를 표시한다. 여러 값은 마지막 항목까지, 공백 없는 값도 마지막 글자까지 읽을 수 있어야 한다.
 - 적용 완료·실패 모두 예약할 때 지정한 목표값을 표시한다. 실행 직전이나 처리 후의 DB값으로 바꾸지 않는다.
 - 휴대폰 번호·이메일·사번도 예약 정보이면 일부를 가리지 않고 예약값을 표시한다.
 - 빈 값·여러 값 표시는 [용어 및 처리 단위 정책](Policy_01_용어_및_처리_단위.md#4-값-표시)을 따른다.
 
-- 이메일의 수정 내용은 기본 정보·그룹 및 권한 같은 상위 범위명 대신 실제 예약한 항목명으로 표시한다. 예: 직무, 직급, 이메일, 소속 그룹, 고정 근무지, 담당 근무지. 단건 표와 일괄 목록에서 같은 항목명을 사용한다.
+- 이메일의 수정 내용은 기본 정보·그룹 및 권한 같은 상위 범위명 대신 실제 예약한 항목명으로 표시한다. 예: 직무/직급, 등급, 이메일, 소속 그룹, 고정 근무지, 담당 근무지. 단건 표와 일괄 목록에서 같은 항목명을 사용한다.
 - 실행 결과는 정보 범위별로 확정한다. 같은 범위가 실패하면 그 범위에 예약한 모든 수정 항목을 수정 실패에 포함한다. 실패 원인이 된 항목만 표시하거나 같은 범위 안에서 일부 항목을 성공으로 표시하지 않는다. 예약하지 않은 항목은 포함하지 않는다.
 
 ## 5. 개별·일괄 결과
@@ -2746,10 +2758,11 @@ Policy_05_이메일_알림.md
 
 - 이메일 제목에 [Shopl] 접두사를 붙이지 않는다.
 - 한국어 제목·본문 문장은 마침표를 포함한다.
-- 본문 뒤에 구분선과 우측 정렬 공통 푸터를 표시한다.
-- 푸터는 서비스 공통 저작권, 회사명·문의 이메일, 주소 순서다.
-- 회사명은 샤플앤컴퍼니, 문의 이메일은 `support@shoplworks.com`, 주소는 `서울특별시 강남구 도곡로 111 미진빌딩 8층`이다.
-- 저작권 연도는 서비스 공통 푸터 기준을 따른다.
+- 본문 뒤에 별도 구분선 없이 다음 세 줄을 왼쪽 정렬한다.
+  1. `Copyright Shopl &amp; Company, Inc. All rights reserved.`
+  2. `샤플앤컴퍼니 · 문의 support@shoplworks.com`
+  3. `서울특별시 강남구 도곡로 111 미진빌딩 8층`
+- 문의 이메일을 선택하면 해당 주소로 메일을 작성할 수 있다.
 - 일반 발송 목적 설명과 다른 기능의 수신 제외·설정 경로는 표시하지 않는다.
 - 관리자 대체 수신 사유는 공통 푸터 정보 다음 마지막에 표시한다.
 
@@ -2797,9 +2810,11 @@ Email_dc_01_개별_처리_결과.md
 진입 경로:
 - 구성원 정보 수정 예약 &gt; 예약 실행 &gt; 최종 처리 결과 확정
 
+&gt; 프레임: [E1 · 개별 처리 결과](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3059-4439)
+
 ---
 
-- 와이어프레임 E1에 해당한다. 결과 선택에서 적용 완료·적용 실패를 전환하고, 적용 실패에서는 원인을 추가로 선택한다. 선택 도구는 검토용이며 실제 이메일 구성에 포함하지 않는다.
+- 와이어프레임 E1에 해당한다.
 - 개별 예약의 최종 처리 결과와 예약 내용을 안내하는 이메일이다.
 
 ## 발송 조건 및 수신자
@@ -2820,14 +2835,14 @@ Email_dc_01_개별_처리_결과.md
 
 **이메일에 표시되는 내용**
 
-## 1. 이메일 제목 및 상단 문장
+## 1. [이메일 제목 및 상단 문장](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3030-5562)
 
 | 케이스 | 조건 | 명세 |
 | --- | --- | --- |
-| Case 1 | 적용 완료 | &lt;ul&gt;&lt;li&gt;제목: `예약한 구성원 정보 수정이 완료되었습니다.` (vc_1291_40)&lt;/li&gt;&lt;li&gt;상단 문장: `예약한 구성원 정보 수정이 완료되었습니다.` (vc_1291_40)&lt;/li&gt;&lt;/ul&gt; |
-| Case 2 | 적용 실패 | &lt;ul&gt;&lt;li&gt;제목: `구성원 정보 수정 예약을 처리하지 못했습니다.` (vc_1291_44)&lt;/li&gt;&lt;li&gt;상단 문장: `구성원 정보 수정 예약을 처리하지 못했습니다.` (vc_1291_44)&lt;/li&gt;&lt;/ul&gt; |
+| Case 1-1 · [E1-1](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3091-4581) | 적용 완료 | &lt;ul&gt;&lt;li&gt;제목: `예약한 구성원 정보 수정이 완료되었습니다.` (vc_1291_40)&lt;/li&gt;&lt;li&gt;상단 문장: `예약한 구성원 정보 수정이 완료되었습니다.` (vc_1291_40)&lt;/li&gt;&lt;/ul&gt; |
+| Case 1-2 · [E1-2](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3030-5264) | 적용 실패 | &lt;ul&gt;&lt;li&gt;제목: `구성원 정보 수정 예약을 처리하지 못했습니다.` (vc_1291_44)&lt;/li&gt;&lt;li&gt;상단 문장: `구성원 정보 수정 예약을 처리하지 못했습니다.` (vc_1291_44)&lt;/li&gt;&lt;/ul&gt; |
 
-## 2. 공통 정보
+## 2. [공통 정보](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3091-4591)
 
 - 상단 문장 아래에 별도 `예약 정보` 제목이나 표 없이 아래 항목을 순서대로 표시한다.
 
@@ -2842,52 +2857,49 @@ Email_dc_01_개별_처리_결과.md
 - 인사말, 고객사명, 예약 유형은 표시하지 않는다.
 - 과거 실제 적용 시각을 별도 항목으로 추가하지 않는다.
 
-## 3. 대상 구성원
+## 3. [대상 구성원](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3096-4699)
 
 - 공통 정보 다음에 대상 구성원을 `이름 (사번값)` 형식으로 표시한다.
 - 사번이 없으면 이름만 표시한다.
-- 이름과 사번은 결과 확정 시점의 실제 값이다.
-  - 적용 완료: 수정 후 실제 값
-  - 적용 실패: 실제 남아 있는 값
 
-## 4. 예약 내용
+| 케이스 | 조건 | 명세 |
+| --- | --- | --- |
+| Case 3-1 | 적용 완료 | &lt;ul&gt;&lt;li&gt;결과 확정 시점의 수정 후 이름·사번을 표시한다.&lt;/li&gt;&lt;/ul&gt; |
+| Case 3-2 | 적용 실패 | &lt;ul&gt;&lt;li&gt;결과 확정 시점에 남아 있는 이름·사번을 표시한다.&lt;/li&gt;&lt;/ul&gt; |
 
-- 제목은 `예약 내용`(vc_1291_67)이다.
-- 실제 예약한 항목만 아래 표에 표시한다. 기본 정보 같은 상위 범위명이 아닌 직무·직급·이메일·고정 근무지·담당 근무지 등 실제 항목명을 사용한다.
+## 4. [예약 내용](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3096-4702)
+
+- 실제 예약한 항목을 원래 수정 화면의 필드 순서대로 표시한다. 기본 정보 같은 상위 범위명이 아닌 직무/직급·이메일·고정 근무지·담당 근무지 등 실제 항목명을 사용한다.
 
 | 정보 | 수정할 내용 |
 | --- | --- |
 | 수정 항목명 | 예약할 때 지정한 목표값 |
 
 - 적용 완료·실패 모두 예약할 때 지정한 목표값을 표시한다. 이미 목표값과 같아 추가 수정 없이 완료한 경우에도 같은 값을 표시한다.
+- 긴 목표값은 셀 안에서 줄바꿈하고 필요한 만큼 행 높이를 늘려 마지막 값까지 본문에 표시한다. 공백이 없는 값도 같은 기준을 적용한다.
 - 휴대폰 번호·이메일 주소·사번도 예약한 정보이면 일부를 가리지 않고 표시한다.
 - 빈 값과 여러 값은 [용어 및 처리 단위 정책](../policy/Policy_01_용어_및_처리_단위.md#4-값-표시)을 따른다.
 
-## 5. 결과별 설명
+## 5. [결과별 설명](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3096-4683)
 
 | 케이스 | 조건 | 명세 |
 | --- | --- | --- |
-| Case 1 | 적용 완료 | &lt;ul&gt;&lt;li&gt;처리 결과는 `적용 완료`(vc_1291_36)로 표시한다.&lt;/li&gt;&lt;li&gt;예약 내용 아래에 결과 설명을 추가하지 않는다.&lt;/li&gt;&lt;/ul&gt; |
-| Case 2 | 적용 실패 | &lt;ul&gt;&lt;li&gt;처리 결과는 `적용 실패`(vc_1291_38)로 표시한다.&lt;/li&gt;&lt;li&gt;예약 내용 아래에 실패 원인에 해당하는 설명 한 문단만 표시한다.&lt;/li&gt;&lt;li&gt;`실패 원인`, `후속 조치` 등의 별도 레이블을 추가하지 않는다.&lt;/li&gt;&lt;/ul&gt; |
+| Case 5-1 | 적용 완료 | &lt;ul&gt;&lt;li&gt;처리 결과는 `적용 완료`(vc_1291_36)로 표시한다.&lt;/li&gt;&lt;li&gt;예약 내용 아래에 결과 설명을 추가하지 않는다.&lt;/li&gt;&lt;/ul&gt; |
+| Case 5-2 | 적용 실패 | &lt;ul&gt;&lt;li&gt;처리 결과는 `적용 실패`(vc_1291_38)로 표시한다.&lt;/li&gt;&lt;li&gt;예약 내용 아래에 실패 원인에 해당하는 설명 한 문단만 표시한다.&lt;/li&gt;&lt;li&gt;`실패 원인`, `후속 조치` 등의 별도 레이블을 추가하지 않는다.&lt;/li&gt;&lt;/ul&gt; |
 
-## 6. 적용 실패 원인별 설명
+## 6. [적용 실패 원인별 설명](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3096-4737)
 
 | 케이스 | 조건 | 명세 |
 | --- | --- | --- |
-| Case 1 | 대상 구성원이 삭제되는 등 현재 수정 불가 상태 | `대상 구성원이 현재 수정 가능한 상태가 아니어서 예약 내용이 적용되지 않았습니다. 구성원의 상태를 확인해 주세요.` (vc_1291_46) |
-| Case 2 | 이메일·휴대폰 번호·사번 등 예약 목표값 중복 | `예약한 수정 정보가 다른 구성원의 정보와 중복되어 예약 내용이 적용되지 않았습니다. 현재 구성원 정보를 확인한 후 다시 예약해 주세요.` (vc_1291_47) |
-| Case 3 | 예약한 그룹 또는 근무지를 현재 사용할 수 없음 | `예약한 그룹 또는 근무지를 현재 사용할 수 없어 예약 내용이 적용되지 않았습니다. 그룹 또는 근무지의 상태를 확인한 후 다시 예약해 주세요.` (vc_1291_48) |
-| Case 4 | 관련 고객사 설정 변경으로 예약 목표값이 유효하지 않음 | `설정이 수정되어 예약 내용을 적용할 수 없습니다. 현재 설정과 구성원 정보를 확인한 후 다시 예약해 주세요.` (vc_1291_49) |
-| Case 5 | 일시 오류가 최초 실행 포함 총 3회 시도 후에도 지속 | `일시적인 오류로 예약 처리에 실패했습니다. 다시 예약해 주세요.` (vc_1291_50) |
+| Case 6-1 · [E1-F1](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3030-5274) | 대상 구성원이 삭제되는 등 현재 수정 불가 상태 | `대상 구성원이 현재 수정 가능한 상태가 아니어서 예약 내용이 적용되지 않았습니다. 구성원의 상태를 확인해 주세요.` (vc_1291_46) |
+| Case 6-2 · [E1-F2](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3030-5284) | 이메일·휴대폰 번호·사번 등 예약 목표값 중복 | `예약한 수정 정보가 다른 구성원의 정보와 중복되어 예약 내용이 적용되지 않았습니다. 현재 구성원 정보를 확인한 후 다시 예약해 주세요.` (vc_1291_47) |
+| Case 6-3 · [E1-F3](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3030-5294) | 예약한 그룹 또는 근무지를 현재 사용할 수 없음 | `예약한 그룹 또는 근무지를 현재 사용할 수 없어 예약 내용이 적용되지 않았습니다. 그룹 또는 근무지의 상태를 확인한 후 다시 예약해 주세요.` (vc_1291_48) |
+| Case 6-4 · [E1-F4](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3030-5304) | 관련 고객사 설정 변경으로 예약 목표값이 유효하지 않음 | `설정이 수정되어 예약 내용을 적용할 수 없습니다. 현재 설정과 구성원 정보를 확인한 후 다시 예약해 주세요.` (vc_1291_49) |
+| Case 6-5 · [E1-F5](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3030-5314) | 일시 오류가 최초 실행 포함 총 3회 시도 후에도 지속 | `일시적인 오류로 예약 처리에 실패했습니다. 다시 예약해 주세요.` (vc_1291_50) |
 
-## 7. 공통 푸터
+## 7. [공통 푸터](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3091-4597)
 
-- 본문과 결과 설명 뒤에 공통 푸터를 표시한다.
-- 서비스 공통 저작권 → 회사명·문의 이메일 → 주소 순서로 표시한다.
-- 회사명은 `샤플앤컴퍼니`, 문의 이메일은 `support@shoplworks.com`, 주소는 `서울특별시 강남구 도곡로 111 미진빌딩 8층`이다.
-- 문의 이메일은 메일 링크로 제공한다.
-- 저작권 연도는 서비스 공통 푸터 기준을 따르며 샘플 이미지의 연도를 고정값으로 사용하지 않는다.
-- 일반 발송 목적 설명과 다른 기능의 수신 제외·설정 경로는 표시하지 않는다.
+- 본문과 결과 설명 뒤에 저작권, 회사명·문의 이메일, 주소를 차례로 왼쪽 정렬한다. 문구와 문의 링크는 [이메일 공통 푸터](../policy/Policy_05_이메일_알림.md#8-제목과-푸터)를 따른다.
 
 ────────────────────────────────────────
 
@@ -2971,8 +2983,8 @@ Email_dc_02_일괄_처리_결과.md
 ## 5. 공통 푸터
 
 - 본문 뒤에 공통 푸터를 표시한다.
-- 서비스 공통 저작권 → `샤플앤컴퍼니`·`support@shoplworks.com` → `서울특별시 강남구 도곡로 111 미진빌딩 8층` 순서로 표시한다.
-- 문의 이메일은 메일 링크로 제공하고, 저작권 연도는 서비스 공통 푸터 기준을 따른다.
+- 회사 정보와 표시 순서는 [이메일 알림 정책](../policy/Policy_05_이메일_알림.md)의 공통 푸터 기준을 따른다.
+- 문의 이메일은 메일 링크로 제공한다.
 - 일반 발송 목적 설명과 다른 기능의 수신 제외·설정 경로는 표시하지 않는다.
 
 ────────────────────────────────────────
@@ -3064,8 +3076,8 @@ Email_dc_03_예약_변경_알림.md
 ## 6. 공통 푸터
 
 - 단건 비교 표 또는 일괄 구성원 목록 뒤에 공통 푸터를 표시한다.
-- 서비스 공통 저작권 → `샤플앤컴퍼니`·`support@shoplworks.com` → `서울특별시 강남구 도곡로 111 미진빌딩 8층` 순서로 표시한다.
-- 문의 이메일은 메일 링크로 제공하고, 저작권 연도는 서비스 공통 푸터 기준을 따른다.
+- 회사 정보와 표시 순서는 [이메일 알림 정책](../policy/Policy_05_이메일_알림.md)의 공통 푸터 기준을 따른다.
+- 문의 이메일은 메일 링크로 제공한다.
 
 ────────────────────────────────────────
 
