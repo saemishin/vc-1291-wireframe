@@ -217,7 +217,7 @@
 .reservation-modal-stack > .detail-overlay { position:relative; z-index:2; background:rgba(0,0,0,.28); border-radius:var(--border-radius12); }
 .reservation-modal-stack > .detail-overlay > .mock-backdrop { height:100%; min-height:0; box-sizing:border-box; background:transparent; padding-top:70px; padding-bottom:40px; }
 .reservation-list.table-wrap{max-height:440px;overflow:auto}.reservation-pagination{display:flex;justify-content:center;align-items:center;gap:16px;margin:16px 0}.reservation-pagination .sf-Button{min-width:64px}
-@media (hover: hover) { :is(#S12, #S18) tr:not(:hover):not(:focus-within) [data-review="view-detail"] { opacity: 0; } }
+@media (hover: hover) { :is(#S12, #S14, #S18) tr:not(:hover):not(:focus-within) [data-review="view-detail"] { opacity: 0; } }
 </style><style>
 /* shopl-task 와이어프레임 키트 — shoplflow(@shoplflow/base) 컴포넌트 외형을 토큰(shoplflow.css)으로 흉내 낸다.
    클래스 이름은 shoplflow 컴포넌트 이름을 따른다 (sf-<Component>). 실제 구현은 같은 이름의 shoplflow 컴포넌트를 쓴다. */
@@ -1478,7 +1478,13 @@ function updateDateInput(key,raw,showError=false){state.dateInput[key]=raw;const
 function datePicker(key,existingDate=null){const value=state.dateInput[key]??fmt(state.date[key]);const error=state.dateErrors[key]||'';const hintBelow=['individual','replacement','status','reset','bulk'].includes(key);const hint=`<div class="sf-HelperText ${hintBelow?'date-hint-below':''}" id="date-help-${key}" data-error-exclusive="${hintBelow}" ${hintBelow&&error?'hidden':''}>${h(t('dateRange'))}</div>`;return `<div class="date-select" data-date-key="${key}">${existingDate?`<span class="field-label">${h(t('dateLabel'))}</span>`:`<label class="field-label" id="date-label-${key}" for="date-input-${key}">${h(t('dateLabel'))}</label>`}${hintBelow?'':hint}${existingDate?`<div class="old-apply-date"><span>${h(t('oldApplyDate'))}</span><span>${h(fmt(existingDate))}</span></div><label class="new-apply-label" for="date-input-${key}">${h(t('newApplyDate'))}</label>`:''}<div class="date-input-row"><input id="date-input-${key}" class="sf-Input date-text-input" data-date-input="${key}" value="${h(value)}" placeholder="${h(t('inputDate'))}" inputmode="numeric" autocomplete="off" aria-invalid="${!!error}" aria-describedby="date-help-${key} date-error-${key}"><button class="date-button" data-action="toggle-calendar" data-key="${key}" aria-label="${h(t('dateLabel'))} 달력 열기" aria-controls="calendar-${key}" aria-expanded="false"><span class="calendar-symbol" aria-hidden="true">${shoplIcon('CalendarLine')}</span></button><div class="calendar" id="calendar-${key}" aria-label="${h(t('dateLabel'))} 달력">${calendar(key)}</div></div>${hintBelow?hint:''}<p class="form-error" id="date-error-${key}" role="alert" ${error?'':'hidden'}>${h(error)}</p></div>`;}
 function calendar(key){const month=state.month[key]??10;const first=new Date(Date.UTC(2026,month,1));const end=new Date(Date.UTC(2026,month+1,0)).getUTCDate();let days='<span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>';days+='<i></i>'.repeat(first.getUTCDay());for(let d=1;d<=end;d++){const iso=`2026-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;days+=`<button data-action="pick-date" data-key="${key}" data-date="${iso}" aria-label="${fmt(iso)}" ${!isReservableDate(iso)?'disabled':''} class="${state.date[key]===iso?'selected':''}">${d}</button>`;}return `<div class="calendar-top"><button data-action="month-prev" data-key="${key}" aria-label="이전 달" ${month===10?'disabled':''}>${shoplIcon('LeftArrow')}</button><span>2026.${String(month+1).padStart(2,'0')}</span><button data-action="month-next" data-key="${key}" aria-label="다음 달" ${month===11?'disabled':''}>${shoplIcon('RightArrow')}</button></div><div class="calendar-grid">${days}</div>`;}
 function modal(title,body,footer,wide=false,showClose=true){return `<div class="mock-backdrop"><div class="sf-Modal${wide?' wide':''}" role="dialog" aria-label="${h(title)}"><div class="header"><span>${h(title)}</span>${showClose?closeButton():''}</div><div class="body">${body}</div>${footer?`<div class="footer">${footer}</div>`:''}</div></div>`;}
-function userProfile(name,group){return `<div class="creator-profile"><span class="sf-Avatar creator-avatar" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><circle cx="16" cy="11" r="5"/><path d="M6 29v-3a10 10 0 0 1 20 0v3z"/></svg></span><div class="creator-info"><strong>${h(name)}</strong><span>${h(group)}</span></div></div>`;}
+let profilePreviewSequence=0;
+function userProfile(name,group,showGroup=true){
+ const id='profile-preview-'+(++profilePreviewSequence);
+ const avatar=`<svg viewBox="0 0 32 32" focusable="false"><circle cx="16" cy="11" r="5"/><path d="M6 29v-3a10 10 0 0 1 20 0v3z"/></svg>`;
+ const label=`<div class="creator-info"><strong>${h(name)}</strong>${showGroup?'<span>'+h(group)+'</span>':''}</div>`;
+ return `<div class="creator-profile"><button type="button" class="sf-Avatar creator-avatar" popovertarget="${id}" aria-label="${h(name)} 프로필">${avatar}</button>${label}<div popover id="${id}" class="profile-preview"><strong>${h(name)}</strong><div>${h(group)}</div></div></div>`;
+}
 function creatorCard(){return `<div class="creator-card"><span class="section-label">${h(t('oldCreator'))}</span>${userProfile('박지훈','운영지원팀')}</div>`;}
 function prepareReplacement(date,origin='S1'){state.date.replacement=date;state.dateInput.replacement=fmt(date);state.dateErrors.replacement='';state.replacementOrigin=origin;}
 const reservationPaths={basic:'구성원 편집 > 기본 정보 > 저장 예약',group:'구성원 편집 > 그룹 및 권한 > 저장 예약',fixed:'구성원 상세 > 근무 정보 > 고정근무지 > 수정 > 적용 예약',assigned:'구성원 상세 > 근무 정보 > 담당근무지 > 수정 > 적용 예약'};
@@ -1535,7 +1541,7 @@ function selectedReservation(){const list=state.screen==='S15' && isConfirmation
 function bulkScopes(){return state.bulkPageKind==='assigned'?['assigned']:state.bulkPageKind==='email'?['basic']:Object.keys(scopeNames);}
 state.listSampleSize='small';
 function reservationPage(rows,key){const count=Math.max(1,Math.ceil(rows.length/20));const index=Math.min(Math.max(manager.pages[key]||0,0),count-1);manager.pages[key]=index;return {rows:rows.slice(index*20,index*20+20),index,count,total:rows.length};}
-function reservationPager(page,key){if(page.total<=20)return '';const start=Math.floor(page.index/5)*5,end=Math.min(start+5,page.count);const arrow=(label,icon,index,disabled)=>`<button type="button" class="page-arrow" data-review="reservation-page" data-list="${key}" data-page="${index}" aria-label="${label}" ${disabled?'disabled':''}>${shoplIcon(icon)}</button>`;return `<nav class="reservation-pagination" aria-label="예약 내역 페이지 이동">${arrow('첫 페이지','FirstPage',0,page.index===0)}${arrow('이전 페이지','LeftArrow',page.index-1,page.index===0)}${start>0?'<span class="page-ellipsis" aria-hidden="true">…</span>':''}${Array.from({length:end-start},(_,i)=>start+i).map(index=>`<button type="button" data-review="reservation-page" data-list="${key}" data-page="${index}" aria-label="${index+1}페이지" ${page.index===index?'aria-current="page"':''}>${index+1}</button>`).join('')}${end<page.count?'<span class="page-ellipsis" aria-hidden="true">…</span>':''}${arrow('다음 페이지','RightArrow',page.index+1,page.index===page.count-1)}${arrow('마지막 페이지','EndPage',page.count-1,page.index===page.count-1)}</nav>`;}
+function reservationPager(page,key){if(page.total<=20)return '';const start=Math.floor(page.index/5)*5,end=Math.min(start+5,page.count);const arrow=(label,icon,index,disabled)=>`<button type="button" class="page-arrow" data-review="reservation-page" data-list="${key}" data-page="${index}" aria-label="${label}" ${disabled?'disabled':''}>${shoplIcon(icon)}</button>`;return `<nav class="reservation-pagination" aria-label="예약 내역 페이지 이동">${key==='S14'?'':arrow('첫 페이지','FirstPage',0,page.index===0)}${arrow('이전 페이지','LeftArrow',page.index-1,page.index===0)}${start>0?'<span class="page-ellipsis" aria-hidden="true">…</span>':''}${Array.from({length:end-start},(_,i)=>start+i).map(index=>`<button type="button" data-review="reservation-page" data-list="${key}" data-page="${index}" aria-label="${index+1}페이지" ${page.index===index?'aria-current="page"':''}>${index+1}</button>`).join('')}${end<page.count?'<span class="page-ellipsis" aria-hidden="true">…</span>':''}${arrow('다음 페이지','RightArrow',page.index+1,page.index===page.count-1)}${key==='S14'?'':arrow('마지막 페이지','EndPage',page.count-1,page.index===page.count-1)}</nav>`;}
 
 function setListSample(size){for(let i=reservationSamples.length-1;i>=0;i--){if(reservationSamples[i].demoPage)reservationSamples.splice(i,1);}manager.pages={S12:0,S14:0,S18:0};state.listSampleSize=size;if(size==='small')return;const scope=state.bulkPageKind==='assigned'?'assigned':'basic';const existing=reservationSamples.filter(r=>r.scope===scope&&!manager.cancelled.has(r.id)&&!manager.completed.has(r.id)).length;for(let i=existing;i<Number(size);i++){reservationSamples.push({id:'page-demo-'+scope+'-'+i,demoPage:true,member:'예시 구성원 '+String(i+1).padStart(2,'0'),employee:'DEMO-'+i,group:'운영팀',scope,creator:'김서연',creatorGroup:'인사팀',date:'2026.11.'+String(20+i%8),rows:[[scope==='assigned'?'담당근무지':'직무',scope==='assigned'?'강남점':'매장직',scope==='assigned'?'역삼점':'점장']]});}manager.listScopes=[scope];}
 function sortReservations(rows){const order={basic:0,group:1,fixed:2,assigned:3};return [...rows].sort((a,b)=>a.date.localeCompare(b.date)||a.member.localeCompare(b.member,'ko')||(order[a.scope]-order[b.scope]));}
@@ -1550,7 +1556,7 @@ function reservationCreator(r,label='예약자',withRegistered=true){return `<di
 function reservationReadOnlyDate(r,label='예약 적용일'){return `<div class="reservation-date"><span class="section-label">${h(label)}</span><div class="reservation-date-value">${h(r.date)}</div></div>`;}
 function reviewModal(markup){return markup.replace(/class="sf-Modal( wide)?"/,(_,wide)=>`class="sf-Modal${wide||''} reset-confirm reservation-review"`);}
 function managerError(){return manager.error?`<div class="status-toast preview-error-toast" role="alert">${h(manager.error)}</div>`:'';}
-function reservationListDialog(conflict=false){const all=visibleReservations();const page=reservationPage(all,'S14');const rows=page.rows;const content=rows.length?`<div class="reservation-list table-wrap"><table class="sf-Table"><thead><tr><th>구성원</th><th>예약 정보</th><th>예약 적용일</th><th>예약자</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${userProfile(r.member,r.group)}</td><td>${h(scopeNames[r.scope])}</td><td>${h(r.date)}</td><td>${userProfile(r.creator,r.creatorGroup)}</td><td>${button('상세보기',`data-review="view-detail" data-id="${r.id}"`)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="reservation-empty">진행 중인 예약 내역이 없습니다.</p>';return modal(conflict?t('bulkConflictTitle'):'기존 예약 내역',(conflict?`<p class="guide">${h(t('bulkConflictBody'))} ${h(t('bulkConflictGuide'))}</p>`:`<p class="guide reservation-list-guide">업로드한 구성원에게 등록된 기존 정보 수정 예약 목록입니다. 상세보기에서 예약 내용을 확인한 뒤 취소할 수 있습니다.</p>`)+content+reservationPager(page,'S14'),conflict?button('닫기','data-review="close-list"'):'',true,!conflict).replace('data-action="cancel-dialog"','data-review="close-list"').replace('class="sf-Modal wide"','class="sf-Modal wide reservation-list-modal"');}
+function reservationListDialog(conflict=false){const all=visibleReservations();const page=reservationPage(all,'S14');const rows=page.rows;const content=rows.length?`<div class="reservation-list table-wrap"><table class="sf-Table"><thead><tr><th>구성원</th><th>예약 정보</th><th>예약 적용일</th><th>예약자</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${userProfile(r.member,r.group)}</td><td>${h(scopeNames[r.scope])}</td><td>${h(r.date)}</td><td>${userProfile(r.creator,r.creatorGroup,false)}</td><td>${button('상세보기',`data-review="view-detail" data-id="${r.id}"`)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="reservation-empty">진행 중인 기존 예약이 없습니다.</p>';return modal(conflict?t('bulkConflictTitle'):'기존 예약 내역',(conflict?`<p class="guide">${h(t('bulkConflictBody'))} ${h(t('bulkConflictGuide'))}</p>`:`<p class="guide reservation-list-guide">업로드한 구성원에게 등록된 기존 정보 수정 예약 목록입니다. 상세보기에서 예약 내용을 확인한 뒤 취소할 수 있습니다.</p>`)+content+reservationPager(page,'S14'),conflict?button('닫기','data-review="close-list"'):'',true,!conflict).replace('data-action="cancel-dialog"','data-review="close-list"').replace('class="sf-Modal wide"','class="sf-Modal wide reservation-list-modal"');}
 function isConfirmationDetail(){return ['S12','S18'].includes(manager.origin);}
 function stackedReservationDetail(){const detail=reservationDetailDialog();if(!isConfirmationDetail())return detail;return `<div class="reservation-modal-stack"><div class="detail-underlay" inert aria-hidden="true">${manager.origin==='S12'?bulkConflict():bulkSaveDialog()}</div><div class="detail-overlay">${detail}</div></div>`;}
 function reservationDetailDialog(){const r=selectedReservation();return reviewModal(modal('정보 수정 예약 내역',reservationCreator(r,'예약자',false)+`<span class="section-label">예약 내용</span>`+reservationValueTable(r.rows)+reservationReadOnlyDate(r),button('닫기','data-review="close-detail"')+(isConfirmationDetail()?'':button('예약 취소',`data-review="ask-cancel" ${manager.cancelled.has(r.id)?'disabled':''}`,true)),false,false));}
@@ -2387,6 +2393,11 @@ Policy_03_권한_및_기존_예약.md
 - 목록 갱신 후에도 같은 정렬 기준을 적용한다. 이는 표시 순서이며 예약 실행 순서를 의미하지 않는다.
 
 - S12·S14·S18의 예약 목록은 20개씩 페이지 이동한다. 전체 20개 이하면 페이지 이동을 숨긴다. 검색·페이지 크기 선택은 제공하지 않는다. S12·S18은 처음 조회한 전체 목록을 나눠 표시하고 페이지 이동·상세 복귀 시 이를 유지한다. 전체 대상은 S12의 [예약] 또는 S18의 [저장] 시점에만 재확인한다. S14는 페이지 조회 및 단건 취소 후 목록 갱신 규칙을 따른다.
+
+## 11. 대시보드 프로필 아바타
+
+- 구성원·예약자의 프로필 사진은 조회자에게 허용된 범위에서 표시한다. 등록된 사진이 없거나 사진을 볼 권한이 없으면 기본 아바타를 표시한다.
+- 기본 아바타를 포함해 아바타를 클릭하면 해당 사용자의 대시보드 공통 프로필 팝오버를 연다. 팝오버의 정보와 메뉴는 기존 대시보드의 항목별 노출·권한 기준을 따른다.
 
 ────────────────────────────────────────
 
@@ -3313,7 +3324,7 @@ Web_dc_05_정보_일괄_수정.md
 
 - Modal을 열 때 조회한 기존 예약 전체를 보관하고 페이지 이동·상세 복귀 시 같은 목록을 표시한다. 전체 대상은 [저장]을 누를 때만 재확인한다. 목록은 20개씩 페이지 이동하며 20개 이하면 이동 영역을 숨긴다. 검색·페이지 크기 선택은 제공하지 않는다. 페이지 번호와 처음·이전·다음·마지막 페이지 이동 버튼을 제공하며, 현재 페이지를 구분해 표시한다. 페이지 이동·상세 조회 후에도 업로드 내용과 입력값을 유지하며 최종 작업은 모든 페이지를 포함한 전체 대상에 적용한다.
 
-- 구성원, 예약 정보, 예약 적용일, 예약자를 표시한다. 구성원과 예약자는 아바타·이름·그룹으로 표시한다.
+- 구성원, 예약 정보, 예약 적용일, 예약자를 표시한다. 구성원과 예약자는 아바타·이름·그룹으로 표시한다. 아바타는 [대시보드 프로필 아바타](../policy/Policy_03_권한_및_기존_예약.md#11-대시보드-프로필-아바타) 기준을 따른다.
 - [S18-E](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3167-50077)와 같이 기본 상태에서는 [상세보기] 버튼을 숨기고, 행에 마우스를 올리면 해당 행에만 표시한다.
 - [상세보기] 버튼 : [예약 상세](Web_dc_11_예약_상세_및_취소.md)의 S15-2(조회 전용)를 S18 위에 겹쳐 연다. 상세는 [닫기]만 제공하며 상세를 닫으면 아래 S18과 업로드 내용을 유지한다. 이 상세에서는 단독 취소하지 않는다.
 - 목록은 예약 적용일 빠른 순 → 구성원 이름순으로 표시한다. 같은 구성원·같은 날짜의 예약 정보 순서와 대량 목록 규칙은 [일괄 예약 내역](Web_dc_10_일괄_예약_내역.md)의 목록 규칙을 따른다.
@@ -3376,7 +3387,7 @@ Web_dc_06_정보_수정_예약.md
 ## 2. 기존 예약자
 
 - Case 2에서만 표시한다.
-- 기존 예약자를 아바타·이름·그룹으로 표시한다.
+- 기존 예약자를 아바타·이름·그룹으로 표시한다. 아바타는 [대시보드 프로필 아바타](../policy/Policy_03_권한_및_기존_예약.md#11-대시보드-프로필-아바타) 기준을 따른다.
 - 표시 정보는 기존 조회 권한과 노출 규칙을 따른다.
 
 ## 3. 예약 적용일 Input
@@ -3470,6 +3481,8 @@ Web_dc_07_근무지_초기화.md
 | Header | 초기화 확인 제목을 표시한다. |
 | Body | &lt;ul&gt;&lt;li&gt;1번 처리 방식 Toggle을 표시한다.&lt;/li&gt;&lt;li&gt;처리 방식과 기존 예약 유무에 따라 예약 안내·기존 예약자·예약 내용·적용일을 표시한다.&lt;/li&gt;&lt;/ul&gt; |
 | Footer | &lt;ul&gt;&lt;li&gt;2번 [취소] 버튼&lt;/li&gt;&lt;li&gt;3번 [확인] 버튼&lt;/li&gt;&lt;li&gt;기존 예약이 있으면 6번 [기존 예약 내역] 버튼&lt;/li&gt;&lt;/ul&gt; |
+
+- S10의 기존 예약자 아바타는 [대시보드 프로필 아바타](../policy/Policy_03_권한_및_기존_예약.md#11-대시보드-프로필-아바타) 기준을 따른다.
 
 ## 1. 처리 방식 Toggle
 
@@ -3605,7 +3618,7 @@ Web_dc_08_정보_일괄_수정_예약.md
 
 ### 1-4. [대상 구성원](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3167-46793)
 
-- 업로드 파일의 행 순서에서 실제 예약 대상인 첫 구성원의 프로필(아바타·이름·그룹)을 표시한다. 대상이 1명이면 프로필만 표시하고, 2명 이상이면 첫 구성원을 제외한 구성원 수를 ‘외 N명’으로 표시한다. 한 구성원이 여러 정보 범위의 예약 대상이어도 한 명으로 센다.
+- 업로드 파일의 행 순서에서 실제 예약 대상인 첫 구성원의 프로필(아바타·이름·그룹)을 표시한다. 대상이 1명이면 프로필만 표시하고, 2명 이상이면 첫 구성원을 제외한 구성원 수를 ‘외 N명’으로 표시한다. 한 구성원이 여러 정보 범위의 예약 대상이어도 한 명으로 센다. 아바타는 [대시보드 프로필 아바타](../policy/Policy_03_권한_및_기존_예약.md#11-대시보드-프로필-아바타) 기준을 따른다.
 
 ## 2. [기존 예약 교체 확인 Modal](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3167-46821)
 
@@ -3621,7 +3634,7 @@ Web_dc_08_정보_일괄_수정_예약.md
 
 - Modal을 열 때 조회한 기존 예약 전체를 보관하고 페이지 이동·상세 복귀 시 같은 목록을 표시한다. 전체 대상은 [예약]을 누를 때만 재확인한다. 목록은 20개씩 페이지 이동하며 20개 이하면 이동 영역을 숨긴다. 검색·페이지 크기 선택은 제공하지 않는다. 페이지 번호와 처음·이전·다음·마지막 페이지 이동 버튼을 제공하며, 현재 페이지를 구분해 표시한다. 페이지 이동·상세 조회 후에도 입력한 적용일과 업로드 내용을 유지하며 최종 작업은 모든 페이지를 포함한 전체 대상에 적용한다.
 
-- 구성원·예약 정보·예약 적용일·예약자를 표시한다. 구성원과 예약자는 아바타·이름·그룹으로 표시한다.
+- 구성원·예약 정보·예약 적용일·예약자를 표시한다. 구성원과 예약자는 아바타·이름·그룹으로 표시한다. 아바타는 [대시보드 프로필 아바타](../policy/Policy_03_권한_및_기존_예약.md#11-대시보드-프로필-아바타) 기준을 따른다.
 - [S12-E](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3167-47106)와 같이 기본 상태에서는 [상세보기] 버튼을 숨기고, 행에 마우스를 올리면 해당 행에만 표시한다.
 - 이번에 실제로 수정하는 구성원·범위와 겹치는 기존 예약 한 건당 한 행을 표시한다. 같은 구성원의 예약이 여러 건이면 구성원을 반복한다.
 - [상세보기] 버튼 : S12 위에 S15-2(조회 전용)를 겹쳐 열어 취소될 예약의 전체 내용을 확인한다. [닫기]만 제공하며 닫으면 S12로 돌아온다. 이 상세에서는 단독 취소하지 않는다.
@@ -3657,7 +3670,7 @@ Web_dc_10_일괄_예약_내역.md
 진입 경로:
 - 정보 일괄 수정 &gt; [기존 예약 내역]
 
-&gt; 프레임: [S14 · 기존 예약 내역](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3059-4432)
+&gt; 프레임: [05 · 일괄 예약 내역 조회 (S14)](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3197-50560)
 
 ---
 
@@ -3671,11 +3684,12 @@ Web_dc_10_일괄_예약_내역.md
 | Body | &lt;ul&gt;&lt;li&gt;업로드 대상의 기존 예약을 조회하고 상세에서 취소할 수 있음을 안내한다.&lt;/li&gt;&lt;li&gt;1번 예약 목록을 표시한다.&lt;/li&gt;&lt;/ul&gt; |
 | Footer | 제공하지 않는다. |
 
-## 1. 예약 목록
+## 1. [예약 목록](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3197-51962)
 
 - 구성원 × 정보 범위별 예약을 한 행씩 표시한다.
-- 컬럼은 구성원, 예약 정보, 예약 적용일, 예약자, [상세보기]다. 구성원·예약자는 기존 아바타·이름·그룹 표시를 따른다.
-- [상세보기] 버튼 : 선택한 예약을 [Web_dc_11 예약 상세 및 취소](Web_dc_11_예약_상세_및_취소.md)의 S15으로 전달한다. 목록에서 즉시 취소하지 않는다.
+- 컬럼은 구성원, 예약 정보, 예약 적용일, 예약자, [상세보기]다. 구성원은 아바타·이름·그룹을 표시한다. 예약자는 아바타 옆에 이름만 표시한다. 아바타는 [대시보드 프로필 아바타](../policy/Policy_03_권한_및_기존_예약.md#11-대시보드-프로필-아바타) 기준을 따른다.
+- [S14-E](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3197-53205)와 같이 행에 마우스를 올리면 해당 행에 [상세보기]를 표시한다.
+- [상세보기] 버튼 : 선택한 예약을 [Web_dc_11 예약 상세 및 취소](Web_dc_11_예약_상세_및_취소.md)의 S15-1 상세로 전달한다. 목록에서 즉시 취소하지 않는다.
 - 상세에서 돌아오면 최신 예약 목록을 표시하고 선택 구성원·업로드 내용·목록 위치를 유지한다.
 - 단건 취소 후 다른 구성원·범위의 예약은 목록에 남긴다. 마지막 예약을 취소했다면 진행 중 예약이 없는 빈 상태를 표시한다.
 - S12·S14·S18의 기존 예약 목록 조회에는 대시보드 공통 조회 기준을 적용한다. 조회 실패 직후 자동 재시도하지 않으며, 창 포커스 복귀나 네트워크 재연결만으로 재조회하지 않는다.
@@ -3683,18 +3697,18 @@ Web_dc_10_일괄_예약_내역.md
 - S14는 [기존 예약 내역], S12는 S11의 [예약], S18은 일괄 수정 화면의 [저장]을 다시 누르면 같은 대상·정보 범위의 최신 목록을 조회한다.
 - S14에서 이미 열린 목록을 갱신하다 실패하면 기존 목록을 유지한다. 실패 Toast 노출 (에러가 발생하였습니다. 잠시 후 다시 시도해보세요. / cm_error_tryagain) 페이지 이동 실패는 3절을 따른다.
 
-## 2. Header [X] 버튼
+## 2. [Header [X] 버튼](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=I3197%3A51957%3B18369%3A2280)
 
 - Modal을 닫고 원래 일괄 수정 화면으로 돌아간다. 선택 구성원·업로드 파일·검증 결과를 유지한다.
 - 단순 조회 Modal의 바깥 영역 클릭도 같은 닫기 동작을 수행한다.
 - 예약 취소 후 저장이나 새 예약을 자동으로 실행하지 않는다.
 
-## 3. 페이지 이동
+## 3. [페이지 이동](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3197-52267)
 
 - S12·S18은 처음 조회한 예약 전체에서 현재 페이지의 행을 표시한다. 페이지 이동과 상세 복귀 시 목록을 재조회하지 않는다. S14는 페이지 이동 시 해당 페이지를 조회한다.
 
 - 구성원 수가 아닌 예약 내역 행 20개를 한 페이지로 표시한다. 정렬한 전체 목록을 기준으로 페이지를 나눈다.
-- 전체 예약 내역이 20개 이하면 페이지 이동 영역을 숨기고, 21개 이상이면 목록 아래에 표시한다. 검색과 페이지 크기 선택은 제공하지 않는다. 페이지 번호와 처음·이전·다음·마지막 페이지 이동 버튼을 제공하며, 현재 페이지를 구분해 표시한다.
+- 전체 예약 내역이 20개 이하면 페이지 이동 영역을 숨기고, 21개 이상이면 목록 아래에 표시한다. 검색과 페이지 크기 선택은 제공하지 않는다. S14는 이전·다음 버튼과 페이지 번호를 제공하고 현재 페이지를 구분해 표시한다. S12·S18의 이동 버튼 구성은 각 화면 명세를 따른다.
 - S12는 목록 → 페이지 이동 → 새 예약 적용일 → 하단 버튼 순서다. 목록 영역은 화면 내에서 스크롤할 수 있으며, 페이지 이동과 예약 적용일은 목록 바깥에 둔다.
 - 페이지를 이동해도 입력한 예약 적용일, 선택 구성원, 업로드 내용은 유지한다.
 - S14에서 다른 페이지 조회에 실패하면 로딩을 종료하고 마지막으로 조회에 성공한 목록과 그 페이지 번호를 함께 유지한다. 사용자가 원하는 페이지를 다시 선택하면 해당 페이지를 재조회한다.
@@ -3725,6 +3739,8 @@ Web_dc_11_예약_상세_및_취소.md
 | Header | 정보 수정 예약 내역 제목을 표시한다. |
 | Body | &lt;ul&gt;&lt;li&gt;예약자&lt;/li&gt;&lt;li&gt;1번 예약 내용&lt;/li&gt;&lt;li&gt;예약 적용일을 읽기 전용으로 표시&lt;/li&gt;&lt;/ul&gt; |
 | Footer | 진입 경로에 따른 아래 버튼 구성을 적용한다. |
+
+- S15의 예약자 아바타는 [대시보드 프로필 아바타](../policy/Policy_03_권한_및_기존_예약.md#11-대시보드-프로필-아바타) 기준을 따른다.
 
 | 케이스 | 조건 | 명세 |
 | --- | --- | --- |
@@ -3809,6 +3825,8 @@ Web_dc_12_즉시_저장_및_예약_취소.md
 | Header | 저장 여부를 확인하는 제목을 표시한다. |
 | Body | &lt;ul&gt;&lt;li&gt;기존 수정 예약이 있으며, 저장 시 구성원 정보가 즉시 수정되고 기존 예약은 취소됨을 안내&lt;/li&gt;&lt;li&gt;기존 예약자&lt;/li&gt;&lt;li&gt;1번 기존 예약과 저장할 내용 비교&lt;/li&gt;&lt;li&gt;기존 예약 적용일을 읽기 전용으로 표시&lt;/li&gt;&lt;/ul&gt; |
 | Footer | &lt;ul&gt;&lt;li&gt;2번 [취소] 버튼&lt;/li&gt;&lt;li&gt;3번 [저장] 버튼&lt;/li&gt;&lt;/ul&gt; |
+
+- S17의 기존 예약자 아바타는 [대시보드 프로필 아바타](../policy/Policy_03_권한_및_기존_예약.md#11-대시보드-프로필-아바타) 기준을 따른다.
 
 ## 1. 기존 예약과 저장할 내용 비교
 
