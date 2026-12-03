@@ -564,7 +564,7 @@ select.sf-Input { padding-right:var(--spacing08); }
 .email-footer div + div { margin-top:2px; }
 .email-footer a { color:inherit; text-decoration:none; }
 .email-footer a:hover,.email-footer a:focus-visible { text-decoration:underline; }
-.email-footer p { margin:var(--spacing08) 0 0; }
+.email-footer .fallback-footer { margin:0 0 var(--spacing20); }
 
 /* Bulk failures are subordinate to the result summary. */
 .email .bulk-result-attachment { display:inline-block; max-width:100%; overflow-wrap:anywhere; margin-top:var(--spacing08); }
@@ -1402,11 +1402,10 @@ window.WF_DATA = {
       "asIs": "01-member-list.png",
       "notes": [
         "예약자가 수신할 수 없으면 성공·실패 등 모든 최종 결과를 해당 고객사의 활성 ADMIN 전체에게 대체 발송한다. 멀티관리자와 운영자는 제외한다.",
-        "제목을 제외한 본문은 개별 E1·일괄 E2의 해당 결과를 따른다. 푸터 마지막에 대체 수신 설명을 추가한다.",
+        "제목을 제외한 본문은 개별 E1·일괄 E2의 해당 결과를 따른다. 결과 본문 다음에 대체 수신 사유를 안내하고 공통 푸터를 표시한다.",
         "케이스 버튼으로 개별 적용 완료·적용 실패, 일괄 정상 처리·일부 실패·전체 실패 예시를 확인한다.",
         "실패 없는 일괄 결과는 정상 처리이며 실패 구성원 명단은 표시하지 않는다. 일괄 결과는 E2와 같은 순서와 인원 기준으로 표시하며, 51명부터는 같은 실패 명단 엑셀을 첨부한다.",
         "수신 가능한 활성 ADMIN이 없으면 사용자 이메일을 생략하고 감사 이력과 내부 운영 오류를 남긴다. 원래 일괄 대상 0명 시 결과 이메일 생략은 유지한다.",
-        "일반 발송 목적 문장은 생략하고 대체 수신 사유만 푸터 마지막에 유지한다.",
         "발송 시점에 예약자가 비활성 상태이거나 관리 권한을 잃었거나 이메일이 없거나 유효하지 않을 때 대체 수신을 적용한다. 같은 고객사의 활성 ADMIN 전체에게 발송하고 멀티관리자·운영자는 제외한다.",
         "이메일 제목만 구성원 정보 수정 예약의 처리 결과를 안내드립니다.로 통일한다. 본문 상단은 E1·E2의 각 결과 문구를 사용한다.",
         "일괄 결과는 E2와 동일하게 실제 예약 항목명으로 수정 완료·수정 실패를 구분한다."
@@ -1541,7 +1540,7 @@ if(reserved){if(existing)body+=`<div class="sf-Callout warning reset-existing-wa
 return modal(t('resetTitle'),body,reservationViewButton(state.resetScope,true)+registrationExitButton('취소','data-action="cancel-dialog"')+reservationButton('확인',`data-action="submit-reset" ${reserved&&(!state.date[key]||registrationPending())?'disabled':''}`,true,reserved&&registrationPending()),false,false).replace('class="sf-Modal"','class="sf-Modal reset-confirm"');}
 function bulkConflict(){return bulkSaveDialog(true);}
 function statusScreen(){if(state.status==='complete')return `<div class="edit-shell"><div class="edit-heading">구성원 관리</div><div class="edit-main"><div class="sf-Card">${table(['이름','사번','직무'],[['김민지','A-1024','매장직']])}</div><div class="status-toast" role="status"><span class="success-check">${shoplIcon('Check')}</span>${h(t('registered'))}</div></div></div>`;const old=state.requestError;const toast=state.status==='network'?t('registerError'):state.status==='permission'?t('permissionError'):state.status==='race'?t('raceError'):'';state.requestError='';if(!state.date.status&&!state.dateInput.status)state.date.status='2026-11-20';let result=scheduleDialog('status',state.status==='race');if(state.status==='permission')result=result.replace('data-action="submit"','disabled data-action="submit"');if(toast)result=result.replace('class="mock-backdrop"','class="mock-backdrop has-status-toast"').replace(/<\/div>$/,`<div class="status-toast preview-error-toast" role="alert"><span class="error-mark" aria-hidden="true">!</span>${h(toast)}</div></div>`);state.requestError=old;return result;}
-function emailFooter(fallback=false){return `<footer class="email-footer"><div>Copyright Shopl &amp; Company, Inc. All rights reserved.</div><div>샤플앤컴퍼니 · 문의 <a href="mailto:support@shoplworks.com">support@shoplworks.com</a></div><div>서울특별시 강남구 도곡로 111 미진빌딩 8층</div>${fallback?`<p class="fallback-footer">${h(t('fallbackDetail'))}</p>`:''}</footer>`;}
+function emailFooter(fallback=false){return `<footer class="email-footer">${fallback?`<p class="fallback-footer">${h(t('fallbackDetail'))}</p>`:''}<div>Copyright Shopl &amp; Company, Inc. All rights reserved.</div><div>샤플앤컴퍼니 · 문의 <a href="mailto:support@shoplworks.com">support@shoplworks.com</a></div><div>서울특별시 강남구 도곡로 111 미진빌딩 8층</div></footer>`;}
 function emailFrame(subject,body,fallback=false){if(fallback){subject='구성원 정보 수정 예약의 처리 결과를 안내드립니다.';}return `<div class="mail-client"><div class="mail-subject">${h(subject)}</div><div class="mail-pad"><article class="email"><div class="email-brand">shopl</div>${body}${emailFooter(fallback)}</article></div></div>`;}
 function commonInfo(result,bulk=false){const entries=[[t('creator'),'김서연'],[t('createdDate'),'2026.11.12'],[t('dateLabel'),'2026.11.20'],[t('result'),result],[t('processedAt'),bulk ? bulkResultPreviewTime.slice(0,16) : '2026.11.20 00:03']];return `<dl>${entries.filter(([k])=>!bulk||k!==t('result')).map(([k,v])=>`<dt>${h(k)}</dt><dd${k===t('result')?' class="result-emphasis"':''}>${h(v)}</dd>`).join('')}</dl>`;}
 function modificationTable(rows){return `<span class="section-label">${h(t('reservedChanges'))}</span>${reservationValueTable(rows)}`;}
@@ -2812,7 +2811,7 @@ Policy_05_이메일_알림.md
 
 - 관리자 대체 수신의 모든 케이스는 이메일 제목만 `구성원 정보 수정 예약의 처리 결과를 안내드립니다.`로 통일한다.
 - 본문 상단 타이틀을 포함한 본문은 원래 개별·일괄 결과 이메일을 따른다.
-- 다른 점은 공통 푸터 마지막에 예약자에게 전달할 수 없어 관리자에게 대신 발송됐다는 설명을 추가하는 것이다.
+- 결과 본문 바로 아래에 `예약자에게 처리 결과를 전달할 수 없어, 관리자에게 결과 알림이 대신 발송되었습니다.`(vc_1291_63)를 한 번 표시한다.
 - 개별 실패 안내 및 일괄 결과의 본문 표시 범위·정렬·첨부 파일은 원래 결과 이메일과 동일하다.
 
 ## 8. 제목과 푸터
@@ -2825,7 +2824,7 @@ Policy_05_이메일_알림.md
   3. `서울특별시 강남구 도곡로 111 미진빌딩 8층`
 - 문의 이메일을 선택하면 해당 주소로 메일을 작성할 수 있다.
 - 일반 발송 목적 설명과 다른 기능의 수신 제외·설정 경로는 표시하지 않는다.
-- 관리자 대체 수신 사유는 공통 푸터 정보 다음 마지막에 표시한다.
+- 관리자 대체 수신 메일에서는 대체 수신 안내 다음에 공통 푸터 세 줄을 표시한다.
 
 ## 9. 발송 이력
 
@@ -3162,6 +3161,8 @@ Email_dc_04_관리자_대체_수신.md
 진입 경로:
 - 구성원 정보 수정 예약 &gt; 최종 처리 결과 확정 &gt; 예약자에게 결과 전달 불가
 
+&gt; 프레임: [E6 · 관리자 대체 수신](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3059-4441)
+
 ---
 
 - 와이어프레임 E6에 해당한다.
@@ -3191,23 +3192,21 @@ Email_dc_04_관리자_대체_수신.md
 
 **이메일에 표시되는 내용**
 
-## 1. 이메일 제목 및 본문
+## 1. [이메일 제목 및 본문](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3030-5440)
 
-- 모든 케이스의 이메일 제목은 `구성원 정보 수정 예약의 처리 결과를 안내드립니다.`로 통일한다.
+- 제목은 [이메일 알림 정책](../policy/Policy_05_이메일_알림.md#7-관리자-대체-수신)의 관리자 대체 수신 공통 제목을 사용한다.
 - 개별 결과의 ‘예약 내용’ 표에는 예약 항목과 목표값을 `정보 | 수정할 내용` 두 열로 표시한다. 일괄 결과는 E2의 집계·목록을 사용한다.
-- 본문 상단 타이틀은 원래 E1·E2의 각 결과 문구를 그대로 사용한다. 아래 재사용 기준에서 이메일 제목만 제외한다.
+- 개별 메일 본문은 E1의 적용 완료·실패 안내로, 일괄 메일 본문은 E2의 공통 결과 안내 한 문장으로 시작한다.
 
 | 케이스 | 조건 | 명세 |
 | --- | --- | --- |
-| Case 1-1 | 개별 적용 완료 | [개별 처리 결과 이메일](Email_dc_01_개별_처리_결과.md)의 E1 적용 완료 본문·처리 결과를 그대로 사용한다. |
-| Case 1-2 | 개별 적용 실패 | [개별 처리 결과 이메일](Email_dc_01_개별_처리_결과.md)의 E1 적용 실패 본문과 해당 실패 원인 문구를 그대로 사용한다. |
-| Case 1-3 | 일괄 정상 처리·일부 실패·전체 실패 | [일괄 처리 결과 이메일](Email_dc_02_일괄_처리_결과.md)의 본문·집계와 같은 실패 명단을 사용한다. 실패 구성원 1~50명은 본문에 전원, 51명 이상은 업로드 순서상 앞 20명과 ‘외 N명’을 표시하고 전원을 담은 같은 엑셀 파일을 첨부한다. 파일명·시트 구성·기준 시각은 [수정 예약 실패 내역 엑셀 명세](Excel_dc_01_수정_예약_실패_내역.md)를 따른다. 일부 실패 구성원의 수정 완료·수정 실패는 정보 범위명이 아닌 실제 예약 항목명으로 표시한다. 구성원별 실패 원인을 추가하지 않는다. |
+| Case 1-1 · [E6-1](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3030-5481) | 개별 적용 완료 | [개별 처리 결과 이메일](Email_dc_01_개별_처리_결과.md)의 E1 적용 완료 본문·처리 결과를 그대로 사용한다. |
+| Case 1-2 · E6-2 | 개별 적용 실패 | [E1-2 개별 실패 시안](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3030-5264)의 본문을 사용하고, [EMAIL 01의 실패 원인별 설명](Email_dc_01_개별_처리_결과.md#6-적용-실패-원인별-설명) 중 해당하는 문구를 표시한다. 이메일 제목과 대체 수신 안내는 E6 기준을 따른다. |
+| Case 1-3 · [E6-3](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3030-5542) | 일괄 정상 처리·일부 실패·전체 실패 | [일괄 처리 결과 이메일](Email_dc_02_일괄_처리_결과.md)의 본문·집계와 같은 실패 명단을 사용한다. 실패 구성원 1~50명은 본문에 전원, 51명 이상은 업로드 순서상 앞 20명과 ‘외 N명’을 표시하고 전원을 담은 같은 엑셀 파일을 첨부한다. 파일명·시트 구성·기준 시각은 [수정 예약 실패 내역 엑셀 명세](Excel_dc_01_수정_예약_실패_내역.md)를 따른다. 일부 실패 구성원의 수정 완료·수정 실패는 정보 범위명이 아닌 실제 예약 항목명으로 표시한다. 구성원별 실패 원인을 추가하지 않는다. |
 
-## 2. 대체 수신 설명
+## 2. [대체 수신 설명](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3091-4713)
 
-- 일반 결과 이메일과 동일한 공통 푸터 정보 다음 마지막에 아래 문장을 추가한다.
-- `예약자에게 처리 결과를 전달할 수 없어, 관리자에게 결과 알림이 대신 발송되었습니다.` (vc_1291_63)
-- 저작권·회사명·문의 이메일·주소보다 앞에 배치하거나, 공통 정보 또는 예약 내용 표 바로 아래로 옮기지 않는다.
+- 개별·일괄 모두 결과 본문 다음에 관리자 대체 수신 사유를 한 번 안내한다. 그 아래에 공통 푸터의 저작권, 회사명·문의 이메일, 주소를 차례로 표시한다.
 
 ────────────────────────────────────────
 
