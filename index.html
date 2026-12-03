@@ -1389,7 +1389,7 @@ window.WF_DATA = {
       "asIs": "04-basic-info-edit.png",
       "notes": [
         "검토 도구에서 단독 취소·즉시 수정 단건·즉시 수정 일괄을 선택한다.",
-        "단독 취소는 예약 내용을, 즉시 수정 단건은 기존 예약과 수정됨을 비교한다.",
+        "단독 취소는 예약 내용을 표시한다. 개별 즉시 수정은 기존 예약 항목과 실제 변경 항목을 합쳐 수정 화면 순서대로 표시한다. 기존 예약 열에는 예약 목표값만, 수정됨 열에는 실제 저장된 최종값만 표시한다.",
         "즉시 수정 일괄은 수신자별 50명까지 전원, 51명부터는 업로드 순서의 앞 20명과 나머지 인원을 표시한다. 51명부터 남은 인원 아래에 다운로드 안내 문구와 [다운로드] 버튼을 차례로 표시한다. 목록 다음에 구성원 정보 확인 안내를 표시한다.",
         "본인의 단독 취소는 미발송하며, 즉시 수정은 본인 예약도 발송한다. 관리자 대체 발송은 적용하지 않는다.",
         "기존 예약자의 이메일 주소가 없거나 유효하지 않으면 변경·취소 알림을 발송하지 않고, 발송하지 못한 사유를 내부 이력에 남긴다. 관리자 대체 발송은 하지 않으며 예약 변경·취소는 정상 처리한다. 작업한 사용자에게 별도 경고를 추가하지 않는다."
@@ -1712,7 +1712,18 @@ function cancellationConfirmDialog() {
     + reservationButton('취소', 'data-review="confirm-cancel"' + disabled, true, pending);
   return modal('수정 예약을 취소하시겠습니까?', '<p class="guide">이 예약 한 건만 취소되며 구성원 정보는 바뀌지 않습니다.</p>', footer, false, false) + managerError();
 }
-function comparisonRows(oldRows,newRows){return [...new Set([...oldRows,...newRows].map(r=>r[0]))].map(label=>{const old=oldRows.find(r=>r[0]===label),next=newRows.find(r=>r[0]===label);return [label,old?old[2]:t('notModified'),next?next[1]+' → '+next[2]:t('notModified')];});}
+function comparisonRows(orderedFields) {
+  const displayValue = value => value === '' || value == null ? '없음' : value;
+  const rows = [];
+  for (const {field, target, before, after} of orderedFields) {
+    const changed = displayValue(before) !== displayValue(after);
+    if (target === undefined && !changed) continue;
+    const reserved = target === undefined ? t('notModified') : displayValue(target);
+    const saved = changed ? displayValue(after) : t('notModified');
+    rows.push([field, reserved, saved]);
+  }
+  return rows;
+}
 function immediateRows(){const r=selectedReservation();if(manager.reset){const before=r.scope==='fixed'?workplaceNames([entryOriginal.fixed]):workplaceNames(entryOriginal.assigned);return [[scopeNames[r.scope],before,'없음']];}return entryChanges(r.scope);}
 function immediateComparisonRows(reservation) {
   // The sample edit form has separate job and rank controls for one displayed field.
@@ -1830,7 +1841,10 @@ function cancellationCountControl(isBulk) {
     ['sample', '기본 예시'], ['50', '50명'], ['51', '51명']
   ]);
 }
-function cancellationEmail(immediate=false){if(immediate&&state.cancelEmailCase==='bulk')return groupedChangeEmail(true);const rows=immediate?comparisonRows([['직무/직급','사원','대리']],[['직무/직급','주임','과장'],['등급','B','A']]):[['직무/직급','사원','대리']];return emailFrame('구성원 정보 수정 예약이 취소되었습니다.',`<h2>${immediate?'구성원 정보가 수정되어 기존 수정 예약이 취소되었습니다.':'다른 구성원에 의해 수정 예약이 취소되었습니다.'}</h2><dl><dt>${immediate?'수정자':'예약 취소자'}</dt><dd>김서연</dd><dt>예약 취소 일시</dt><dd>2026.11.18 14:30</dd><dt>예약 적용일</dt><dd>2026.11.20</dd></dl>${person('김샤플','1024')}<span class="section-label">예약 내용</span>${immediate?table(['정보','기존 예약','수정됨'],rows):reservationValueTable(rows)}`);}
+function cancellationEmail(immediate=false){if(immediate&&state.cancelEmailCase==='bulk')return groupedChangeEmail(true);const rows=immediate?comparisonRows([
+  {field:'추가 표시 이름', before:'샤플이', after:''},
+  {field:'직무/직급', target:'주임'}
+]):[['직무/직급','사원','대리']];return emailFrame('구성원 정보 수정 예약이 취소되었습니다.',`<h2>${immediate?'구성원 정보가 수정되어 기존 수정 예약이 취소되었습니다.':'다른 구성원에 의해 수정 예약이 취소되었습니다.'}</h2><dl><dt>${immediate?'수정자':'예약 취소자'}</dt><dd>김서연</dd><dt>예약 취소 일시</dt><dd>2026.11.18 14:30</dd><dt>예약 적용일</dt><dd>2026.11.20</dd></dl>${person('김샤플','1024')}<span class="section-label">예약 내용</span>${immediate?table(['정보','기존 예약','수정됨'],rows):reservationValueTable(rows)}`);}
 function beginImmediate(scope,reset=false){const r=activeReservation(scope);if(!r)return false;manager.selected=r.id;manager.origin=state.screen;manager.reset=reset;go('S17');return true;}
 function applyImmediateSample(){const scope=selectedReservation().scope;if(manager.reset){if(scope==='fixed')entryOriginal.fixed=entryDraft.fixed='';else entryOriginal.assigned=entryDraft.assigned=[];}else if(scope==='basic'){Object.keys(basicLabels).forEach(key=>{const value=normalizedBasicValue(key,state.form[key],original[key]);original[key]=state.form[key]=value;});}else if(scope==='group')Object.assign(entryOriginal.group,JSON.parse(JSON.stringify(entryDraft.group)));else if(scope==='fixed')entryOriginal.fixed=entryDraft.fixed;else entryOriginal.assigned=[...entryDraft.assigned];}
 function requestDetailCancellation() {
@@ -2903,8 +2917,9 @@ Policy_05_이메일_알림.md
 - 단독 취소 상단 안내는 `다른 구성원에 의해 수정 예약이 취소되었습니다.`다.
 - 즉시 저장에 따른 취소 상단 안내는 `구성원 정보가 수정되어 기존 수정 예약이 취소되었습니다.`다.
 - 단독 취소와 단건 즉시 저장 알림은 작업자(단독 취소는 예약 취소자, 즉시 수정은 수정자), 예약 취소 일시, 기존 예약 적용일, 대상 구성원, 예약 내용을 표시한다. 정보 범위는 별도 항목으로 표시하지 않는다. 일괄 즉시 저장 알림은 11항을 따른다.
-- 단독 취소의 예약 내용 표에는 ‘정보’와 ‘수정할 내용’ 두 열을 표시한다. 즉시 저장에 따른 취소는 정보·기존 예약·수정됨으로 비교한다.
-- 기존 예약 열에는 취소된 예약의 목표값을, 수정됨 열에는 실제 저장 직전·직후 값을 표시한다. 같은 정보 범위에서 실제 변경한 항목만 표시하고 한쪽에 없으면 수정하지 않음, 실제 빈 값이면 없음으로 표시한다.
+- 단독 취소의 예약 내용 표에는 ‘정보’와 ‘수정할 내용’ 두 열을 표시한다. 단건 즉시 저장에 따른 취소는 정보·기존 예약·수정됨으로 비교한다.
+- 단건 즉시 수정 비교표에는 같은 정보 범위에서 취소된 예약에 포함된 항목과 즉시 저장으로 값이 바뀐 항목을 합쳐 표시한다. 원래 수정 화면의 필드 순서를 따르며, 양쪽에 있는 항목도 한 행에 표시한다.
+- 기존 예약 열에는 취소된 예약의 목표값만 표시한다. 수정됨 열에는 즉시 수정으로 값이 바뀐 항목의 실제 저장된 최종값만 표시한다. 한쪽에 해당 항목이 없으면 수정하지 않음, 실제 빈 값이면 없음으로 표시한다.
 - 변경·취소 알림은 관리자 대체 발송을 하지 않는다. 계정 비활성·관리 권한 상실 시 알림을 생략하고 이력을 남긴다. 단순 전송 실패도 별도 기록하며 취소·저장 결과는 되돌리지 않는다.
 - 기존 예약자의 이메일 주소가 없거나 유효하지 않으면 변경·취소 알림을 발송하지 않고, 발송하지 못한 사유를 내부 이력에 남긴다. 관리자 대체 발송은 하지 않으며 예약 변경·취소는 정상 처리한다. 작업한 사용자에게 별도 경고를 추가하지 않는다.
 
@@ -3359,18 +3374,18 @@ Email_dc_05_예약_취소_알림.md
 
 진입 경로:
 - 다른 구성원이 예약 상세에서 예약 취소 성공
-- ~~다른 구성원이 즉시 저장과 기존 예약 취소를 함께 성공~~ [Update!]
-- 앱 또는 대시보드에서 즉시 저장과 기존 예약 취소가 함께 성공 [Update!]
+- 앱 또는 대시보드에서 즉시 저장과 기존 예약 취소가 함께 성공
+
+&gt; 프레임: [E4 · 예약 취소 알림](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3059-4443)
 
 ---
 
-- 와이어프레임 E4에서 단독 취소·즉시 저장에 따른 취소 케이스를 선택한다.
+- 와이어프레임 E4에 해당한다.
 - 기존 예약자에게 예약이 취소되었음을 알리고, 단건 즉시 저장은 실제 수정 내용을, 일괄 즉시 저장은 인원과 취소된 예약의 수정 예정 항목을 안내한다.
 
 ## 발송 조건 및 수신자
 
-- ~~예약자와 취소자가 다를 때 기존 예약자에게 발송한다. 본인 취소에는 발송하지 않는다.~~ [Update!]
-- 즉시 수정으로 예약이 취소되면 앱·대시보드 모두 기존 예약자에게 발송하며, 수정자가 기존 예약자여도 발송한다. 단독 취소는 다른 사람이 취소했을 때만 발송한다. [Update!]
+- 즉시 수정으로 예약이 취소되면 앱·대시보드 모두 기존 예약자에게 발송하며, 수정자가 기존 예약자여도 발송한다. 단독 취소는 다른 사람이 취소했을 때만 발송한다.
 - E4 일괄 즉시 저장은 한 번의 작업에서 같은 기존 예약자에게 보낼 내용만 한 통으로 묶는다. 다른 작업은 합치지 않는다. E4 단독 취소는 작업마다 발송한다.
 - 단독 취소는 취소 성공 후 발송한다. 즉시 저장에 따른 취소는 즉시 저장과 예약 취소가 모두 성공한 뒤 발송한다.
 - 새 예약으로 교체했다면 E3 예약 변경 알림만 발송하며 이 취소 알림을 중복 발송하지 않는다.
@@ -3384,39 +3399,36 @@ Email_dc_05_예약_취소_알림.md
 
 **이메일에 표시되는 내용**
 
-## 1. 제목 및 상단 안내
+## 1. [제목 및 상단 안내](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3091-4784)
 
 - 제목은 E3과 같은 `구성원 정보 수정 예약이 취소되었습니다.`다. [Shopl] 접두사는 붙이지 않는다.
 
 | 케이스 | 조건 | 명세 |
 | --- | --- | --- |
-| Case 1-1 | E4 단독 취소 | 상단 안내는 `다른 구성원에 의해 수정 예약이 취소되었습니다.`다. |
-| Case 1-2 | E4 즉시 저장과 함께 취소 | ~~상단 안내는 `다른 구성원이 수정 예약을 취소하고 구성원 정보를 수정했습니다.`다.~~ [Update!] 상단 안내는 `구성원 정보가 수정되어 기존 수정 예약이 취소되었습니다.`다. [Update!] |
+| Case 1-1 · [E4-1](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3032-5296) | E4 단독 취소 | 상단 안내는 `다른 구성원에 의해 수정 예약이 취소되었습니다.`다. |
+| Case 1-2 · [E4-2](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3032-5357) / [E4-3](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3032-5394) | E4 즉시 저장과 함께 취소 | 상단 안내는 `구성원 정보가 수정되어 기존 수정 예약이 취소되었습니다.`다. |
 
-## 2. 취소 정보
+## 2. [취소 정보](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3091-4793)
 
-- ~~단독 취소와 즉시 수정·단건은 상단 안내 아래에 예약 취소자 → 예약 취소 일시 → 예약 적용일을 같은 정보 영역에 표시한 뒤 대상 구성원을 표시한다.~~ [Update!]
-- 단독 취소와 즉시 수정·단건은 상단 안내 아래에 작업자(단독 취소는 예약 취소자, 즉시 수정은 수정자) → 예약 취소 일시 → 예약 적용일을 같은 정보 영역에 표시한 뒤 대상 구성원을 표시한다. [Update!]
+- 단독 취소와 즉시 수정·단건은 상단 안내 아래에 작업자(단독 취소는 예약 취소자, 즉시 수정은 수정자) → 예약 취소 일시 → 예약 적용일을 같은 정보 영역에 표시한 뒤 대상 구성원을 표시한다.
 - 예약 취소 일시는 작업이 성공한 시각을 고객사 시간대 기준 분 단위까지 표시한다.
 - 단독 취소와 단건 즉시 저장의 대상 구성원은 이름 (사번값) 형식이며 사번이 없으면 이름만 표시한다. 단독 취소는 취소 완료 시점, 즉시 저장에 따른 취소는 저장·취소 완료 시점의 값을 사용한다.
 - 예약 적용일은 취소된 기존 예약의 적용 예정일이다. 정보 범위는 별도 항목으로 표시하지 않고, 예약 내용 표에서 실제 수정 항목을 보여준다.
 
-## 3. 예약 내용 · 단독 취소 및 단건 즉시 저장
+## 3. [예약 내용 · 단독 취소 및 단건 즉시 저장](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3032-5282)
 
 | 케이스 | 조건 | 명세 |
 | --- | --- | --- |
-| Case 3-1 | E4 단독 취소 | &lt;ul&gt;&lt;li&gt;예약 내용 제목 아래 ‘정보’와 ‘수정할 내용’ 두 열을 표시한다.&lt;/li&gt;&lt;li&gt;취소된 예약에 포함된 항목과 목표값만 표시한다.&lt;/li&gt;&lt;/ul&gt; |
-| Case 3-2 | E4 단건 즉시 저장과 함께 취소 | &lt;ul&gt;&lt;li&gt;예약 내용 제목 아래 정보·기존 예약·수정됨으로 비교한다.&lt;/li&gt;&lt;li&gt;기존 예약 열에는 취소된 예약의 목표값을 표시한다.&lt;/li&gt;&lt;li&gt;수정됨은 실제 저장 직전 → 저장 직후 값이다.&lt;/li&gt;&lt;li&gt;같은 정보 범위의 실제 변경 항목만 표시한다.&lt;/li&gt;&lt;/ul&gt; |
+| Case 3-1 · [E4-1](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3032-5296) | E4 단독 취소 | &lt;ul&gt;&lt;li&gt;예약 내용 제목 아래 ‘정보’와 ‘수정할 내용’ 두 열을 표시한다.&lt;/li&gt;&lt;li&gt;취소된 예약에 포함된 항목과 목표값만 표시한다.&lt;/li&gt;&lt;/ul&gt; |
+| Case 3-2 · [E4-2](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3032-5357) | E4 단건 즉시 저장과 함께 취소 | &lt;ul&gt;&lt;li&gt;예약 내용 제목 아래 정보·기존 예약·수정됨으로 비교한다.&lt;/li&gt;&lt;li&gt;같은 정보 범위에서 취소된 예약에 포함된 항목과 즉시 저장으로 값이 바뀐 항목을 합쳐, 원래 수정 화면의 필드 순서대로 한 번씩 표시한다.&lt;/li&gt;&lt;li&gt;기존 예약 열에는 예약한 목표값만 표시한다.&lt;/li&gt;&lt;li&gt;수정됨 열에는 즉시 수정으로 값이 바뀐 항목의 실제 저장된 최종값만 표시한다.&lt;/li&gt;&lt;/ul&gt; |
 
 - 단건 표와 일괄 목록의 항목명은 직무/직급·등급·이메일·고정 근무지·담당 근무지 등 실제 수정 항목명으로 통일한다.
 - 한쪽에 없는 항목은 수정하지 않음, 실제 빈 값은 없음으로 표시한다. 여러 값은 콤마로 구분해 모두 표시한다.
 - E4에는 새 예약 적용일이 없다. 실제 수정 시각은 예약 취소 일시와 함께 완료된 작업의 시각이다.
 
-- E4의 검토 도구에서 단독 취소·즉시 수정(단건)·즉시 수정(일괄) 케이스를 선택한다. 실제 이메일에는 선택 도구를 표시하지 않는다.
-## 4. 일괄 즉시 저장의 인원 요약과 구성원 목록
+## 4. [일괄 즉시 저장의 인원 요약과 구성원 목록](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3032-5370)
 
-- ~~상단 안내·예약 취소자·예약 취소 일시를 한 번 표시한다.~~ [Update!]
-- 상단 안내·수정자·예약 취소 일시를 한 번 표시한다. [Update!]
+- 상단 안내·수정자·예약 취소 일시를 한 번 표시한다.
 - 대상 구성원 수는 이 메일에 포함된 구성원을 중복 없이 집계한다. 같은 구성원의 여러 범위가 취소돼도 1명이다.
 - 대상 구성원 수 아래에 `수정 예약 취소` 제목을 표시한다. 구성원마다 한 줄로 `김샤플(1024) - 직무/직급, 담당 근무지`처럼 표시하며, 사번이 없으면 이름만 표시한다. 각 줄에 수정 취소 문구를 반복하지 않는다.
 - 수신자별 취소 구성원 1~50명은 업로드 순서대로 전원을 표시한다. 51명 이상이면 앞 20명 아래에 ‘외 N명’(전체 인원 − 20), ‘전체 취소 명단은 엑셀로 다운로드할 수 있습니다.’, [다운로드] 버튼을 차례로 표시한다. 50명 이하는 다운로드 안내와 버튼을 표시하지 않는다.
@@ -3426,7 +3438,7 @@ Email_dc_05_예약_취소_알림.md
 - 단건의 대상 구성원 영역과 예약 내용 비교 표를 반복하지 않는다. 기존 예약 적용일과 실제 수정 전후 값도 표시하지 않는다. 여러 예약의 적용일이 서로 다를 수 있으므로 일괄 취소 정보 영역에도 공통 예약 적용일을 표시하지 않는다.
 - 목록과 다운로드 버튼(표시되는 경우) 다음에 구성원 정보에서 현재 값을 확인할 수 있음을 안내한다. 이 안내에는 구성원 정보 화면으로 이동하는 링크를 제공하지 않는다.
 
-## 5. 공통 푸터
+## 5. [공통 푸터](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3091-4796)
 
 - 본문 다음에 기존 이메일 공통 푸터를 표시한다. 관리자 대체 수신 사유를 추가하지 않는다.
 
