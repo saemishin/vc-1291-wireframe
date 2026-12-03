@@ -656,6 +656,12 @@ select.sf-Input { padding-right:var(--spacing08); }
 <style id="reservation-entry-placement">
 .edit-footer > .reservation-entry-link,.sf-Modal .footer > .reservation-entry-link { margin-right:auto; }
 .bulk-preview-table .uploaded-members-heading { display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; column-gap:24px; row-gap:12px; }
+.workplace-reservation-menu { position:relative; margin-right:auto; }
+.workplace-reservation-menu summary { cursor:pointer; list-style:none; }
+.workplace-reservation-menu summary::-webkit-details-marker { display:none; }
+.workplace-reservation-menu summary::after { content:"▾"; margin-left:6px; }
+.workplace-menu-items { position:absolute; bottom:calc(100% + 4px); left:0; z-index:2; display:grid; min-width:140px; padding:4px; border:1px solid #ddd; border-radius:8px; background:white; }
+.workplace-menu-items .sf-Button { justify-content:flex-start; white-space:nowrap; }
 .reservation-entry-link .sf-icon { width:16px; height:16px; }
 </style>
 <style>
@@ -1032,7 +1038,7 @@ window.WF_DATA = {
         "이 화면이 저장 예약 버튼을 추가할 기존 입력·선택 화면이다. 설명 패널의 예시 데이터와 체크박스는 검토 도구이고 실제 제품 UI가 아니다.",
         "원래 저장/적용 버튼 옆에 저장 예약을 추가한다. 예약 버튼은 기존 저장과 같은 권한·입력 검증을 충족하고, 최종 저장값 기준으로 실제 변경이 있을 때 활성화된다. 입력한 실제 수정값이 다음 S6/S7 표로 전달된다.",
         "저장 예약은 기존 예약이 없으면 S6, 있으면 S7으로 진입한다. 예약 팝업에서 취소하면 입력·선택한 값을 유지하고 이 화면으로 돌아온다. 초기화 화면으로 연결하지 않는다.",
-        "기본 정보 폼 배치를 유지한다. 이름·이메일·휴대폰 번호·직무/직급·입사일·사번과 저장 버튼 옆의 저장 예약을 확인한다. 닉네임 등 고객사별 옵션은 현행 조건을 따른다.",
+        "기본 정보 폼 배치를 유지한다. 이름·이메일·휴대폰 번호·직무/직급·등급·입사일·사번과 저장 버튼 옆의 저장 예약을 확인한다. 닉네임 등 고객사별 옵션은 현행 조건을 따른다.",
         "실제 수정 정보는 화면 표시값이 아니라 즉시 저장 후 최종 반영될 값으로 판정한다. 문자열 앞뒤 공백, 휴대폰 숫자화, 이메일 소문자 저장, 입사일 형식 변환을 반영한 뒤 원래 값과 같으면 제외한다. 유효한 선택 항목 비우기는 변경이지만 이메일 빈 입력은 삭제 예약으로 해석하지 않는다.",
         "기존 예약이 있으면 기존 예약 내역 버튼을 제공한다. 개별은 S15 상세, 일괄은 S14 목록에서 조회·단건 취소한다. 취소 후 편집·선택·파일 내용은 유지한다.",
         "즉시 저장·적용도 같은 범위의 예약을 검사한다. 있으면 S17에서 지금 저장하고 예약 취소 또는 저장하지 않고 예약 유지를 선택한다."
@@ -1062,11 +1068,11 @@ window.WF_DATA = {
       "asIs": "06-fixed-workplace-select.png",
       "notes": [
         "이 화면이 적용 예약 버튼을 추가할 기존 입력·선택 화면이다. 설명 패널의 예시 데이터와 체크박스는 검토 도구이고 실제 제품 UI가 아니다.",
-        "원래 저장/적용 버튼 옆에 적용 예약을 추가한다. 두 버튼은 같은 권한·입력 유효성·실제 수정 여부 조건을 따른다. 입력한 실제 수정값이 다음 S6/S7 표로 전달된다.",
+        "기존 예약이 없으면 [적용 예약]을 푸터에 표시하고, 있으면 [예약] 메뉴의 첫 항목으로 표시한다. 두 버튼은 같은 권한·입력 유효성·실제 수정 여부 조건을 따른다. 입력한 실제 수정값이 다음 S6/S7 표로 전달된다.",
         "적용 예약은 기존 예약이 없으면 S6, 있으면 S7으로 진입한다. 예약 팝업에서 취소하면 입력·선택한 값을 유지하고 이 화면으로 돌아온다. 초기화 화면으로 연결하지 않는다.",
-        "사용자 제공 근무지 선택 캡처와 UserWorkInfoSection의 selectWorkplace 진입 기준이다. 검색·단일 선택·내 고정 근무지 표시와 취소/적용을 유지하고 적용 옆에 적용 예약을 둔다. 근무지명·코드·주소는 가상 예시로 대체했다.",
+        "사용자 제공 근무지 선택 캡처와 UserWorkInfoSection의 selectWorkplace 진입 기준이다. 검색·단일 선택·내 고정 근무지 표시와 취소/적용을 유지하고 기존 예약 유무에 따라 푸터를 구성한다. 근무지명·코드·주소는 가상 예시로 대체했다.",
         "고정근무지는 표시명이 아니라 근무지 ID로 변경 여부를 판정한다. Modal 바깥 영역 클릭으로 닫지 않으며, 같은 범위의 예약이 있으면 즉시 적용 전 S17에서 저장과 예약 취소를 함께 확인한다.",
-        "기존 예약이 있으면 기존 예약 내역 버튼을 제공한다. 개별은 S15 상세, 일괄은 S14 목록에서 조회·단건 취소한다. 취소 후 편집·선택·파일 내용은 유지한다.",
+        "기존 예약이 있으면 [예약] 메뉴의 두 번째 항목으로 [기존 예약 내역]을 제공한다. 개별은 S15 상세, 일괄은 S14 목록에서 조회·단건 취소한다. 취소 후 편집·선택·파일 내용은 유지한다.",
         "즉시 저장·적용도 같은 범위의 예약을 검사한다. 있으면 S17에서 지금 저장하고 예약 취소 또는 저장하지 않고 예약 유지를 선택한다."
       ]
     },
@@ -1135,9 +1141,9 @@ window.WF_DATA = {
       "notes": [
         "설명 패널의 진입한 기존 수정 화면에서 기본 정보·그룹 및 권한·고정근무지·담당근무지 4개 경로를 선택한다. 팝업 바깥의 진입 경로와 예약 표 내용이 함께 전환된다. 경로·예시 선택은 검토 도구이며 제품 UI가 아니다.",
         "기본 정보·그룹/권한·고정/담당근무지 수정 화면의 저장 예약에서 같은 범위의 기존 예약이 있으면 이 공통 팝업을 사용한다. 새로 하려는 작업은 정보 수정이다. 초기화 진입 화면이 아니다.",
-        "노란색 기존 예약 경고를 먼저 표시하고, 그 아래에 공통 기능·이메일 안내를 표시한다. 대상 구성원은 반복하지 않고 기존 예약자는 아바타·이름·그룹으로 표시한다. 예약자 영역은 배경색 없이 옅은 테두리 박스로 구분한다. 헤더 X는 제거하고 푸터 취소·예약을 유지한다.",
+        "예약 안내에 이어 기존 예약자와 기존 적용일을 표시하고, 비교표 바로 위에서 교체를 안내한다. 대상 구성원은 반복하지 않고 기존 예약자는 아바타·이름·그룹으로 표시한다. 예약자 영역은 배경색 없이 옅은 테두리 박스로 구분한다. 헤더 X는 제거하고 푸터 취소·예약을 유지한다.",
         "표 제목은 S6와 같은 예약 내용이다. 새 예약 컬럼은 글자 굵기로만 강조한다. 별도 배경색·글자 색은 사용하지 않으며 없음·수정하지 않음의 회색 표시는 유지한다.",
-        "표 아래에는 적용일 레이블 → 기존 예약 적용일 레이블과 그 다음 줄의 날짜 → 새 예약 적용일 입력칸을 세로 배치한다. 범위 안내는 새 입력칸 아래에 표시하며 오류 표시 중에는 숨긴다. 기존 날짜는 바꿀 수 없다.",
+        "기존 예약 적용일은 비교표 위에서 기존 예약자와 함께 읽기 전용으로 표시한다. 표 아래에는 새 예약 적용일 입력칸을 둔다. 범위 안내는 새 입력칸 아래에 표시하며 오류 표시 중에는 숨긴다. 기존 날짜는 바꿀 수 없다.",
         "취소는 기존 예약을 유지하고 진입한 S1/2/3/4로 돌아간다. 같은 수정 작업의 입력 내용·적용일을 유지한다.",
         "수정하지 않음은 새 예약에 포함되지 않는다는 뜻이다. 함께 취소되는 기존 예약의 수정 내용 전체를 비교한다.",
         "푸터 예약은 기존 예약 취소와 새 생성을 함께 처리한다. 권한·동시 변경·등록 실패 시 기존 예약을 유지한다.",
@@ -1158,7 +1164,7 @@ window.WF_DATA = {
         "현재 작업은 고정/담당근무지를 비우는 초기화다. 근무지를 다른 값으로 수정하는 새 예약은 S6/S7 공통 팝업을 사용한다.",
         "제목 초기화하시겠습니까?·즉시/예약 토글·취소/확인 푸터를 유지한다. S8·S9·S10은 하나의 초기화 확인 팝업을 상태별로 나누어 검토하는 화면 번호다.",
         "고정근무지와 담당근무지는 선택한 범위에 맞는 운영 초기화 확인창을 As-Is로 표시한다. 취소 시 실제 제품은 원래 상세로 돌아간다. 목업에서는 공통 S1 예시로 복귀를 대체한다.",
-        "예약 관련 안내·비교·날짜를 표시하지 않는다. 확인은 같은 범위의 기존 예약이 없으면 즉시 초기화하고, 있으면 S17 확인을 거친다. 예약 선택 시 기존 예약 유무에 따라 S9·S10 상태가 된다.",
+        "즉시 해제 안내를 표시하고 예약 비교와 적용일은 숨긴다. 확인은 같은 범위의 기존 예약이 없으면 즉시 초기화하고, 있으면 S17 확인을 거친다. 예약 선택 시 기존 예약 유무에 따라 S9·S10 상태가 된다.",
         "초기화 확인 Modal은 바깥 영역 클릭으로 닫지 않는다. 취소하면 현재 근무지와 기존 예약을 유지하고 구성원 상세의 근무 정보 화면으로 돌아간다.",
         "예약은 정보 범위별로 독립 관리한다. 예약 내역 보기는 같은 근무지 범위만 조회하며 취소해도 직급 등 다른 범위의 예약은 유지한다."
       ]
@@ -1194,7 +1200,7 @@ window.WF_DATA = {
         "설명 패널의 기존 예약에 담긴 내용은 과거 예약의 비교 예시다. 근무지 초기화 또는 다른 근무지로 수정 중 선택해도 지금 하려는 작업이 수정으로 바뀌지 않는다. 새 근무지 수정 예약을 확인하려면 S6 또는 S7을 연다.",
         "기존 예약도 초기화이면 양쪽 예약값은 모두 ‘없음’이고 적용일을 비교한다. 확인은 기존 취소와 새 예약 등록을 함께 처리하며 즉시 초기화하지 않는다. 기존 내용·적용일까지 같아도 유효한 새 날짜 입력 후 확인하면 일반 재등록 규칙을 적용한다.",
         "권한·동시 변경·등록 실패 시 기존 예약과 입력값을 유지한다. 성공 토스트는 예약되었습니다.이다. 날짜 오류는 범위 안내 대신 표시한다.",
-        "표시 순서는 즉시/예약 → 노란 기존 예약 주의 → 초기화 예약 안내 → 기존 예약자 → 예약 내용 → 적용일이다.",
+        "표시 순서는 즉시/예약 → 초기화 예약 안내 → 기존 예약자·기존 적용일 → 교체 주의 → 예약 내용 → 새 예약 적용일이다.",
         "날짜 입력의 공통 레이블은 예약 적용일이다. 기존 예약 적용일·새 예약 적용일은 그대로 사용한다.",
         "기존 예약 전체와 새 초기화 예약에 대한 현재 권한을 다시 검사한다. 비교 중 기존 예약이 바뀌면 오래된 예약을 취소하지 않고 입력값과 날짜를 유지한 채 최신 예약으로 다시 비교한다.",
         "예약은 정보 범위별로 독립 관리한다. 예약 내역 보기는 같은 근무지 범위만 조회하며 취소해도 직급 등 다른 범위의 예약은 유지한다."
@@ -1225,6 +1231,7 @@ window.WF_DATA = {
       "subtitle": "기존 예약 확인 후 새 예약 등록",
       "asIs": "01-member-list.png",
       "notes": [
+        "구성원은 아바타·이름·그룹, 예약자는 아바타·이름만 표시한다.",
         "같은 구성원·실제 수정 범위의 기존 예약을 목록으로 보여주고, 상세보기로 전체 내용을 확인한다.",
         "새 예약 적용일은 S11에서 선택한 날짜로 시작하며 이 화면에서도 입력·달력으로 수정할 수 있다. 닫으면 파일·검증 결과·변경한 날짜를 유지한 채 S5로 돌아간다.",
         "예약을 확정하면 기존 예약 취소와 새 일괄 예약 등록을 함께 처리한다. 기존 예약이 없는 대상도 새 예약에 포함한다.",
@@ -1259,6 +1266,7 @@ window.WF_DATA = {
       "subtitle": "선택 구성원 · 정보 범위별 예약 목록",
       "asIs": "01-member-list.png",
       "notes": [
+        "구성원은 아바타·이름·그룹, 예약자는 아바타·이름만 표시한다.",
         "헤더는 기존 예약 내역과 X 버튼으로 구성한다. 제목 아래에 기존 정보 수정 예약 목록이며 상세에서 확인·취소할 수 있음을 안내한다. 푸터는 제공하지 않는다.",
         "업로드한 구성원과 이번 수정 범위의 예약을 한 행씩 표시한다. 상세보기에서 개별 조회와 같은 S15을 사용한다.",
         "예약 취소 후 원래 선택·파일·검증 결과를 유지하고 목록을 갱신한다. 저장이나 예약을 자동 진행하지 않는다.",
@@ -1317,6 +1325,7 @@ window.WF_DATA = {
       "subtitle": "기존 예약 확인 후 일괄 저장",
       "asIs": "01-member-list.png",
       "notes": [
+        "구성원은 아바타·이름·그룹, 예약자는 아바타·이름만 표시한다.",
         "실제 수정되는 구성원·범위에 해당하는 기존 예약만 표시한다. 예약 없는 구성원도 원래 일괄 저장 대상에 포함한다.",
         "상세보기는 S15를 사용하며 닫으면 이 확인 목록으로 돌아온다.",
         "닫기는 저장·예약 취소 없이 S5로 돌아가며 파일·입력·검증 결과를 유지한다.",
@@ -1425,11 +1434,33 @@ function groupChanges(){const value=entryDraft.group,old=entryOriginal.group;con
 function entryChanges(scope=state.reservationScope){if(scope==='basic')return changes();if(scope==='group')return groupChanges();if(scope==='fixed')return entryDraft.fixed===entryOriginal.fixed?[]:[['고정근무지',workplaceNames([entryOriginal.fixed]),workplaceNames([entryDraft.fixed])]];return JSON.stringify([...entryDraft.assigned].sort())===JSON.stringify([...entryOriginal.assigned].sort())?[]:[['담당근무지',workplaceNames(entryOriginal.assigned),workplaceNames(entryDraft.assigned)]];}
 function validHireDate(raw){const value=String(raw??'').trim();if(!value)return true;if(!/^\d{4}[.-]\d{2}[.-]\d{2}$/.test(value))return false;const [y,m,d]=value.split(/[.-]/).map(Number);const date=new Date(0);date.setUTCFullYear(y,m-1,d);return y>0&&date.getUTCFullYear()===y&&date.getUTCMonth()===m-1&&date.getUTCDate()===d;}
 function entryValid(scope){if(scope==='basic')return !!state.form.name.trim()&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.form.email.trim())&&!!state.form.phone.replace(/\D/g,'')&&validHireDate(state.form.hire);if(scope==='group')return !!entryDraft.group.group&&(!entryDraft.group.leader||entryDraft.group.leaders.length>0);return scope==='fixed'?!!entryDraft.fixed:entryDraft.assigned.length>0;}
-function entryFooter(scope,immediate,withCancel=false){const disabled=!entryValid(scope)||!entryChanges(scope).length;return reservationViewButton(scope)+(withCancel?button('취소','data-action="close-entry"'):'')+button(t(scope==='fixed'||scope==='assigned'?'scheduleApply':'scheduleSave'),`data-action="open-entry-reservation" data-entry="${scope}" ${disabled?'disabled':''}`)+button(immediate,`data-action="save-entry-now" data-entry="${scope}" ${disabled?'disabled':''}`,true);}
+function entryFooter(scope, immediate, withCancel = false) {
+  const disabled = !entryValid(scope) || !entryChanges(scope).length;
+  const scheduleLabel = t(withCancel ? 'scheduleApply' : 'scheduleSave');
+  const schedule = button(scheduleLabel, `data-action="open-entry-reservation" data-entry="${scope}" ${disabled ? 'disabled' : ''}`);
+  const view = reservationViewButton(scope);
+  const cancel = withCancel ? button('취소', 'data-action="close-entry"') : '';
+  const save = button(immediate, `data-action="save-entry-now" data-entry="${scope}" ${disabled ? 'disabled' : ''}`, true);
+  if (scope === 'fixed' && view) {
+    return `<details class="workplace-reservation-menu"><summary class="sf-Button">예약</summary><div class="workplace-menu-items">${schedule}${view}</div></details>` + cancel + save;
+  }
+  return view + schedule + cancel + save;
+}
+document.addEventListener('click', event => {
+  const menu = document.querySelector('.workplace-reservation-menu[open]');
+  if (menu && !menu.contains(event.target)) menu.open = false;
+});
+document.addEventListener('keydown', event => {
+  const menu = document.querySelector('.workplace-reservation-menu[open]');
+  if (menu && event.key === 'Escape') {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
+});
 function groupSwitch(key,label,on){return `<button type="button" class="sf-Switch entry-switch" role="switch" aria-label="${h(label)}" aria-checked="${on}" data-entry-action="group-switch" data-entry-key="${key}"><span></span></button>`;}
 function groupEditScreen(){const g=entryDraft.group;const groups=['강남1팀','강남2팀','강남3팀'];return `<div class="edit-shell"><div class="edit-heading">구성원 편집<button class="close-button" data-action="close-entry" aria-label="닫기">${shoplIcon('CloseMedium')}</button></div><div class="edit-main"><div class="edit-card"><h3>그룹 및 권한</h3><div class="form-row"><label>본인 출퇴근 이력 조회 권한</label>${groupSwitch('history','본인 출퇴근 이력 조회 권한',g.history)}</div><div class="form-row"><label for="entry-group">소속 그룹 <span class="required">*</span></label><select id="entry-group" class="sf-Input" data-entry-group-select><option value="">선택</option>${groups.map(n=>`<option ${n===g.group?'selected':''}>${h(n)}</option>`).join('')}</select></div><div class="form-row group-leader-row"><label>리더 권한 ⓘ</label><div><div class="leader-tools">${groupSwitch('leader','리더 권한',g.leader)}${g.leader?button('+ 그룹 추가','data-entry-action="add-leader"'):''}</div>${g.leader?`<table class="leader-table"><thead><tr><th>그룹</th><th>승인 권한</th><th></th></tr></thead><tbody>${g.leaders.map((row,i)=>`<tr><td>${h(row.name)}</td><td><div class="approval-toggle">${[true,false].map(v=>`<button data-entry-action="approval" data-index="${i}" data-value="${v}" aria-pressed="${row.approval===v}">${v?'Y':'N'}</button>`).join('')}</div></td><td><button class="remove-item" data-entry-action="remove-leader" data-index="${i}" aria-label="${h(row.name)} 리더 그룹 삭제">${shoplIcon('CloseMedium')}</button></td></tr>`).join('')}</tbody></table>`:''}</div></div></div></div><div class="edit-footer">${entryFooter('group','저장')}</div></div>`;}
 function workplaceRow(w,multiple=false){const selected=multiple?entryDraft.assigned.includes(w.id):entryDraft.fixed===w.id;return `<label class="workplace-choice" data-search-text="${h(w.name+' '+w.code+' '+w.address)}"><input class="${multiple?'sf-Checkbox':'sf-Radio'}" type="${multiple?'checkbox':'radio'}" name="entry-workplace" value="${w.id}" data-entry-workplace="${multiple?'assigned':'fixed'}" ${selected?'checked':''}><span><span class="workplace-name">${h(w.name)} <span class="workplace-code">(${h(w.code)})</span>${!multiple&&w.id===entryOriginal.fixed?'<span class="sf-Tag">내 고정 근무지</span>':''}</span>${!multiple?`<span class="workplace-address">${h(w.address)}</span>`:''}</span></label>`;}
-function workplaceEditScreen(scope){const multi=scope==='assigned';const list=workplaceSamples.map(w=>workplaceRow(w,multi)).join('');let body;if(!multi){body=`<div class="entry-workplace-list"><input class="sf-Input workplace-search" data-entry-search placeholder="근무지명/코드/주소" aria-label="근무지 검색"><div class="workplace-list">${list}</div></div>`;}else{body=`<div class="entry-transfer"><section><div class="transfer-title">전체 <strong>${workplaceSamples.length}</strong></div><input class="sf-Input workplace-search" data-entry-search placeholder="근무지명/코드" aria-label="근무지 검색"><div class="workplace-list">${list}</div></section><section><div class="transfer-title">선택 <strong>${entryDraft.assigned.length}</strong><button data-entry-action="clear-assigned" class="text-button">전체 삭제</button></div><input class="sf-Input workplace-search" data-entry-search placeholder="근무지명/코드" aria-label="선택한 근무지 검색"><div class="workplace-list">${workplaceSamples.filter(w=>entryDraft.assigned.includes(w.id)).map(w=>`<div class="selected-workplace" data-search-text="${h(w.name+' '+w.code)}"><div>${h(w.name)}<span class="workplace-address">${h(w.code)}</span></div><button class="remove-item" data-entry-action="remove-assigned" data-value="${w.id}" aria-label="${h(w.name)} 선택 해제">${shoplIcon('CloseMedium')}</button></div>`).join('')||'<p class="muted">선택한 근무지가 없습니다.</p>'}</div></section></div>`;}return modal('근무지 선택',body,entryFooter(scope,'적용',true),multi,false).replace('class="sf-Modal','class="sf-Modal workplace-entry');}
+function workplaceEditScreen(scope){const multi=scope==='assigned';const list=workplaceSamples.map(w=>workplaceRow(w,multi)).join('');let body;if(!multi){body=`<div class="entry-workplace-list"><input class="sf-Input workplace-search" data-entry-search placeholder="근무지명/코드/주소" aria-label="근무지 검색"><div class="workplace-list">${list}</div></div>`;}else{body=`<div class="entry-transfer"><section><div class="transfer-title">전체 <strong>${workplaceSamples.length}</strong></div><input class="sf-Input workplace-search" data-entry-search placeholder="근무지명/코드" aria-label="근무지 검색"><div class="workplace-list">${list}</div></section><section><div class="transfer-title">선택 <strong>${entryDraft.assigned.length}</strong><button data-entry-action="clear-assigned" class="text-button">전체 삭제</button></div><input class="sf-Input workplace-search" data-entry-search placeholder="근무지명/코드" aria-label="선택한 근무지 검색"><div class="workplace-list">${workplaceSamples.filter(w=>entryDraft.assigned.includes(w.id)).map(w=>`<div class="selected-workplace" data-search-text="${h(w.name+' '+w.code)}"><div>${h(w.name)}<span class="workplace-address">${h(w.code)}</span></div><button class="remove-item" data-entry-action="remove-assigned" data-value="${w.id}" aria-label="${h(w.name)} 선택 해제">${shoplIcon('CloseMedium')}</button></div>`).join('')||'<p class="muted">선택한 근무지가 없습니다.</p>'}</div></section></div>`;}return modal(multi?'담당 근무지':'고정 근무지',body,entryFooter(scope,'적용',true),multi,false).replace('class="sf-Modal','class="sf-Modal workplace-entry');}
 function syncBasicEntryButtons(){const valid=entryValid('basic');const schedule=document.getElementById('open-schedule');if(schedule)schedule.disabled=!valid||!changes().length;const save=document.querySelector('.edit-footer [data-action="save-now"]');if(save)save.disabled=!valid||!basicRawChanged();}
 document.addEventListener('click',e=>{const node=e.target.closest('[data-entry-action]');if(!node)return;const action=node.dataset.entryAction;const g=entryDraft.group;if(action==='group-switch'){g[node.dataset.entryKey]=!g[node.dataset.entryKey];if(node.dataset.entryKey==='leader'){g.leaders=g.leader?[{name:g.group||'강남1팀',approval:false}]:[];}}else if(action==='approval')g.leaders[Number(node.dataset.index)].approval=node.dataset.value==='true';else if(action==='remove-leader')g.leaders.splice(Number(node.dataset.index),1);else if(action==='add-leader'){const next=['강남1팀','강남2팀','강남3팀'].find(n=>!g.leaders.some(x=>x.name===n));if(next)g.leaders.push({name:next,approval:false});}else if(action==='clear-assigned')entryDraft.assigned=[];else if(action==='remove-assigned')entryDraft.assigned=entryDraft.assigned.filter(id=>id!==node.dataset.value);render();});
 document.addEventListener('change',e=>{if(e.target.hasAttribute('data-entry-group-select')){entryDraft.group.group=e.target.value;render();}if(e.target.dataset.entryWorkplace){const scope=e.target.dataset.entryWorkplace;if(scope==='fixed')entryDraft.fixed=e.target.value;else if(e.target.checked)entryDraft.assigned.push(e.target.value);else entryDraft.assigned=entryDraft.assigned.filter(id=>id!==e.target.value);render();}});
@@ -1438,7 +1469,7 @@ document.addEventListener('input',e=>{if(e.target.hasAttribute('data-entry-searc
 </script><script>
 /* Bulk-edit entry page layout. File selection is a local demo, with no upload API. */
 const bulkPageKinds=[['basic','기본 정보'],['email','이메일 주소'],['assigned','담당 근무지']];
-function bulkEntryPage(){const kind=bulkPageKinds.find(x=>x[0]===state.bulkPageKind)[1];const disabled=!state.bulkUploadReady;const rows=state.bulkPageKind==='assigned'?[['김민지','A-1024','강남점, 삼성점'],['이서준','A-1025','역삼점'],['박하늘','A-1026','선릉점']]:state.bulkPageKind==='email'?[['김민지','A-1024','minji.new@example.com'],['이서준','A-1025','seojoon.new@example.com'],['박하늘','A-1026','haneul.new@example.com']]:[['김민지','A-1024','점장','사원'],['이서준','A-1025','매니저','주임'],['박하늘','A-1026','매장직','사원']];const headers=state.bulkPageKind==='assigned'?['이름','사번','담당 근무지']:state.bulkPageKind==='email'?['이름','사번','이메일 주소']:['이름','사번','직무','직급'];return `<div class="bulk-entry-page has-status-toast"><div class="bulk-page-heading"><h2><span aria-hidden="true">${shoplIcon('LeftArrow')}</span> 구성원 일괄 수정 / ${h(kind)}</h2><div class="bulk-page-actions">${button(t('scheduleSave'),`data-action="open-bulk" ${disabled?'disabled':''}`)}${button('✓ 저장',`data-action="save-now" ${disabled?'disabled':''}`,true)}</div></div><section class="bulk-upload-card"><h3>파일 업로드 <span aria-hidden="true">⌃</span></h3><div class="bulk-upload-steps"><section><span class="sf-Tag step-tag">STEP 1</span><h4>템플릿 다운로드</h4><p>템플릿을 다운받은 후, 형식에 맞게 입력해주세요.</p><label>구성원</label><div>${button('선택 ›','data-action="bulk-demo-users"')}</div>${state.bulkUsersSelected?'<p class="bulk-member-selection">김민지, 이서준, 박하늘</p>':''}<div class="upload-step-footer">${button('다운로드','disabled')}</div></section><section><span class="sf-Tag step-tag">STEP 2</span><h4>파일 선택</h4><p>수정한 파일을 업로드하면 일괄 수정할 구성원 정보를 미리 확인하고 적용할 수 있습니다.</p><div class="upload-dropzone">${state.bulkFileSelected||state.bulkUploadReady?`<strong>구성원_${h(kind)}.xlsx</strong>`:'<p>이곳에 파일을 끌어넣거나 내 컴퓨터에서 가져올 파일을 선택해주세요.</p>'}<div class="sf-Callout">ⓘ 엑셀 XLSX, XLS 형식의 500MB 이하의 파일만 업로드할 수 있습니다.</div></div><div class="upload-step-footer">${button('찾아보기','data-action="bulk-demo-file"')}${button('적용',`data-action="bulk-demo-apply" ${!state.bulkFileSelected?'disabled':''}`,true)}</div></section></div></section>${state.bulkUploadReady?`<section class="bulk-upload-card bulk-preview-table"><h3 class="uploaded-members-heading"><span>업로드한 구성원</span>${bulkViewButton()}</h3>${table(headers,rows)}</section>`:''}${state.toast?`<div class="status-toast ${state.toast===t('noBulkChanges')?'preview-error-toast':''}" role="${state.toast===t('noBulkChanges')?'alert':'status'}">${h(state.toast)}</div>`:''}</div>`;}
+function bulkEntryPage(){const kind=bulkPageKinds.find(x=>x[0]===state.bulkPageKind)[1];const disabled=!state.bulkUploadReady;const rows=state.bulkPageKind==='assigned'?[['김민지','A-1024','강남점, 삼성점'],['이서준','A-1025','역삼점'],['박하늘','A-1026','선릉점']]:state.bulkPageKind==='email'?[['김민지','A-1024','minji.new@example.com'],['이서준','A-1025','seojoon.new@example.com'],['박하늘','A-1026','haneul.new@example.com']]:[['김민지','A-1024','점장','A등급'],['이서준','A-1025','매니저','B등급'],['박하늘','A-1026','매장직','A등급']];const headers=state.bulkPageKind==='assigned'?['이름','사번','담당 근무지']:state.bulkPageKind==='email'?['이름','사번','이메일 주소']:['이름','사번','직무/직급','등급'];return `<div class="bulk-entry-page has-status-toast"><div class="bulk-page-heading"><h2><span aria-hidden="true">${shoplIcon('LeftArrow')}</span> 구성원 일괄 수정 / ${h(kind)}</h2><div class="bulk-page-actions">${button(t('scheduleSave'),`data-action="open-bulk" ${disabled?'disabled':''}`)}${button('✓ 저장',`data-action="save-now" ${disabled?'disabled':''}`,true)}</div></div><section class="bulk-upload-card"><h3>파일 업로드 <span aria-hidden="true">⌃</span></h3><div class="bulk-upload-steps"><section><span class="sf-Tag step-tag">STEP 1</span><h4>템플릿 다운로드</h4><p>템플릿을 다운받은 후, 형식에 맞게 입력해주세요.</p><label>구성원</label><div>${button('선택 ›','data-action="bulk-demo-users"')}</div>${state.bulkUsersSelected?'<p class="bulk-member-selection">김민지, 이서준, 박하늘</p>':''}<div class="upload-step-footer">${button('다운로드','disabled')}</div></section><section><span class="sf-Tag step-tag">STEP 2</span><h4>파일 선택</h4><p>수정한 파일을 업로드하면 일괄 수정할 구성원 정보를 미리 확인하고 적용할 수 있습니다.</p><div class="upload-dropzone">${state.bulkFileSelected||state.bulkUploadReady?`<strong>구성원_${h(kind)}.xlsx</strong>`:'<p>이곳에 파일을 끌어넣거나 내 컴퓨터에서 가져올 파일을 선택해주세요.</p>'}<div class="sf-Callout">ⓘ 엑셀 XLSX, XLS 형식의 500MB 이하의 파일만 업로드할 수 있습니다.</div></div><div class="upload-step-footer">${button('찾아보기','data-action="bulk-demo-file"')}${button('적용',`data-action="bulk-demo-apply" ${!state.bulkFileSelected?'disabled':''}`,true)}</div></section></div></section>${state.bulkUploadReady?`<section class="bulk-upload-card bulk-preview-table"><h3 class="uploaded-members-heading"><span>업로드한 구성원</span>${bulkViewButton()}</h3>${table(headers,rows)}</section>`:''}${state.toast?`<div class="status-toast ${state.toast===t('noBulkChanges')?'preview-error-toast':''}" role="${state.toast===t('noBulkChanges')?'alert':'status'}">${h(state.toast)}</div>`:''}</div>`;}
 
 </script><script>
 'use strict';
@@ -1446,7 +1477,7 @@ const DATA=window.WF_DATA;
 const escapeHTML=(value)=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=(symbol,...args)=>DATA.copy[symbol].ko.replace(/\{(\d+)\}/g,(_,n)=>args[n]??'{'+n+'}');
 const h=escapeHTML;
-const state={screen:'S1',date:{},dateInput:{},dateErrors:{},month:{},resetMode:'immediate',resetScope:'fixed',resetExistingKind:'none',status:'complete',individualResult:'applied',replacementMailMode:'single',cancelMailMode:'single',cancelEmailCase:'standalone',cancelListSize:'sample',failure:'inactive',bulk:'partial',fallback:'individual',bulkPageKind:'assigned',bulkUploadReady:false,bulkNoChanges:false,bulkFileSelected:false,bulkUsersSelected:false,bulkCollision:false,individualCollision:false,reservationScope:'basic',replacementOrigin:'S1',requestError:'',toast:'',form:{name:'김민지',nickname:'민지',email:'minji@example.com',phone:'01055550001',job:'점장',grade:'사원',hire:'2024.03.04',id:'A-1024'}};
+const state={screen:'S1',date:{},dateInput:{},dateErrors:{},month:{},resetMode:'immediate',resetScope:'fixed',resetExistingKind:'none',status:'complete',individualResult:'applied',replacementMailMode:'single',cancelMailMode:'single',cancelEmailCase:'standalone',cancelListSize:'sample',failure:'inactive',bulk:'partial',fallback:'individual',bulkPageKind:'assigned',bulkUploadReady:false,bulkNoChanges:false,bulkFileSelected:false,bulkUsersSelected:false,bulkCollision:false,individualCollision:false,reservationScope:'basic',replacementOrigin:'S1',requestError:'',toast:'',form:{name:'김민지',nickname:'민지',email:'minji@example.com',phone:'01055550001',job:'점장',grade:'A등급',hire:'2024.03.04',id:'A-1024'}};
 const original={...state.form,job:'매장직'};
 // Customer-local clock examples for the wireframe's fixed sample date.
 state.clockExample = 'before';
@@ -1469,7 +1500,7 @@ function shoplIcon(name){return SHOPL_ICONS[name]||"";}
 const closeButton=()=>`<button class="close-button" data-action="cancel-dialog" aria-label="닫기">${shoplIcon('CloseMedium')}</button>`;
 const muted=(value)=>value==='없음'||value===t('notModified')?`<span class="muted">${h(value)}</span>`:h(value);
 function table(headers,rows,renderCell=muted){return `<div class="table-wrap"><table class="sf-Table"><thead><tr>${headers.map(x=>`<th scope="col">${h(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,column)=>`<td>${renderCell(x,column)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
-const basicLabels={name:'이름',nickname:'닉네임',email:'이메일',phone:'휴대폰 번호',job:'직무',grade:'직급',hire:'입사일',id:'사번'};
+const basicLabels={name:'이름',nickname:'추가 표시 이름',email:'이메일',phone:'휴대폰 번호',job:'직무/직급',grade:'등급',hire:'입사일',id:'사번'};
 function normalizedBasicValue(key,value,baseline=''){
   const text=String(value??'').trim();
   if(key==='email')return text?text.toLowerCase():String(baseline??'').trim().toLowerCase();
@@ -1481,11 +1512,15 @@ function changes(){return Object.keys(basicLabels).map(key=>{const before=normal
 function basicRawChanged(){return Object.keys(basicLabels).some(key=>state.form[key]!==original[key]);}
 function person(name='김민지',id='A-1024'){return `<div class="person"><span class="person-label">${h(t('member'))}</span><strong>${h(name)}${id?' ('+h(id)+')':''}</strong></div>`;}
 function formField(key,label,type='text'){return `<div class="form-row"><label for="field-${key}">${h(label)}${['name','email','phone'].includes(key)?' <span class="required">*</span>':''}</label><input id="field-${key}" class="sf-Input" data-field="${key}" value="${h(state.form[key])}" type="${type}" autocomplete="off"></div>`;}
-function editScreen(disabled=false){disabled=disabled||!entryValid('basic');return `<div class="edit-shell"><div class="edit-heading">구성원 편집<button class="close-button" data-action="close-edit" aria-label="닫기">${shoplIcon('CloseMedium')}</button></div><div class="edit-main"><div class="edit-card"><h3>기본 정보</h3>${formField('name','이름')}${formField('nickname','닉네임')}${formField('email','이메일','email')}${formField('phone','휴대폰 번호','tel')}<div class="form-row"><label for="field-job">직무/직급</label><div class="dual"><select id="field-job" data-field="job" class="sf-Input" aria-label="직무"><option value="" ${state.form.job===''?'selected':''}>없음</option>${['매장직','점장','매니저'].map(x=>`<option ${state.form.job===x?'selected':''}>${x}</option>`).join('')}</select><select data-field="grade" class="sf-Input" aria-label="직급"><option value="" ${state.form.grade===''?'selected':''}>없음</option>${['사원','주임','대리'].map(x=>`<option ${state.form.grade===x?'selected':''}>${x}</option>`).join('')}</select></div></div>${formField('hire','입사일')}${formField('id','사번')}</div></div><div class="edit-footer">${reservationViewButton('basic')}${button(t('scheduleSave'),`id="open-schedule" data-action="open-schedule" ${disabled||!changes().length?'disabled':''}`)}${button('저장',`data-action="save-now" ${disabled||!basicRawChanged()?'disabled':''}`,true)}</div></div>${state.toast?`<div class="status-toast" role="status"><span class="success-check">${shoplIcon('Check')}</span>${h(state.toast)}</div>`:''}`;}
+function basicSelect(key, choices) {
+  const options = ['', ...choices].map(value => `<option value="${h(value)}" ${state.form[key] === value ? 'selected' : ''}>${h(value || '없음')}</option>`).join('');
+  return `<div class="form-row"><label for="field-${key}">${h(basicLabels[key])}</label><select id="field-${key}" class="sf-Input" data-field="${key}">${options}</select></div>`;
+}
+function editScreen(disabled=false){disabled=disabled||!entryValid('basic');return `<div class="edit-shell"><div class="edit-heading">구성원 편집<button class="close-button" data-action="close-edit" aria-label="닫기">${shoplIcon('CloseMedium')}</button></div><div class="edit-main"><div class="edit-card"><h3>기본 정보</h3>${formField('name','이름')}${formField('nickname',basicLabels.nickname)}${formField('email','이메일','email')}${formField('phone','휴대폰 번호','tel')}${basicSelect('job',['매장직','점장','매니저','사원','주임','대리','과장'])}${basicSelect('grade',['A등급','B등급','C등급'])}${formField('hire','입사일')}${formField('id','사번')}</div></div><div class="edit-footer">${reservationViewButton('basic')}${button(t('scheduleSave'),`id="open-schedule" data-action="open-schedule" ${disabled||!changes().length?'disabled':''}`)}${button('저장',`data-action="save-now" ${disabled||!basicRawChanged()?'disabled':''}`,true)}</div></div>${state.toast?`<div class="status-toast" role="status"><span class="success-check">${shoplIcon('Check')}</span>${h(state.toast)}</div>`:''}`;}
 function formattedDateInput(raw){const digits=raw.replace(/\D/g,'').slice(0,8);return digits.slice(0,4)+(digits.length>4?'.'+digits.slice(4,6):'')+(digits.length>6?'.'+digits.slice(6,8):'');}
 function checkDateInput(raw){if(!raw)return {iso:'',error:''};if(!/^\d{4}\.\d{2}\.\d{2}$/.test(raw))return {iso:'',error:t('dateFormatError')};const [y,m,d]=raw.split('.').map(Number);const date=new Date(0);date.setUTCFullYear(y,m-1,d);date.setUTCHours(0,0,0,0);if(y<1||date.getUTCFullYear()!==y||date.getUTCMonth()!==m-1||date.getUTCDate()!==d)return {iso:'',error:t('dateFormatError')};const iso=raw.replaceAll('.','-');if(!isReservableDate(iso))return {iso:'',error:t('dateInvalid')};return {iso,error:''};}
 function updateDateInput(key,raw,showError=false){state.dateInput[key]=raw;const checked=checkDateInput(raw);state.date[key]=checked.iso;state.dateErrors[key]=showError?checked.error:'';if(checked.iso)state.month[key]=Number(checked.iso.slice(5,7))-1;const input=document.getElementById('date-input-'+key);if(input)input.setAttribute('aria-invalid',String(!!state.dateErrors[key]));const error=document.getElementById('date-error-'+key);if(error){error.textContent=state.dateErrors[key];error.hidden=!state.dateErrors[key];}const help=document.getElementById('date-help-'+key);if(help?.dataset.errorExclusive==='true')help.hidden=!!state.dateErrors[key];const submit=document.querySelector('[data-action="submit"][data-key="'+key+'"]');if(submit)submit.disabled=!checked.iso||registrationPending()||(key==='individual'&&!reservationChanges().length)||(state.screen==='S13'&&state.status==='permission');const bulkReserve=document.querySelector('[data-review="confirm-bulk-reserve"]');if(bulkReserve&&key==='bulk')bulkReserve.disabled=!checked.iso||registrationPending()||manager.busy;const reset=document.querySelector('[data-action="submit-reset"]');if(reset&&key==='reset')reset.disabled=!checked.iso||registrationPending();const cal=document.getElementById('calendar-'+key);if(cal)cal.innerHTML=calendar(key);}
-function datePicker(key,existingDate=null){const value=state.dateInput[key]??fmt(state.date[key]);const error=state.dateErrors[key]||'';const hintBelow=['individual','replacement','status','reset','bulk'].includes(key);const hint=`<div class="sf-HelperText ${hintBelow?'date-hint-below':''}" id="date-help-${key}" data-error-exclusive="${hintBelow}" ${hintBelow&&error?'hidden':''}>${h(t('dateRange'))}</div>`;return `<div class="date-select" data-date-key="${key}">${existingDate?`<span class="field-label">${h(t('dateLabel'))}</span>`:`<label class="field-label" id="date-label-${key}" for="date-input-${key}">${h(t('dateLabel'))}</label>`}${hintBelow?'':hint}${existingDate?`<div class="old-apply-date"><span>${h(t('oldApplyDate'))}</span><span>${h(fmt(existingDate))}</span></div><label class="new-apply-label" for="date-input-${key}">${h(t('newApplyDate'))}</label>`:''}<div class="date-input-row"><input id="date-input-${key}" class="sf-Input date-text-input" data-date-input="${key}" value="${h(value)}" placeholder="${h(t('inputDate'))}" inputmode="numeric" autocomplete="off" aria-invalid="${!!error}" aria-describedby="date-help-${key} date-error-${key}"><button class="date-button" data-action="toggle-calendar" data-key="${key}" aria-label="${h(t('dateLabel'))} 달력 열기" aria-controls="calendar-${key}" aria-expanded="false"><span class="calendar-symbol" aria-hidden="true">${shoplIcon('CalendarLine')}</span></button><div class="calendar" id="calendar-${key}" aria-label="${h(t('dateLabel'))} 달력">${calendar(key)}</div></div>${hintBelow?hint:''}<p class="form-error" id="date-error-${key}" role="alert" ${error?'':'hidden'}>${h(error)}</p></div>`;}
+function datePicker(key,label=t('dateLabel')){const value=state.dateInput[key]??fmt(state.date[key]);const error=state.dateErrors[key]||'';const hintBelow=['individual','replacement','status','reset','bulk'].includes(key);const hint=`<div class="sf-HelperText ${hintBelow?'date-hint-below':''}" id="date-help-${key}" data-error-exclusive="${hintBelow}" ${hintBelow&&error?'hidden':''}>${h(t('dateRange'))}</div>`;return `<div class="date-select" data-date-key="${key}"><label class="field-label" id="date-label-${key}" for="date-input-${key}">${h(label)}</label>${hintBelow?'':hint}<div class="date-input-row"><input id="date-input-${key}" class="sf-Input date-text-input" data-date-input="${key}" value="${h(value)}" placeholder="${h(t('inputDate'))}" inputmode="numeric" autocomplete="off" aria-invalid="${!!error}" aria-describedby="date-help-${key} date-error-${key}"><button class="date-button" data-action="toggle-calendar" data-key="${key}" aria-label="${h(label)} 달력 열기" aria-controls="calendar-${key}" aria-expanded="false"><span class="calendar-symbol" aria-hidden="true">${shoplIcon('CalendarLine')}</span></button><div class="calendar" id="calendar-${key}" aria-label="${h(t('dateLabel'))} 달력">${calendar(key)}</div></div>${hintBelow?hint:''}<p class="form-error" id="date-error-${key}" role="alert" ${error?'':'hidden'}>${h(error)}</p></div>`;}
 function calendar(key){const month=state.month[key]??10;const first=new Date(Date.UTC(2026,month,1));const end=new Date(Date.UTC(2026,month+1,0)).getUTCDate();let days='<span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>';days+='<i></i>'.repeat(first.getUTCDay());for(let d=1;d<=end;d++){const iso=`2026-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;days+=`<button data-action="pick-date" data-key="${key}" data-date="${iso}" aria-label="${fmt(iso)}" ${!isReservableDate(iso)?'disabled':''} class="${state.date[key]===iso?'selected':''}">${d}</button>`;}return `<div class="calendar-top"><button data-action="month-prev" data-key="${key}" aria-label="이전 달" ${month===10?'disabled':''}>${shoplIcon('LeftArrow')}</button><span>2026.${String(month+1).padStart(2,'0')}</span><button data-action="month-next" data-key="${key}" aria-label="다음 달" ${month===11?'disabled':''}>${shoplIcon('RightArrow')}</button></div><div class="calendar-grid">${days}</div>`;}
 function modal(title,body,footer,wide=false,showClose=true){return `<div class="mock-backdrop"><div class="sf-Modal${wide?' wide':''}" role="dialog" aria-label="${h(title)}"><div class="header"><span>${h(title)}</span>${showClose?closeButton():''}</div><div class="body">${body}</div>${footer?`<div class="footer">${footer}</div>`:''}</div></div>`;}
 let profilePreviewSequence=0;
@@ -1495,7 +1530,12 @@ function userProfile(name,group,showGroup=true){
  const label=`<div class="creator-info"><strong>${h(name)}</strong>${showGroup?'<span>'+h(group)+'</span>':''}</div>`;
  return `<div class="creator-profile"><button type="button" class="sf-Avatar creator-avatar" popovertarget="${id}" aria-label="${h(name)} 프로필">${avatar}</button>${label}<div popover id="${id}" class="profile-preview"><strong>${h(name)}</strong><div>${h(group)}</div></div></div>`;
 }
-function creatorCard(){return `<div class="creator-card"><span class="section-label">${h(t('oldCreator'))}</span>${userProfile('박지훈','운영지원팀')}</div>`;}
+function existingReservationSummary(scope) {
+  const reservation = previewExistingReservation(scope);
+  return '<section class="immediate-existing"><span class="section-label">기존 예약</span>'
+    + reservationCreator(reservation, '기존 예약자', false)
+    + reservationReadOnlyDate(reservation, '기존 예약 적용일') + '</section>';
+}
 function prepareReplacement(date,origin='S1'){state.date.replacement=date;state.dateInput.replacement=fmt(date);state.dateErrors.replacement='';state.replacementOrigin=origin;}
 const reservationPaths={basic:'구성원 편집 > 기본 정보 > 저장 예약',group:'구성원 편집 > 그룹 및 권한 > 저장 예약',fixed:'구성원 상세 > 근무 정보 > 고정근무지 > 수정 > 적용 예약',assigned:'구성원 상세 > 근무 정보 > 담당근무지 > 수정 > 적용 예약'};
 const scopeOptions=[['basic','기본 정보'],['group','그룹 및 권한'],['fixed','고정근무지 수정'],['assigned','담당근무지 수정']];
@@ -1504,7 +1544,27 @@ function reservationValueTable(changes, renderCell) {
   const rows = changes.map(([field, , target]) => [field, target]);
   return table([t('information'), '수정할 내용'], rows, renderCell);
 }
-function replacementRows(){const oldRows=state.reservationScope==='basic'?[['직무','매장직','매니저'],['직급','사원','주임']]:state.reservationScope==='group'?[['소속 그룹','강남1팀','강남3팀'],['리더 권한','없음','강남3팀'],['승인 권한','없음','강남3팀']]:state.reservationScope==='fixed'?[['고정근무지','강남점','역삼점']]:[['담당근무지','강남점, 역삼점','선릉점']];const next=reservationChanges();const labels=[...new Set([...oldRows,...next].map(r=>r[0]))];return labels.map(label=>{const old=oldRows.find(r=>r[0]===label),current=next.find(r=>r[0]===label);return [label,old?old[2]:t('notModified'),current?current[2]:t('notModified')];});}
+function editComparisonRows(scope, oldRows, newRows) {
+  const fieldsByScope = {
+    basic: Object.values(basicLabels),
+    group: ['본인 출퇴근 이력 조회 권한','소속 그룹','리더 권한','승인 권한'],
+    fixed: ['고정근무지'],
+    assigned: ['담당근무지']
+  };
+  const targets = rows => new Map(rows.map(([field, , target]) => [field, target || '없음']));
+  const existing = targets(oldRows);
+  const next = targets(newRows);
+  const fields = new Set([...fieldsByScope[scope], ...existing.keys(), ...next.keys()]);
+  return [...fields].filter(field => existing.has(field) || next.has(field))
+    .map(field => [field, existing.get(field) ?? t('notModified'), next.get(field) ?? t('notModified')]);
+}
+function previewExistingReservation(scope) {
+  return activeReservation(scope) || reservationSamples.find(row => row.member === '김민지' && row.scope === scope);
+}
+function replacementRows() {
+  const scope = state.reservationScope;
+  return editComparisonRows(scope, previewExistingReservation(scope).rows, reservationChanges());
+}
 function resetComparisonRows(){const assigned=state.resetScope==='assigned';const oldAfter=state.resetExistingKind==='reset'?'없음':assigned?'삼성점':'역삼점';return [[assigned?'담당근무지':'고정근무지',oldAfter,'없음']];}
 let registrationTimer = null;
 function registrationPending() {
@@ -1527,7 +1587,7 @@ function registrationExitButton(label, attrs) {
   return button(label, attrs + (registrationPending() ? ' disabled' : ''));
 }
 function reservationButton(label,attrs,primary=true,busy=registrationPending()){if(!busy)return button(label,attrs,primary);return `<button class="sf-Button${primary?' primary':''} loading-button" ${attrs} aria-busy="true" aria-label="${h(t('loading'))}"><span class="button-label-placeholder" aria-hidden="true">${h(label)}</span><span class="button-spinner" aria-hidden="true"></span></button>`;}
-function replacementDialog(key='replacement'){const date=state.date[key];const selected=!!date;let body=`<div class="sf-Callout warning">${h(t('existingGuide'))}</div><p class="guide replacement-guide">${h(t('scheduleGuide'))}</p>${creatorCard()}<span class="section-label">${h(t('reservationContents'))}</span><div class="replacement-comparison" data-replacement-comparison="${key}">${table([t('information'),t('oldReservation'),t('newReservation')],replacementRows(key))}</div>${datePicker(key,'2026-11-18')}`;
+function replacementDialog(key='replacement'){const date=state.date[key];const selected=!!date;let body=`<p class="guide replacement-guide">${h(t('scheduleGuide'))}</p>${existingReservationSummary(state.reservationScope)}<div class="sf-Callout warning">${h(t('existingGuide'))}</div><span class="section-label">${h(t('reservationContents'))}</span><div class="replacement-comparison" data-replacement-comparison="${key}">${table([t('information'),t('oldReservation'),t('newReservation')],replacementRows(),detailValueCell)}</div>${datePicker(key,t('newApplyDate'))}`;
 if(state.requestError)body+=`<div class="error-box" role="alert">${h(state.requestError)}</div>`;
 return modal('예약하시겠습니까?',body,registrationExitButton('취소','data-action="cancel-dialog"')+reservationButton('예약',`data-action="submit" data-key="${key}" ${!selected||registrationPending()?'disabled':''}`,true),true,false);}
 function scheduleDialog(key='individual',existing=false){if(existing)return replacementDialog(key);const selected=!!state.date[key]&&(key!=='individual'||reservationChanges().length>0);let body=`<p class="guide">${h(t('scheduleGuide'))}</p>`;
@@ -1536,10 +1596,20 @@ else {body+=`<span class="section-label">${h(t('reservationContents'))}</span>`+
 if(state.requestError)body+=`<div class="error-box" role="alert">${h(state.requestError)}</div>`;
 return modal('예약하시겠습니까?',body,registrationExitButton('취소','data-action="cancel-dialog"')+reservationButton(t('scheduled'),`data-action="submit" data-key="${key}" ${!selected||registrationPending()?'disabled':''}`,true),false,false);}
 function resetDialog(){const reserved=state.resetMode==='scheduled';const existing=reserved&&state.resetExistingKind!=='none';const key='reset';let body=`<div class="toggle" aria-label="처리 방식"><button data-action="reset-mode" data-mode="immediate" aria-pressed="${!reserved}">${h(t('immediate'))}</button><button data-action="reset-mode" data-mode="scheduled" aria-pressed="${reserved}">${h(t('scheduled'))}</button></div>`;
-if(reserved){if(existing)body+=`<div class="sf-Callout warning reset-existing-warning">${h(t('existingGuide'))}</div>`;body+=`<p class="guide reset-schedule-guide">${h(t('resetScheduleGuide'))}</p>`;if(existing)body+=`${creatorCard()}<span class="section-label">${h(t('reservationContents'))}</span><div class="replacement-comparison">${table([t('information'),t('oldReservation'),t('newReservation')],resetComparisonRows())}</div>`;body+=datePicker(key,existing?'2026-11-18':null);}
+if (reserved) {
+  body += `<p class="guide reset-schedule-guide">${h(t('resetScheduleGuide'))}</p>`;
+  if (existing) {
+    body += existingReservationSummary(state.resetScope)
+      + `<div class="sf-Callout warning reset-existing-warning">${h(t('existingGuide'))}</div><span class="section-label">${h(t('reservationContents'))}</span>`
+      + `<div class="replacement-comparison">${table([t('information'),t('oldReservation'),t('newReservation')],resetComparisonRows(),detailValueCell)}</div>`;
+  }
+  body += datePicker(key, t(existing ? 'newApplyDate' : 'dateLabel'));
+} else {
+  body += '<p class="guide">초기화를 완료하면 근무지 지정이 즉시 해제됩니다.</p>';
+}
 return modal(t('resetTitle'),body,reservationViewButton(state.resetScope,true)+registrationExitButton('취소','data-action="cancel-dialog"')+reservationButton('확인',`data-action="submit-reset" ${reserved&&(!state.date[key]||registrationPending())?'disabled':''}`,true,reserved&&registrationPending()),false,false).replace('class="sf-Modal"','class="sf-Modal reset-confirm"');}
 function bulkConflict(){return bulkSaveDialog(true);}
-function statusScreen(){if(state.status==='complete')return `<div class="edit-shell"><div class="edit-heading">구성원 관리</div><div class="edit-main"><div class="sf-Card">${table(['이름','사번','직무'],[['김민지','A-1024','매장직']])}</div><div class="status-toast" role="status"><span class="success-check">${shoplIcon('Check')}</span>${h(t('registered'))}</div></div></div>`;const old=state.requestError;const toast=state.status==='network'?t('registerError'):state.status==='permission'?t('permissionError'):state.status==='race'?t('raceError'):'';state.requestError='';if(!state.date.status&&!state.dateInput.status)state.date.status='2026-11-20';let result=scheduleDialog('status',state.status==='race');if(state.status==='permission')result=result.replace('data-action="submit"','disabled data-action="submit"');if(toast)result=result.replace('class="mock-backdrop"','class="mock-backdrop has-status-toast"').replace(/<\/div>$/,`<div class="status-toast preview-error-toast" role="alert"><span class="error-mark" aria-hidden="true">!</span>${h(toast)}</div></div>`);state.requestError=old;return result;}
+function statusScreen(){if(state.status==='complete')return `<div class="edit-shell"><div class="edit-heading">구성원 관리</div><div class="edit-main"><div class="sf-Card">${table(['이름','사번','직무/직급'],[['김민지','A-1024','매장직']])}</div><div class="status-toast" role="status"><span class="success-check">${shoplIcon('Check')}</span>${h(t('registered'))}</div></div></div>`;const old=state.requestError;const toast=state.status==='network'?t('registerError'):state.status==='permission'?t('permissionError'):state.status==='race'?t('raceError'):'';state.requestError='';if(!state.date.status&&!state.dateInput.status)state.date.status='2026-11-20';let result=scheduleDialog('status',state.status==='race');if(state.status==='permission')result=result.replace('data-action="submit"','disabled data-action="submit"');if(toast)result=result.replace('class="mock-backdrop"','class="mock-backdrop has-status-toast"').replace(/<\/div>$/,`<div class="status-toast preview-error-toast" role="alert"><span class="error-mark" aria-hidden="true">!</span>${h(toast)}</div></div>`);state.requestError=old;return result;}
 function emailFooter(fallback=false){return `<footer class="email-footer">${fallback?`<p class="fallback-footer">${h(t('fallbackDetail'))}</p>`:''}<div>Copyright Shopl &amp; Company, Inc. All rights reserved.</div><div>샤플앤컴퍼니 · 문의 <a href="mailto:support@shoplworks.com">support@shoplworks.com</a></div><div>서울특별시 강남구 도곡로 111 미진빌딩 8층</div></footer>`;}
 function emailFrame(subject,body,fallback=false){if(fallback){subject='구성원 정보 수정 예약의 처리 결과를 안내드립니다.';}return `<div class="mail-client"><div class="mail-subject">${h(subject)}</div><div class="mail-pad"><article class="email"><div class="email-brand">shopl</div>${body}${emailFooter(fallback)}</article></div></div>`;}
 function commonInfo(result,bulk=false){const entries=[[t('creator'),'김서연'],[t('createdDate'),'2026.11.12'],[t('dateLabel'),'2026.11.20'],[t('result'),result],[t('processedAt'),bulk ? bulkResultPreviewTime.slice(0,16) : '2026.11.20 00:03']];return `<dl>${entries.filter(([k])=>!bulk||k!==t('result')).map(([k,v])=>`<dt>${h(k)}</dt><dd${k===t('result')?' class="result-emphasis"':''}>${h(v)}</dd>`).join('')}</dl>`;}
@@ -1653,7 +1723,7 @@ document.addEventListener('click',e=>{const button=e.target.closest('.wf-case-op
 /* Review-only reservation model. No service requests or persistence. */
 const scopeNames={basic:'기본 정보',group:'그룹 및 권한',fixed:'고정근무지',assigned:'담당근무지'};
 const reservationSamples=[
- {id:'r-basic',member:'김민지',employee:'A-1024',group:'강남1팀',scope:'basic',creator:'박지훈',creatorGroup:'운영지원팀',date:'2026.11.20',rows:[['닉네임','민지','없음'],['직급','사원','대리']]},
+ {id:'r-basic',member:'김민지',employee:'A-1024',group:'강남1팀',scope:'basic',creator:'박지훈',creatorGroup:'운영지원팀',date:'2026.11.20',rows:[['추가 표시 이름','민지','없음'],['직무/직급','사원','대리']]},
  {id:'r-group',member:'김민지',employee:'A-1024',group:'강남1팀',scope:'group',creator:'박지훈',creatorGroup:'운영지원팀',date:'2026.11.20',rows:[['소속 그룹','강남1팀','강남3팀'],['리더 권한','없음','강남3팀']]},
  {id:'r-fixed',member:'김민지',employee:'A-1024',group:'강남1팀',scope:'fixed',creator:'이서연',creatorGroup:'인사팀',date:'2026.11.25',rows:[['고정근무지','강남점','역삼점']]},
  {id:'r-assigned',member:'김민지',employee:'A-1024',group:'강남1팀',scope:'assigned',creator:'박지훈',creatorGroup:'운영지원팀',date:'2026.11.20',rows:[['담당근무지','강남점, 역삼점','선릉점']]},
@@ -1670,7 +1740,7 @@ state.listSampleSize='small';
 function reservationPage(rows,key){const count=Math.max(1,Math.ceil(rows.length/20));const index=Math.min(Math.max(manager.pages[key]||0,0),count-1);manager.pages[key]=index;return {rows:rows.slice(index*20,index*20+20),index,count,total:rows.length};}
 function reservationPager(page,key){if(page.total<=20)return '';const start=Math.floor(page.index/5)*5,end=Math.min(start+5,page.count);const arrow=(label,icon,index,disabled)=>`<button type="button" class="page-arrow" data-review="reservation-page" data-list="${key}" data-page="${index}" aria-label="${label}" ${disabled?'disabled':''}>${shoplIcon(icon)}</button>`;return `<nav class="reservation-pagination" aria-label="예약 내역 페이지 이동">${key==='S14'?'':arrow('첫 페이지','FirstPage',0,page.index===0)}${arrow('이전 페이지','LeftArrow',page.index-1,page.index===0)}${start>0?'<span class="page-ellipsis" aria-hidden="true">…</span>':''}${Array.from({length:end-start},(_,i)=>start+i).map(index=>`<button type="button" data-review="reservation-page" data-list="${key}" data-page="${index}" aria-label="${index+1}페이지" ${page.index===index?'aria-current="page"':''}>${index+1}</button>`).join('')}${end<page.count?'<span class="page-ellipsis" aria-hidden="true">…</span>':''}${arrow('다음 페이지','RightArrow',page.index+1,page.index===page.count-1)}${key==='S14'?'':arrow('마지막 페이지','EndPage',page.count-1,page.index===page.count-1)}</nav>`;}
 
-function setListSample(size){for(let i=reservationSamples.length-1;i>=0;i--){if(reservationSamples[i].demoPage)reservationSamples.splice(i,1);}manager.pages={S12:0,S14:0,S18:0};state.listSampleSize=size;if(size==='small')return;const scope=state.bulkPageKind==='assigned'?'assigned':'basic';const existing=reservationSamples.filter(r=>r.scope===scope&&!manager.cancelled.has(r.id)&&!manager.completed.has(r.id)).length;for(let i=existing;i<Number(size);i++){reservationSamples.push({id:'page-demo-'+scope+'-'+i,demoPage:true,member:'예시 구성원 '+String(i+1).padStart(2,'0'),employee:'DEMO-'+i,group:'운영팀',scope,creator:'김서연',creatorGroup:'인사팀',date:'2026.11.'+String(20+i%8),rows:[[scope==='assigned'?'담당근무지':'직무',scope==='assigned'?'강남점':'매장직',scope==='assigned'?'역삼점':'점장']]});}manager.listScopes=[scope];}
+function setListSample(size){for(let i=reservationSamples.length-1;i>=0;i--){if(reservationSamples[i].demoPage)reservationSamples.splice(i,1);}manager.pages={S12:0,S14:0,S18:0};state.listSampleSize=size;if(size==='small')return;const scope=state.bulkPageKind==='assigned'?'assigned':'basic';const existing=reservationSamples.filter(r=>r.scope===scope&&!manager.cancelled.has(r.id)&&!manager.completed.has(r.id)).length;for(let i=existing;i<Number(size);i++){reservationSamples.push({id:'page-demo-'+scope+'-'+i,demoPage:true,member:'예시 구성원 '+String(i+1).padStart(2,'0'),employee:'DEMO-'+i,group:'운영팀',scope,creator:'김서연',creatorGroup:'인사팀',date:'2026.11.'+String(20+i%8),rows:[[scope==='assigned'?'담당근무지':'직무/직급',scope==='assigned'?'강남점':'매장직',scope==='assigned'?'역삼점':'점장']]});}manager.listScopes=[scope];}
 function sortReservations(rows){const order={basic:0,group:1,fixed:2,assigned:3};return [...rows].sort((a,b)=>a.date.localeCompare(b.date)||a.member.localeCompare(b.member,'ko')||(order[a.scope]-order[b.scope]));}
 function visibleReservations(){return sortReservations(reservationSamples.filter(r=>manager.listScopes.includes(r.scope)&&!manager.cancelled.has(r.id)&&!manager.completed.has(r.id)));}
 function hasEntryReservation(scope,reset=false){return !!activeReservation(scope)&&(reset?state.resetExistingKind!=='none':state.individualCollision);}
@@ -1701,9 +1771,7 @@ document.addEventListener('mouseover', event => {
 });
 function reservationDetailDialog() {
   const reservation = selectedReservation();
-  const rows = reservation.rows.map(([field, before, target]) => [
-    reservation.scope === 'basic' && ['직무', '직급'].includes(field) ? '직무/직급' : field, before, target
-  ]);
+  const rows = reservation.rows;
   const body = reservationCreator(reservation, '예약자', false)
     + '<span class="section-label">예약 내용</span>' + reservationValueTable(rows, detailValueCell)
     + reservationReadOnlyDate(reservation);
@@ -1736,28 +1804,7 @@ function comparisonRows(orderedFields) {
 }
 function immediateRows(){const r=selectedReservation();if(manager.reset){const before=r.scope==='fixed'?workplaceNames([entryOriginal.fixed]):workplaceNames(entryOriginal.assigned);return [[scopeNames[r.scope],before,'없음']];}return entryChanges(r.scope);}
 function immediateComparisonRows(reservation) {
-  // The sample edit form has separate job and rank controls for one displayed field.
-  function targetsByField(rows) {
-    const targets = new Map();
-    for (const [field, , target] of rows) {
-      const label = reservation.scope === 'basic' && ['직무', '직급'].includes(field) ? '직무/직급' : field;
-      const values = targets.get(label) || new Set();
-      values.add(target);
-      targets.set(label, values);
-    }
-    return targets;
-  }
-  const existing = targetsByField(reservation.rows);
-  const next = targetsByField(immediateRows());
-  const order = {
-    basic: ['이름','닉네임','이메일','휴대폰 번호','직무/직급','등급','입사일','사번'],
-    group: ['본인 출퇴근 이력 조회 권한','소속 그룹','리더 권한','승인 권한'],
-    fixed: ['고정근무지'], assigned: ['담당근무지']
-  };
-  const fields = new Set([...order[reservation.scope], ...existing.keys(), ...next.keys()]);
-  const cell = values => values ? [...values].join(', ') : t('notModified');
-  return [...fields].filter(field => existing.has(field) || next.has(field))
-    .map(field => [field, cell(existing.get(field)), cell(next.get(field))]);
+  return editComparisonRows(reservation.scope, reservation.rows, immediateRows());
 }
 function immediateConfirmDialog() {
   const reservation = selectedReservation();
@@ -1780,7 +1827,7 @@ function bulkSaveDialog(reserve=false){
       reservationButton('예약',`data-review="confirm-bulk-reserve" ${manager.busy||registrationPending()||!state.date.bulk?'disabled':''}`)
     : button('닫기','data-review="close-bulk-save"') +
       button('저장',`data-review="confirm-bulk-save" ${manager.busy?'disabled':''}`,true);
-  const key=reserve?'S12':'S18';const page=reservationPage(manager.bulkReviewRows,key);const rows=page.rows;const content=rows.length?`<div class="reservation-list table-wrap"><table class="sf-Table"><thead><tr><th>구성원</th><th>예약 정보</th><th>예약 적용일</th><th>예약자</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${userProfile(r.member,r.group)}</td><td>${h(scopeNames[r.scope])}</td><td>${h(r.date)}</td><td>${userProfile(r.creator,r.creatorGroup)}</td><td>${button('상세보기',`data-review="view-detail" data-id="${r.id}"`)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="guide">취소할 기존 예약이 없습니다. ${reserve?'예약을 누르면 새 일괄 예약을 등록합니다.':'저장 시 취소할 예약이 없으면 업로드한 수정 내용을 바로 적용합니다.'}</p>`;return modal(reserve?'예약하시겠습니까?':'저장하시겠습니까?',(rows.length?`<div class="sf-Callout warning">${reserve?'이미 등록된 정보 수정 예약이 있습니다. 새 예약을 등록하면 아래 기존 예약은 취소됩니다.':'수정할 구성원에게 이미 등록된 정보 수정 예약이 있습니다. 저장 시 업로드한 수정 내용은 바로 적용되며, 아래 기존 예약은 취소됩니다.'}</div><span class="section-label">기존 예약</span>`:'')+content+reservationPager(page,key)+(reserve?datePicker('bulk').replace(h(t('dateLabel')),'새 예약 적용일'):''),footer,true,false).replace('class="sf-Modal wide"','class="sf-Modal wide reservation-list-modal"')+managerError();}
+  const key=reserve?'S12':'S18';const page=reservationPage(manager.bulkReviewRows,key);const rows=page.rows;const content=rows.length?`<div class="reservation-list table-wrap"><table class="sf-Table"><thead><tr><th>구성원</th><th>예약 정보</th><th>예약 적용일</th><th>예약자</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${userProfile(r.member,r.group)}</td><td>${h(scopeNames[r.scope])}</td><td>${h(r.date)}</td><td>${userProfile(r.creator,r.creatorGroup,false)}</td><td>${button('상세보기',`data-review="view-detail" data-id="${r.id}"`)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="guide">취소할 기존 예약이 없습니다. ${reserve?'예약을 누르면 새 일괄 예약을 등록합니다.':'저장 시 취소할 예약이 없으면 업로드한 수정 내용을 바로 적용합니다.'}</p>`;return modal(reserve?'예약하시겠습니까?':'저장하시겠습니까?',(rows.length?`<div class="sf-Callout warning">${reserve?'이미 등록된 정보 수정 예약이 있습니다. 새 예약을 등록하면 아래 기존 예약은 취소됩니다.':'수정할 구성원에게 이미 등록된 정보 수정 예약이 있습니다. 저장 시 업로드한 수정 내용은 바로 적용되며, 아래 기존 예약은 취소됩니다.'}</div><span class="section-label">기존 예약</span>`:'')+content+reservationPager(page,key)+(reserve?datePicker('bulk','새 예약 적용일'):''),footer,true,false).replace('class="sf-Modal wide"','class="sf-Modal wide reservation-list-modal"')+managerError();}
 function finishBulkReserve(submittedDate){if(manager.busy)return;if(!isReservableDate(submittedDate)){updateDateInput('bulk',state.dateInput.bulk||'',true);render();return;}if(state.cancelPreview!=='success'){manager.error=t(state.cancelPreview==='permission'?'permissionError':'registerError');render();return;}const old=bulkSaveReservations();
 if(old.length && JSON.stringify(old)!==JSON.stringify(manager.bulkReviewRows)){
  manager.bulkReviewRows=structuredClone(old);
@@ -1788,7 +1835,7 @@ if(old.length && JSON.stringify(old)!==JSON.stringify(manager.bulkReviewRows)){
  render();
  return;
 }
-manager.busy=true;const scope=state.bulkPageKind==='assigned'?'assigned':'basic';const members=bulkTargetMembers();const date=fmt(submittedDate);old.forEach(r=>manager.cancelled.add(r.id));members.forEach(([member,group],i)=>reservationSamples.push({id:'bulk-new-'+Date.now()+'-'+i,member,group,scope,creator:'김서연',creatorGroup:'인사팀',date,rows:scope==='assigned'?[['담당근무지',i===0?'강남점, 역삼점':'강남점',['강남점, 삼성점','역삼점','선릉점'][i]]]:state.bulkPageKind==='email'?[['이메일','member@example.com','updated@example.com']]:[['직무','매장직',['점장','매니저','매장직'][i]]]}));manager.busy=false;state.bulkCollision=false;go('S5');document.querySelector('.product-preview').innerHTML=`<div class="edit-shell"><div class="edit-heading">구성원 목록</div><div class="edit-main"><p class="guide">예약되었습니다.</p><p>대상 구성원 3명의 새 예약을 등록했습니다. 기존 예약이 있는 대상은 예약을 교체했습니다.</p></div></div>`;}
+manager.busy=true;const scope=state.bulkPageKind==='assigned'?'assigned':'basic';const members=bulkTargetMembers();const date=fmt(submittedDate);old.forEach(r=>manager.cancelled.add(r.id));members.forEach(([member,group],i)=>reservationSamples.push({id:'bulk-new-'+Date.now()+'-'+i,member,group,scope,creator:'김서연',creatorGroup:'인사팀',date,rows:scope==='assigned'?[['담당근무지',i===0?'강남점, 역삼점':'강남점',['강남점, 삼성점','역삼점','선릉점'][i]]]:state.bulkPageKind==='email'?[['이메일','member@example.com','updated@example.com']]:[['직무/직급','매장직',['점장','매니저','매장직'][i]],['등급','없음',['A등급','B등급','A등급'][i]]]}));manager.busy=false;state.bulkCollision=false;go('S5');document.querySelector('.product-preview').innerHTML=`<div class="edit-shell"><div class="edit-heading">구성원 목록</div><div class="edit-main"><p class="guide">예약되었습니다.</p><p>대상 구성원 3명의 새 예약을 등록했습니다. 기존 예약이 있는 대상은 예약을 교체했습니다.</p></div></div>`;}
 function finishBulkSave(){if(manager.busy)return;if(state.cancelPreview!=='success'){manager.error=t(state.cancelPreview==='permission'?'permissionError':'registerError');render();return;}const rows=bulkSaveReservations();const reviewed=new Set(manager.bulkReviewRows.map(row=>row.id));
 if(rows.some(row=>!reviewed.has(row.id))){
  manager.bulkReviewRows=structuredClone(rows);
@@ -1975,7 +2022,7 @@ const specReferences={
   'E6':'Email_dc_04 관리자 대체 수신 · Policy_05'
 };
 function product(id){switch(id){case'S18':return bulkSaveDialog();case'S14':return reservationListDialog();case'S15':return stackedReservationDetail();case'S16':return cancellationConfirmDialog();case'S17':return immediateConfirmDialog();case'E4':return cancellationEmail(state.cancelEmailCase!=='standalone');case'S1':return editScreen();case'S2':return groupEditScreen();case'S3':return workplaceEditScreen('fixed');case'S4':return workplaceEditScreen('assigned');case'S5':return bulkEntryPage();case'S6':return scheduleDialog();case'S7':return replacementDialog();case'S8':case'S9':case'S10':return resetDialog();case'S11':return scheduleDialog('bulk');case'S12':return bulkConflict();case'S13':return statusScreen();case'E1':return individualEmail(state.individualResult);case'E2':return bulkEmail();case'E3':return replacementEmail();case'E6':return state.fallback.startsWith('bulk')?bulkEmail(true):individualEmail(({individualApplied:'applied',individual:'failed'}[state.fallback]||'failed'),true);}}
-const SCREEN_CHANGE_SCOPE={"S1": ["기존 화면 수정", "기본 정보 수정 화면의 푸터 오른쪽에 [저장 예약], 왼쪽에 [기존 예약 내역 >]을 추가한다. 즉시 저장 시 같은 범위의 기존 예약을 확인한다."], "S2": ["기존 화면 수정", "그룹 및 권한 수정 화면의 푸터 오른쪽에 [저장 예약], 왼쪽에 [기존 예약 내역 >]을 추가한다. 즉시 저장 시 같은 범위의 기존 예약을 확인한다."], "S3": ["기존 화면 수정", "고정근무지 선택 팝업의 푸터 오른쪽에 [적용 예약], 왼쪽에 [기존 예약 내역 >]을 추가한다. 즉시 적용 시 같은 범위의 기존 예약을 확인한다."], "S4": ["기존 화면 수정", "담당근무지 선택 팝업의 푸터 오른쪽에 [적용 예약], 왼쪽에 [기존 예약 내역 >]을 추가한다. 즉시 적용 시 같은 범위의 기존 예약을 확인한다."], "S5": ["기존 화면 수정", "기존 일괄 수정 화면의 상단 [저장] 옆에 [저장 예약]을 추가한다. 업로드 후 ‘업로드한 구성원’ 옆에 [기존 예약 내역 >]을 제공하며, 저장·예약 시 기존 예약을 확인한다."], "S6": ["신규 화면", "기존 예약이 없을 때 수정할 내용과 예약 적용일을 확인하고 새 예약을 등록하는 팝업이다."], "S7": ["신규 화면", "같은 범위의 기존 예약과 새 예약 내용을 비교한 뒤, 기존 예약 취소와 새 예약 등록을 함께 진행하는 확인 팝업이다."], "S8": ["기존 화면 수정", "기존 근무지 초기화 확인 팝업에 즉시·예약 선택을 추가한다. 이 화면은 즉시 선택 상태이며, 기존 예약 조회와 초기화 전 예약 확인 절차를 추가한다."], "S9": ["기존 화면 수정", "S8과 같은 초기화 확인 팝업의 예약 선택 상태다. 기존 예약이 없을 때 초기화 예약 안내와 예약 적용일 입력을 추가한다."], "S10": ["기존 화면 수정", "S8과 같은 초기화 확인 팝업의 예약 선택 상태다. 기존 예약이 있을 때 예약자·예약 내용 비교·기존 및 새 적용일을 표시하고, 푸터 왼쪽에 [기존 예약 내역 >]을 제공한다."], "S11": ["신규 화면", "일괄 수정할 구성원 수와 새 예약 적용일을 확인하고 일괄 예약을 진행하는 팝업이다."], "S12": ["신규 화면", "일괄 새 예약으로 교체할 기존 예약 목록을 확인하는 팝업이다. 상세 조회와 새 예약 적용일 수정을 제공하며, 확정 시 기존 예약 취소와 새 예약 등록을 함께 처리한다."], "S13": ["검토용 상태 예시", "별도로 제작하는 독립 화면이 아니다. 예약 등록 흐름에 추가할 처리 중·완료·오류 상태와 재시도·복귀 동작을 모아 확인하는 예시다."], "S14": ["신규 화면", "업로드한 구성원에게 등록된 기존 예약을 조회하는 목록 팝업이다. 예약별 상세 조회 진입과 페이지 이동을 제공한다."], "S15": ["신규 화면", "예약자·예약 내용·예약 적용일을 확인하는 상세 팝업이다. 일반 조회에서는 단건 취소를 제공하고, S12·S18에서 연 상세는 [닫기]만 제공한다."], "S16": ["신규 화면", "상세에서 확인한 예약 한 건을 취소하기 위한 단순 확인 팝업이다. 취소 요청 시 최신 예약 상태를 확인하고 처리 결과를 안내한다."], "S17": ["신규 화면", "개별 즉시 저장·초기화 시 기존 예약이 있으면 표시하는 확인 팝업이다. 기존 예약과 저장할 내용을 확인하고 예약 취소와 즉시 수정을 함께 진행한다."], "S18": ["신규 화면", "일괄 즉시 저장 시 취소할 기존 예약 목록을 확인하는 팝업이다. 조회 전용 상세를 제공하며, 확정 시 예약 취소와 즉시 저장을 함께 진행한다."], "E1": ["신규 이메일", "개별 예약 실행의 적용 완료·적용 실패 결과를 안내하는 이메일이다."], "E2": ["신규 이메일", "일괄 예약 실행 결과를 구성원 수로 집계하고, 실패·일부 실패 구성원의 실제 수정 항목별 결과를 안내하는 이메일이다."], "E3": ["신규 이메일", "다른 사용자가 기존 예약을 새 예약으로 교체했을 때 기존 예약자에게 보내는 알림이다. 개별·일괄 케이스를 제공한다."], "E4": ["신규 이메일", "다른 사용자가 단독 취소하거나, 본인 또는 다른 사용자의 즉시 수정으로 예약이 취소될 때 기존 예약자에게 보내는 알림이다. 단독 취소·즉시 수정 단건·즉시 수정 일괄 케이스를 제공한다."], "E6": ["신규 이메일", "예약자가 실행 결과를 수신할 수 없을 때 관리자에게 대신 보내는 결과 이메일이다. 개별·일괄 결과를 제공하며 예약 변경·취소 알림에는 적용하지 않는다."]};
+const SCREEN_CHANGE_SCOPE={"S1": ["기존 화면 수정", "기본 정보 수정 화면의 푸터 오른쪽에 [저장 예약], 왼쪽에 [기존 예약 내역 >]을 추가한다. 즉시 저장 시 같은 범위의 기존 예약을 확인한다."], "S2": ["기존 화면 수정", "그룹 및 권한 수정 화면의 푸터 오른쪽에 [저장 예약], 왼쪽에 [기존 예약 내역 >]을 추가한다. 즉시 저장 시 같은 범위의 기존 예약을 확인한다."], "S3": ["기존 화면 수정", "고정 근무지 팝업의 푸터에 [적용 예약]을 표시한다. 기존 예약이 있으면 [예약] 메뉴에서 [적용 예약]과 [기존 예약 내역]을 선택한다. 즉시 적용 시 같은 범위의 기존 예약을 확인한다."], "S4": ["기존 화면 수정", "담당근무지 선택 팝업의 푸터 오른쪽에 [적용 예약], 왼쪽에 [기존 예약 내역 >]을 추가한다. 즉시 적용 시 같은 범위의 기존 예약을 확인한다."], "S5": ["기존 화면 수정", "기존 일괄 수정 화면의 상단 [저장] 옆에 [저장 예약]을 추가한다. 업로드 후 ‘업로드한 구성원’ 옆에 [기존 예약 내역 >]을 제공하며, 저장·예약 시 기존 예약을 확인한다."], "S6": ["신규 화면", "기존 예약이 없을 때 수정할 내용과 예약 적용일을 확인하고 새 예약을 등록하는 팝업이다."], "S7": ["신규 화면", "같은 범위의 기존 예약과 새 예약 내용을 비교한 뒤, 기존 예약 취소와 새 예약 등록을 함께 진행하는 확인 팝업이다."], "S8": ["기존 화면 수정", "기존 근무지 초기화 확인 팝업에 즉시·예약 선택을 추가한다. 이 화면은 즉시 선택 상태이며, 기존 예약 조회와 초기화 전 예약 확인 절차를 추가한다."], "S9": ["기존 화면 수정", "S8과 같은 초기화 확인 팝업의 예약 선택 상태다. 기존 예약이 없을 때 초기화 예약 안내와 예약 적용일 입력을 추가한다."], "S10": ["기존 화면 수정", "S8과 같은 초기화 확인 팝업의 예약 선택 상태다. 기존 예약이 있을 때 예약자·예약 내용 비교·기존 및 새 적용일을 표시하고, 푸터 왼쪽에 [기존 예약 내역 >]을 제공한다."], "S11": ["신규 화면", "일괄 수정할 구성원 수와 새 예약 적용일을 확인하고 일괄 예약을 진행하는 팝업이다."], "S12": ["신규 화면", "일괄 새 예약으로 교체할 기존 예약 목록을 확인하는 팝업이다. 상세 조회와 새 예약 적용일 수정을 제공하며, 확정 시 기존 예약 취소와 새 예약 등록을 함께 처리한다."], "S13": ["검토용 상태 예시", "별도로 제작하는 독립 화면이 아니다. 예약 등록 흐름에 추가할 처리 중·완료·오류 상태와 재시도·복귀 동작을 모아 확인하는 예시다."], "S14": ["신규 화면", "업로드한 구성원에게 등록된 기존 예약을 조회하는 목록 팝업이다. 예약별 상세 조회 진입과 페이지 이동을 제공한다."], "S15": ["신규 화면", "예약자·예약 내용·예약 적용일을 확인하는 상세 팝업이다. 일반 조회에서는 단건 취소를 제공하고, S12·S18에서 연 상세는 [닫기]만 제공한다."], "S16": ["신규 화면", "상세에서 확인한 예약 한 건을 취소하기 위한 단순 확인 팝업이다. 취소 요청 시 최신 예약 상태를 확인하고 처리 결과를 안내한다."], "S17": ["신규 화면", "개별 즉시 저장·초기화 시 기존 예약이 있으면 표시하는 확인 팝업이다. 기존 예약과 저장할 내용을 확인하고 예약 취소와 즉시 수정을 함께 진행한다."], "S18": ["신규 화면", "일괄 즉시 저장 시 취소할 기존 예약 목록을 확인하는 팝업이다. 조회 전용 상세를 제공하며, 확정 시 예약 취소와 즉시 저장을 함께 진행한다."], "E1": ["신규 이메일", "개별 예약 실행의 적용 완료·적용 실패 결과를 안내하는 이메일이다."], "E2": ["신규 이메일", "일괄 예약 실행 결과를 구성원 수로 집계하고, 실패·일부 실패 구성원의 실제 수정 항목별 결과를 안내하는 이메일이다."], "E3": ["신규 이메일", "다른 사용자가 기존 예약을 새 예약으로 교체했을 때 기존 예약자에게 보내는 알림이다. 개별·일괄 케이스를 제공한다."], "E4": ["신규 이메일", "다른 사용자가 단독 취소하거나, 본인 또는 다른 사용자의 즉시 수정으로 예약이 취소될 때 기존 예약자에게 보내는 알림이다. 단독 취소·즉시 수정 단건·즉시 수정 일괄 케이스를 제공한다."], "E6": ["신규 이메일", "예약자가 실행 결과를 수신할 수 없을 때 관리자에게 대신 보내는 결과 이메일이다. 개별·일괄 결과를 제공하며 예약 변경·취소 알림에는 적용하지 않는다."]};
 function screenChangeSummary(screen){const id=screen.id;const [,detail]=SCREEN_CHANGE_SCOPE[id];return `<section class="screen-change-summary" aria-label="화면 변경 구분"><div class="changes-heading"><h3>기존 화면 대비 변경사항</h3>${asIsReference(screen) ? '<button type="button" class="sf-Button" data-as-is aria-haspopup="dialog">As-Is 보기</button>' : ''}</div><p>${h(detail)}</p>${['S1','S2','S3','S4','S5','S8','S9','S10'].includes(id)?'<p class="screen-change-condition">기존 예약 조회 버튼은 해당 구성원·수정 범위에 진행 중 예약이 있을 때 표시한다.</p>':''}</section>`;}
 
 if (location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname)) document.getElementById('scenario-index').href = '../shopl-pm/%EA%B5%AC%EC%84%B1%EC%9B%90/26%EB%85%84-13%EC%B0%A8-%EA%B5%AC%EC%84%B1%EC%9B%90%EC%A0%95%EB%B3%B4%EC%88%98%EC%A0%95%EC%98%88%EC%95%BD/%EA%B8%B0%EB%8A%A5_%EC%9D%B8%EB%8D%B1%EC%8A%A4.md';
@@ -1984,7 +2031,7 @@ const scenarios = [
     "id": "P01",
     "title": "한 사람의 정보 수정을 예약한다",
     "actor": "구성원 정보를 수정할 권한이 있는 담당자",
-    "goal": "인사이동에 맞춰 직무와 직급을 바꾸되, 적용일까지 현재 정보를 유지한다.",
+    "goal": "인사이동에 맞춰 직무/직급과 등급을 바꾸되, 적용일까지 현재 정보를 유지한다.",
     "steps": [
       [
         "S1",
@@ -2433,12 +2480,12 @@ Policy_01_용어_및_처리_단위.md
 | 진행 중 예약 | 아직 취소되지 않았고, 적용 완료·적용 실패 중 어느 결과로도 처리가 끝나지 않은 예약 |
 | 수정 범위 | 같은 구성원에게 예약을 여러 개 등록할 수 있는지 확인할 때 사용하는 정보 묶음. 기본 정보, 그룹 및 권한, 고정근무지, 담당근무지의 네 가지로 나눈다. |
 | 수정 전 값 | 편집 또는 일괄 업로드에서 사용자가 바꾼 항목을 판별할 때 기준으로 삼는 원래 값. |
-| 예약 목표값 | 예약일에 바꾸려는 정보. 직급을 사원에서 대리로 바꾸기로 했다면 목표값은 대리다. |
+| 예약 목표값 | 예약일에 바꾸려는 정보. 직무/직급을 사원에서 대리로 바꾸기로 했다면 목표값은 대리다. |
 | 적용 완료 | 같은 수정 범위에 예약한 내용을 모두 반영한 결과. 재시도 시 동일 예약의 앞선 실행 완료가 확인된 경우도 포함한다. |
 | 일부 실패 | 일괄 결과에서 한 구성원의 일부 범위는 실패하고 나머지 범위는 적용 완료인 결과 |
 | 적용 실패 | 구성원 상태·중복 정보·설정·최종 시스템 오류 등의 이유로 예약한 내용을 반영하지 못한 결과 |
 
-- 기본 용어는 ‘수정’으로 통일한다. 직무·직급을 바꾸는 기능도 ‘승격’으로 표현하지 않는다.
+- 기본 용어는 ‘수정’으로 통일한다. 직무/직급이나 등급을 바꾸는 기능도 ‘승격’으로 표현하지 않는다.
 - 화면·표·이메일의 날짜 이름은 ‘예약 적용일’이다. 두 예약을 비교할 때는 ‘기존 예약 적용일’, ‘새 예약 적용일’로 구분한다.
 - ‘예약 내용’ 표에는 구성원별로 실제 예약한 항목과 그 목표값을 표시한다. 두 열짜리 표의 열 제목은 ‘정보’와 ‘수정할 내용’이다. 예를 들어 직급을 사원에서 과장으로 예약했다면 ‘직무/직급 | 과장’으로 표시한다. 예약 내역 표시를 위해 수정 전 값을 별도로 보관할 필요는 없다.
 
@@ -2448,12 +2495,12 @@ Policy_01_용어_및_처리_단위.md
 
 | 수정 범위 | 포함 정보 |
 | --- | --- |
-| 기본 정보 | 이름, 휴대폰 번호, 닉네임, 이메일, 직무, 직급, 입사일, 사번 |
+| 기본 정보 | 이름, 휴대폰 번호, 닉네임, 이메일, 직무/직급, 등급, 입사일, 사번 |
 | 그룹 및 권한 | 본인 출퇴근 이력 조회 권한, 소속 그룹, 리더 권한, 승인 권한 |
 | 고정근무지 | 고정근무지 수정 및 초기화 |
 | 담당근무지 | 담당근무지 수정 및 초기화 |
 
-- 이름 수정 예약이 있다면 직급 수정 예약을 따로 추가할 수 없다. 둘 다 기본 정보에 속하므로, 기존 예약을 확인한 뒤 새 예약으로 바꾸는 절차를 거친다.
+- 이름 수정 예약이 있다면 직무/직급 수정 예약을 따로 추가할 수 없다. 둘 다 기본 정보에 속하므로, 기존 예약을 확인한 뒤 새 예약으로 바꾸는 절차를 거친다.
 - 이름과 담당근무지는 범위가 다르므로 각각 예약할 수 있다. 고정근무지와 담당근무지도 별도로 예약할 수 있다.
 - 여러 그룹의 리더여도 그룹마다 예약을 따로 만들지는 않는다. 리더 그룹 목록과 승인 권한은 하나의 ‘그룹 및 권한’ 범위로 다룬다.
 - 일괄 수정도 구성원 × 수정 범위별로 예약을 나눈다. 한 사람의 기본 정보와 담당근무지를 함께 예약하면 기본 정보 예약과 담당근무지 예약이 각각 생긴다. 한 범위의 예약을 취소·교체해도 다른 범위의 예약은 유지한다. 실행도 범위별로 독립 처리하되 일괄 결과 이메일은 원래 일괄 작업 한 건으로 묶고 구성원 수로 집계한다.
@@ -2462,8 +2509,8 @@ Policy_01_용어_및_처리_단위.md
 
 예약을 등록할 때와 예약을 실행할 때 확인하는 대상이 다르다.
 
-- **등록할 때:** 같은 수정 범위에 기존 예약이 있는지 확인한다. 이름 예약이 있으면 직급 예약도 기존 예약과 겹친다.
-- **실행할 때:** 실제로 예약한 정보만 확인한다. 이름만 예약했다면 직급이 달라졌다는 이유로 이름 수정을 실패시키지 않는다. 예약과 관계없는 설정이 바뀐 경우도 마찬가지다.
+- **등록할 때:** 같은 수정 범위에 기존 예약이 있는지 확인한다. 이름 예약이 있으면 직무/직급 예약도 기존 예약과 겹친다.
+- **실행할 때:** 실제로 예약한 정보만 확인한다. 이름만 예약했다면 직무/직급이 달라졌다는 이유로 이름 수정을 실패시키지 않는다. 예약과 관계없는 설정이 바뀐 경우도 마찬가지다.
 - **같은 범위의 여러 정보를 함께 예약했다면:** 그 예약에 담긴 내용을 함께 처리한다. 하나라도 적용할 수 없으면 나머지만 따로 새로 수정하지 않는다. 자세한 결과 구분은 [예약 적용 및 실행 정책](Policy_04_예약_적용_및_실행.md)을 따른다.
 
 ## 4. 값 표시
@@ -2475,7 +2522,7 @@ Policy_01_용어_및_처리_단위.md
 - 기존 예약과 새 예약을 비교할 때, 한쪽 예약에 해당 정보가 들어 있지 않으면 ‘수정하지 않음’으로 표시한다. 새 예약에 닉네임 수정이 없다면 ‘없음’이 아니라 ‘수정하지 않음’이다.
 - 담당근무지처럼 값이 여러 개면 콤마로 구분해 모두 보여준다. 일부를 생략하거나 접지 않는다.
 - 한 항목 안에 여러 값을 나열하는 순서는 기존 화면을 따른다. 기존 순서가 없으면 이름 오름차순으로 정렬하고, 이름이 같을 때만 내부 ID로 순서를 구분한다. 내부 ID를 화면에 추가로 표시하지 않는다.
-- 대시보드의 구성원·예약자는 아바타, 이름, 그룹으로 보여준다.
+- 대시보드에서 구성원은 아바타·이름·그룹으로 표시한다. 일괄 예약 교체(S12), 기존 예약 내역(S14), 일괄 즉시 저장(S18)의 목록에서는 예약자를 아바타·이름만으로 표시한다. 개별 예약 상세와 기존 예약을 비교하는 화면의 예약자 프로필에는 그룹도 표시한다.
 - 이메일의 대상 구성원은 이름과 사번으로 보여준다. 자세한 기준은 [이메일 알림 정책](Policy_05_이메일_알림.md)을 따른다.
 
 ## 5. 기존 즉시 수정의 비교·변환 기준
@@ -2496,7 +2543,7 @@ Policy_01_용어_및_처리_단위.md
 | 글자 앞뒤 공백 | 저장할 때 제거한다. 글자 사이의 공백은 일괄 제거하지 않으며, 모든 정보를 소문자로 바꾸지도 않는다. |
 | 이름·휴대폰 | 기존 필수 입력·형식·중복 확인을 그대로 적용한다. 휴대폰 번호는 숫자만 남긴다. |
 | 닉네임 | 필수 항목이면 비울 수 없다. 선택 항목이면 빈 입력이나 공백만 입력한 값은 닉네임을 지우겠다는 뜻이다. |
-| 직무·직급 선택값, 입사일, 사번 | 필수 여부 등 기존 입력 조건을 통과했다면 비울 수 있다. 선택 항목을 비워 저장하면 기존값을 그대로 두는 것이 아니라 삭제한다. 화면에서 비어 있는 항목을 서버에 따로 보내지 않아도 이 결과는 같다. |
+| 직무/직급 및 등급 선택값, 입사일, 사번 | 필수 여부 등 기존 입력 조건을 통과했다면 비울 수 있다. 선택 항목을 비워 저장하면 기존값을 그대로 두는 것이 아니라 삭제한다. 화면에서 비어 있는 항목을 서버에 따로 보내지 않아도 이 결과는 같다. |
 | 이메일 | 입력된 이메일은 소문자로 저장한다. 가입을 완료한 구성원은 이메일을 비울 수 없다. 빈 입력이 허용되는 구성원도 빈 이메일로 기존 이메일을 삭제하지는 않는다. 따라서 빈 입력을 이메일 삭제 예약으로 만들지 않는다. |
 
 - 이름이 원래 ‘김민지’인데 ‘ 김민지 ’로 입력했다면, 공백을 제거한 결과가 같으므로 이름 변경을 예약하지 않는다.
@@ -2513,7 +2560,7 @@ Policy_01_용어_및_처리_단위.md
 | 공통 | 셀 안의 글자 앞뒤 공백을 제거한다. 비어 있거나 공백만 있는 셀은 아래의 항목별 규칙을 따른다. |
 | 기본 정보 — 이름·휴대폰·소속 그룹 | 비어 있으면 오류다. 휴대폰은 숫자만 남긴 뒤 기존 번호와 비교하고 중복을 확인한다. 소속 그룹은 입력한 이름으로 그룹을 찾고 ID로 구분한다. |
 | 기본 정보 — 닉네임 | 필수이면 빈 셀은 오류다. 선택이면 기존 닉네임을 지운다. |
-| 기본 정보 — 직무·직급 선택값 | 입력한 이름으로 항목을 찾아 지정한다. 빈 셀이면 기존 선택을 해제한다. 이름을 입력했는데 해당 항목이 없으면 오류다. |
+| 기본 정보 — 직무/직급 및 등급 선택값 | 입력한 이름으로 항목을 찾아 지정한다. 빈 셀이면 기존 선택을 해제한다. 이름을 입력했는데 해당 항목이 없으면 오류다. |
 | 기본 정보 — 입사일·사번 | 필수이면 빈 셀은 오류다. 선택이면 기존 정보를 지운다. 입사일의 점은 하이픈으로 바꿔 날짜를 확인하므로, 표시 형식만 다른 같은 날짜는 변경이 아니다. 사번은 글자 사이 공백이나 대소문자를 임의로 바꾸지 않는다. |
 | 기본 정보 — 고정근무지 | 입력한 이름으로 근무지를 찾아 지정한다. 이름을 입력했는데 해당 근무지가 없으면 오류다. 빈 셀이면 기존 고정근무지를 해제한다. |
 | 기본 정보 — 리더·승인·본인 출퇴근 이력 조회 권한 | 앞뒤 공백을 제거한 뒤 대문자 ‘O’가 있으면 켠다. 빈 셀이나 다른 값이면 끈다. 승인 권한은 리더가 켜져 있어야 켤 수 있다. 소속 그룹 외의 리더 권한을 유지하는 등 기존 일괄 수정의 권한 처리 범위는 그대로 따른다. |
@@ -2551,7 +2598,7 @@ Policy_02_예약_대상_및_생성.md
 
 | 수정 화면 | 예약 대상 |
 | --- | --- |
-| 기본 정보 | 이름, 휴대폰 번호, 닉네임, 이메일, 직무, 직급, 입사일, 사번 |
+| 기본 정보 | 이름, 휴대폰 번호, 닉네임, 이메일, 직무/직급, 등급, 입사일, 사번 |
 | 그룹 및 권한 | 본인 출퇴근 이력 조회 권한, 소속 그룹, 리더 권한, 승인 권한 |
 | 고정근무지 | 고정근무지 수정 및 초기화 |
 | 담당근무지 | 담당근무지 수정 및 초기화 |
@@ -2569,7 +2616,7 @@ Policy_02_예약_대상_및_생성.md
 
 - 별도 예약 입력 화면을 만들지 않고 기존 수정 폼에서 예약을 시작한다.
 - 기본 정보·그룹 및 권한은 기존 [저장] 옆에 [저장 예약]을 제공한다.
-- 고정근무지·담당근무지는 기존 [적용] 옆에 [적용 예약]을 제공한다.
+- 고정근무지는 같은 범위의 기존 예약이 있으면 [예약] 메뉴에서 [적용 예약]과 [기존 예약 내역]을 제공한다. 기존 예약이 없으면 푸터에 [적용 예약]을 표시한다. 담당근무지는 [적용 예약]을 푸터에 표시하고, 같은 범위의 기존 예약이 있으면 [기존 예약 내역] 버튼을 함께 표시한다.
 - 일괄 수정은 상단 [저장] 옆에 [저장 예약]을 제공한다.
 - [저장 예약] 또는 [적용 예약]을 누르면 팝업에서 수정할 내용을 확인하고 날짜를 정한다. 이 팝업에서 수정 내용 자체를 다시 편집하지는 않는다.
 - 예약 등록 시 현재 구성원 정보는 변경하지 않는다. 즉시 저장·적용·초기화에서는 같은 범위의 기존 예약을 확인하고, 예약이 있으면 취소 여부를 확인한다. 자세한 기준은 [권한 및 기존 예약](Policy_03_권한_및_기존_예약.md#5-즉시-저장과의-관계)을 따른다.
@@ -2771,7 +2818,7 @@ Policy_04_예약_적용_및_실행.md
 
 ## 3. 정보 범위별 독립 처리
 
-- 한 사람의 같은 기본 정보 범위에 직무와 직급을 함께 예약했다면 두 정보를 함께 처리한다. 직급을 적용할 수 없다고 해서 직무만 먼저 바꾸지 않는다.
+- 한 사람의 같은 기본 정보 범위에 직무/직급과 등급을 함께 예약했다면 두 정보를 함께 처리한다. 등급을 적용할 수 없다고 해서 직무/직급만 먼저 바꾸지 않는다.
 - 하나라도 적용할 수 없으면 이번 예약으로 어떤 정보도 추가 수정하지 않는다.
 - 검증을 통과한 같은 범위의 모든 예약 항목이 목표값을 충족하면 적용 완료로 기록한다. 모든 항목이 이미 목표값과 같아 추가 수정이 없었던 경우도 포함한다. 일부 항목만 적용한 성공 결과는 제공하지 않는다.
 - 일괄 예약도 구성원 × 수정 범위별로 독립 실행한다. 한 사람의 기본 정보 예약이 실패해도 담당근무지 예약은 처리할 수 있다.
@@ -3149,7 +3196,7 @@ Email_dc_02_일괄_처리_결과.md
 - 결과 판정은 기존 정보 범위별 처리 기준을 유지한다. 예를 들어 기본 정보 예약의 직무/직급·이메일이 함께 실패했다면 두 항목 모두 수정 실패에 표시한다. 오류 원인이 이메일에만 있어도 직무/직급을 수정 완료로 표시하지 않는다.
 - 항목은 해당 예약에 저장된 수정 예정 내용을 기준으로 하며 결과 확정 후 현재 구성원 정보에서 다시 추정하지 않는다. 같은 결과의 동일 항목명은 중복 없이 표시한다.
 
-### [전체 실패 명단 다운로드](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3092-33727)
+### [전체 실패 명단 다운로드](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3305-5525)
 
 - Case 4-3에서는 ‘외 N명’ 아래에 ‘전체 실패 명단은 엑셀로 다운로드할 수 있습니다.’를 표시하고, 다음 줄에 [다운로드] 버튼을 둔다. 안내 문구의 다국어 키는 미정이다.
 - 발송 전에 해당 일괄 작업의 다운로드 주소를 버튼에 연결한다. 버튼을 선택하면 본문의 앞 20명을 포함해 실패 구성원 전원을 업로드 순서대로 담은 엑셀을 받는다. 재다운로드해도 같은 작업의 확정 결과를 제공한다. 시트 구성·열별 값·파일명은 [수정 예약 실패 내역 엑셀 명세](Excel_dc_01_수정_예약_실패_내역.md)를 따른다.
@@ -3804,7 +3851,7 @@ Web_dc_05_정보_일괄_수정.md
 
 - Modal을 열 때 조회한 기존 예약 전체를 보관하고 페이지 이동·상세 복귀 시 같은 목록을 표시한다. 전체 대상은 [저장]을 누를 때만 재확인한다. 목록은 20개씩 페이지 이동하며 20개 이하면 이동 영역을 숨긴다. 검색·페이지 크기 선택은 제공하지 않는다. 페이지 번호와 처음·이전·다음·마지막 페이지 이동 버튼을 제공하며, 현재 페이지를 구분해 표시한다. 페이지 이동·상세 조회 후에도 업로드 내용과 입력값을 유지하며 최종 작업은 모든 페이지를 포함한 전체 대상에 적용한다.
 
-- 구성원, 예약 정보, 예약 적용일, 예약자를 표시한다. 구성원과 예약자는 아바타·이름·그룹으로 표시한다. 아바타는 [대시보드 프로필 아바타](../policy/Policy_03_권한_및_기존_예약.md#11-대시보드-프로필-아바타) 기준을 따른다.
+- 구성원, 예약 정보, 예약 적용일, 예약자를 표시한다. 구성원은 아바타·이름·그룹, 예약자는 아바타·이름만 표시한다. 아바타는 [대시보드 프로필 아바타](../policy/Policy_03_권한_및_기존_예약.md#11-대시보드-프로필-아바타) 기준을 따른다.
 - [S18-E](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3167-50077)와 같이 기본 상태에서는 [상세보기] 버튼을 숨기고, 행에 마우스를 올리면 해당 행에만 표시한다.
 - [상세보기] 버튼 : [예약 상세](Web_dc_11_예약_상세_및_취소.md)의 S15-2(조회 전용)를 S18 위에 겹쳐 연다. 상세는 [닫기]만 제공하며 상세를 닫으면 아래 S18과 업로드 내용을 유지한다. 이 상세에서는 단독 취소하지 않는다.
 - 목록은 예약 적용일 빠른 순 → 구성원 이름순으로 표시한다. 같은 구성원·같은 날짜의 예약 정보 순서와 대량 목록 규칙은 [일괄 예약 내역](Web_dc_10_일괄_예약_내역.md)의 목록 규칙을 따른다.
@@ -3853,7 +3900,7 @@ Web_dc_06_정보_수정_예약.md
 | 케이스 | 조건 | 명세 |
 | --- | --- | --- |
 | Case 1 | 같은 구성원·수정 범위의 진행 중 예약 없음 | &lt;ul&gt;&lt;li&gt;S6은 예약 안내 → 예약 내용 → 예약 적용일 순서로 표시한다.&lt;/li&gt;&lt;/ul&gt; |
-| Case 2 | 같은 구성원·수정 범위의 진행 중 예약 있음 | &lt;ul&gt;&lt;li&gt;S7은 예약 안내 → 기존 예약 교체 주의 → 기존 예약 → 예약 내용 비교 → 새 예약 적용일 순서로 표시한다.&lt;/li&gt;&lt;li&gt;새 예약을 등록하면 같은 범위의 기존 예약이 취소된다는 점을 비교 전에 안내한다.&lt;/li&gt;&lt;/ul&gt; |
+| Case 2 | 같은 구성원·수정 범위의 진행 중 예약 있음 | &lt;ul&gt;&lt;li&gt;S7은 예약 안내 → 기존 예약자·기존 예약 적용일 → 교체 주의 → 예약 내용 비교 → 새 예약 적용일 순서로 표시한다.&lt;/li&gt;&lt;li&gt;새 예약을 등록하면 같은 범위의 기존 예약이 취소된다는 점을 비교 전에 안내한다.&lt;/li&gt;&lt;/ul&gt; |
 
 개별 예약과 [일괄 예약(S11)](Web_dc_08_정보_일괄_수정_예약.md) 모두 선택한 날짜에 수정 내용이 반영되고 결과는 이메일로 안내된다는 점을 표시한다.
 
@@ -3926,7 +3973,7 @@ Web_dc_06_정보_수정_예약.md
 | Case 5-4 | 현재 수정 권한 없음 | &lt;ul&gt;&lt;li&gt;Modal·입력값·날짜·기존 예약을 유지한다.&lt;/li&gt;&lt;li&gt;정보 노출은 현재 조회 권한을 따른다.&lt;/li&gt;&lt;li&gt;실패 Toast 노출 (구성원 정보 수정 권한이 없습니다. / cm_deniedmember)&lt;/li&gt;&lt;/ul&gt; |
 | Case 5-5 | 23:00 또는 자정 경과 등으로 날짜 범위 변경 | &lt;ul&gt;&lt;li&gt;별도 결과 화면 없이 3번 예약 적용일 Input의 범위 오류로 처리한다.&lt;/li&gt;&lt;li&gt;입력값을 유지하고 정상 날짜로 수정할 수 있게 한다.&lt;/li&gt;&lt;/ul&gt; |
 
-## 6. [[예약] 버튼](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3057-38643)
+## 6. [[예약] 버튼](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3067-7304)
 
 - Case 2에서 표시한다.
 - 활성화 조건은 유효한 새 예약 적용일이 있고 기존 예약 전체와 새 예약 정보에 대한 현재 수정 권한·입력 검증을 충족한 경우다.
@@ -3981,7 +4028,7 @@ Web_dc_07_근무지_초기화.md
 | --- | --- | --- |
 | Case 1-1 | 즉시 선택 | &lt;ul&gt;&lt;li&gt;S8 구성을 표시하고 초기화 완료 시 근무지 지정이 즉시 해제됨을 안내한다.&lt;/li&gt;&lt;li&gt;예약 안내·기존 예약 비교·예약 적용일을 숨긴다.&lt;/li&gt;&lt;/ul&gt; |
 | Case 1-2 | 예약 선택 + 같은 근무지 범위의 진행 중 예약 없음 | &lt;ul&gt;&lt;li&gt;S9 구성을 표시한다.&lt;/li&gt;&lt;li&gt;초기화 예약 안내와 예약 적용일 Input을 표시한다.&lt;/li&gt;&lt;/ul&gt; |
-| Case 1-3 | 예약 선택 + 같은 근무지 범위의 진행 중 예약 있음 | &lt;ul&gt;&lt;li&gt;S10 구성을 표시한다.&lt;/li&gt;&lt;li&gt;기존 예약 주의, 초기화 예약 안내, 기존 예약자, 예약 내용 비교, 기존·새 예약 적용일을 표시한다.&lt;/li&gt;&lt;li&gt;다른 정보 수정 예약 Modal로 이동하지 않는다.&lt;/li&gt;&lt;/ul&gt; |
+| Case 1-3 | 예약 선택 + 같은 근무지 범위의 진행 중 예약 있음 | &lt;ul&gt;&lt;li&gt;S10 구성을 표시한다.&lt;/li&gt;&lt;li&gt;초기화 예약 안내 → 기존 예약자·기존 예약 적용일 → 교체 주의 → 예약 내용 비교 → 새 예약 적용일 순서로 표시한다.&lt;/li&gt;&lt;li&gt;다른 정보 수정 예약 Modal로 이동하지 않는다.&lt;/li&gt;&lt;/ul&gt; |
 
 - S10의 기존 예약자 아바타는 [대시보드 프로필 아바타](../policy/Policy_03_권한_및_기존_예약.md#11-대시보드-프로필-아바타) 기준을 따른다.
 
@@ -4119,7 +4166,7 @@ Web_dc_08_정보_일괄_수정_예약.md
 
 - Modal을 열 때 조회한 기존 예약 전체를 보관하고 페이지 이동·상세 복귀 시 같은 목록을 표시한다. 전체 대상은 [예약]을 누를 때만 재확인한다. 목록은 20개씩 페이지 이동하며 20개 이하면 이동 영역을 숨긴다. 검색·페이지 크기 선택은 제공하지 않는다. 페이지 번호와 처음·이전·다음·마지막 페이지 이동 버튼을 제공하며, 현재 페이지를 구분해 표시한다. 페이지 이동·상세 조회 후에도 입력한 적용일과 업로드 내용을 유지하며 최종 작업은 모든 페이지를 포함한 전체 대상에 적용한다.
 
-- 구성원·예약 정보·예약 적용일·예약자를 표시한다. 구성원과 예약자는 아바타·이름·그룹으로 표시한다. 아바타는 [대시보드 프로필 아바타](../policy/Policy_03_권한_및_기존_예약.md#11-대시보드-프로필-아바타) 기준을 따른다.
+- 구성원·예약 정보·예약 적용일·예약자를 표시한다. 구성원은 아바타·이름·그룹, 예약자는 아바타·이름만 표시한다. 아바타는 [대시보드 프로필 아바타](../policy/Policy_03_권한_및_기존_예약.md#11-대시보드-프로필-아바타) 기준을 따른다.
 - [S12-E](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3167-47106)와 같이 기본 상태에서는 [상세보기] 버튼을 숨기고, 행에 마우스를 올리면 해당 행에만 표시한다.
 - 이번에 실제로 수정하는 구성원·범위와 겹치는 기존 예약 한 건당 한 행을 표시한다. 같은 구성원의 예약이 여러 건이면 구성원을 반복한다.
 - [상세보기] 버튼 : S12 위에 S15-2(조회 전용)를 겹쳐 열어 취소될 예약의 전체 내용을 확인한다. [닫기]만 제공하며 닫으면 S12로 돌아온다. 이 상세에서는 단독 취소하지 않는다.
@@ -4183,7 +4230,7 @@ Web_dc_10_일괄_예약_내역.md
 - S14는 [기존 예약 내역], S12는 S11의 [예약], S18은 일괄 수정 화면의 [저장]을 다시 누르면 같은 대상·정보 범위의 최신 목록을 조회한다.
 - S14에서 이미 열린 목록을 갱신하다 실패하면 기존 목록을 유지한다. 실패 Toast 노출 (에러가 발생하였습니다. 잠시 후 다시 시도해보세요. / cm_error_tryagain) 페이지 이동 실패는 3절을 따른다.
 
-## 2. [Header [X] 버튼](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=I3197%3A51957%3B18369%3A2280)
+## 2. [Header [X] 버튼](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3268-5571)
 
 - Modal을 닫고 원래 일괄 수정 화면으로 돌아간다. 선택 구성원·업로드 파일·검증 결과를 유지한다.
 - 단순 조회 Modal의 바깥 영역 클릭도 같은 닫기 동작을 수행한다.
