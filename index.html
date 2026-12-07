@@ -433,7 +433,7 @@ select.sf-Input { padding-right:var(--spacing08); }
 /* 공통 적용일: 직접 입력과 달력 선택 */
 .date-input-row { display:flex; gap:var(--spacing08); align-items:center; }
 .date-text-input { flex:1; min-width:0; height:44px; }
-.date-text-input[aria-invalid="true"] { border-color:var(--red300); }
+.form-row .sf-Input[aria-invalid="true"], .date-text-input[aria-invalid="true"] { border-color:var(--red300); }
 .date-input-row .date-button { width:44px; flex-shrink:0; justify-content:center; }
 .date-input-row .date-button:focus-visible { outline:2px solid var(--primary300); outline-offset:2px; }
 
@@ -1064,6 +1064,7 @@ window.WF_DATA = {
         "이 화면이 저장 예약 버튼을 추가할 기존 입력·선택 화면이다. 설명 패널의 예시 데이터와 체크박스는 검토 도구이고 실제 제품 UI가 아니다.",
         "원래 저장/적용 버튼 옆에 저장 예약을 추가한다. 예약 버튼은 기존 저장과 같은 권한·입력 검증을 충족하고, 최종 저장값 기준으로 실제 변경이 있을 때 활성화된다. 입력한 실제 수정값이 다음 S6/S7 표로 전달된다.",
         "저장 예약은 기존 예약이 없으면 S6, 있으면 S7으로 진입한다. 예약 팝업에서 취소하면 입력·선택한 값을 유지하고 이 화면으로 돌아온다. 초기화 화면으로 연결하지 않는다.",
+        "기본 정보 예약의 중복 검토용 값은 휴대폰 번호 01055550002, 이메일 member2@example.com, 사번 A-1025다. 하나 이상 입력한 뒤 신규 또는 교체 예약을 제출해 확인한다.",
         "기본 정보 폼 배치를 유지한다. 이름·이메일·휴대폰 번호·직무/직급·등급·입사일·사번과 저장 버튼 옆의 저장 예약을 확인한다. 닉네임 등 고객사별 옵션은 현행 조건을 따른다.",
         "실제 수정 정보는 화면 표시값이 아니라 즉시 저장 후 최종 반영될 값으로 판정한다. 문자열 앞뒤 공백, 휴대폰 숫자화, 이메일 소문자 저장, 입사일 형식 변환을 반영한 뒤 원래 값과 같으면 제외한다. 유효한 선택 항목 비우기는 변경이지만 이메일 빈 입력은 삭제 예약으로 해석하지 않는다.",
         "기존 예약이 있으면 기존 예약 내역 버튼을 제공한다. 개별은 S15 상세, 일괄은 S14 목록에서 조회·단건 취소한다. 취소 후 편집·선택·파일 내용은 유지한다.",
@@ -1451,12 +1452,37 @@ window.WF_DATA = {
 
 </script><script>
 /* Existing edit-form wireframes: local sample data, no API calls. */
-const entryDraft={fixed:'samsung',assigned:['gangnam','samsung'],group:{history:true,group:'강남2팀',leader:true,leaders:[{name:'강남2팀',approval:true}]}};
+const groupSamples = [
+  {id:'gangnam-1', name:'강남1팀'},
+  {id:'gangnam-2', name:'강남2팀'},
+  {id:'gangnam-3', name:'강남3팀'}
+];
+const entryDraft={fixed:'samsung',assigned:['gangnam','samsung'],group:{history:true,group:'강남2팀',leader:true,leaders:[{...groupSamples[1],approval:true}]}};
 const entryOriginal={fixed:'gangnam',assigned:['gangnam','yeoksam'],group:{history:false,group:'강남1팀',leader:false,leaders:[]}};
 const workplaceSamples=[{id:'gangnam',name:'강남점',code:'W-001',address:'서울 강남구 강남대로 111'},{id:'yeoksam',name:'역삼점',code:'W-002',address:'서울 강남구 테헤란로 222'},{id:'samsung',name:'삼성점',code:'W-003',address:'서울 강남구 영동대로 333'},{id:'seolleung',name:'선릉점',code:'W-004',address:'서울 강남구 선릉로 444'},{id:'seocho',name:'서초점',code:'W-005',address:'서울 서초구 서초대로 555'}];
 const entryIds={basic:'S1',group:'S2',fixed:'S3',assigned:'S4'};
 function workplaceNames(ids){return workplaceSamples.filter(w=>ids.includes(w.id)).map(w=>w.name).join(', ')||'없음';}
-function groupChanges(){const value=entryDraft.group,old=entryOriginal.group;const rows=[];if(value.history!==old.history)rows.push(['본인 출퇴근 이력 조회 권한',old.history?'조회 가능':'조회 불가',value.history?'조회 가능':'조회 불가']);if(value.group!==old.group)rows.push(['소속 그룹',old.group,value.group||'없음']);if(value.leader!==old.leader||JSON.stringify(value.leaders)!==JSON.stringify(old.leaders)){rows.push(['리더 권한','없음',value.leader?value.leaders.map(g=>g.name).join(', ')||'없음':'없음']);const approved=value.leader?value.leaders.filter(g=>g.approval).map(g=>g.name).join(', '):'';if(approved)rows.push(['승인 권한','없음',approved]);}return rows;}
+function groupChanges() {
+  const before = entryOriginal.group;
+  const after = entryDraft.group;
+  const rows = [];
+  if (before.history !== after.history) {
+    rows.push(['본인 출퇴근 이력 조회 권한', before.history ? '있음' : '없음', after.history ? '있음' : '없음']);
+  }
+  if (before.group !== after.group) rows.push(['소속 그룹', before.group, after.group || '없음']);
+
+  const previous = before.leader ? before.leaders : [];
+  const current = after.leader ? after.leaders : [];
+  function addChangedGroups(label, oldGroups, newGroups) {
+    const oldIds = new Set(oldGroups.map(group => group.id));
+    if (oldIds.size === newGroups.length && newGroups.every(group => oldIds.has(group.id))) return;
+    const names = groups => groups.map(group => group.name).join(', ') || '없음';
+    rows.push([label, names(oldGroups), names(newGroups)]);
+  }
+  addChangedGroups('리더 권한', previous, current);
+  addChangedGroups('승인 권한', previous.filter(group => group.approval), current.filter(group => group.approval));
+  return rows;
+}
 function entryChanges(scope=state.reservationScope){if(scope==='basic')return changes();if(scope==='group')return groupChanges();if(scope==='fixed')return entryDraft.fixed===entryOriginal.fixed?[]:[['고정근무지',workplaceNames([entryOriginal.fixed]),workplaceNames([entryDraft.fixed])]];return JSON.stringify([...entryDraft.assigned].sort())===JSON.stringify([...entryOriginal.assigned].sort())?[]:[['담당근무지',workplaceNames(entryOriginal.assigned),workplaceNames(entryDraft.assigned)]];}
 function validHireDate(raw){const value=String(raw??'').trim();if(!value)return true;if(!/^\d{4}[.-]\d{2}[.-]\d{2}$/.test(value))return false;const [y,m,d]=value.split(/[.-]/).map(Number);const date=new Date(0);date.setUTCFullYear(y,m-1,d);return y>0&&date.getUTCFullYear()===y&&date.getUTCMonth()===m-1&&date.getUTCDate()===d;}
 function entryValid(scope){if(scope==='basic')return !!state.form.name.trim()&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.form.email.trim())&&!!state.form.phone.replace(/\D/g,'')&&validHireDate(state.form.hire);if(scope==='group')return !!entryDraft.group.group&&(!entryDraft.group.leader||entryDraft.group.leaders.length>0);return scope==='fixed'?!!entryDraft.fixed:entryDraft.assigned.length>0;}
@@ -1484,11 +1510,11 @@ document.addEventListener('keydown', event => {
   }
 });
 function groupSwitch(key,label,on){return `<button type="button" class="sf-Switch entry-switch" role="switch" aria-label="${h(label)}" aria-checked="${on}" data-entry-action="group-switch" data-entry-key="${key}"><span></span></button>`;}
-function groupEditScreen(){const g=entryDraft.group;const groups=['강남1팀','강남2팀','강남3팀'];return `<div class="edit-shell"><div class="edit-heading">구성원 편집<button class="close-button" data-action="close-entry" aria-label="닫기">${shoplIcon('CloseMedium')}</button></div><div class="edit-main"><div class="edit-card"><h3>그룹 및 권한</h3><div class="form-row"><label>본인 출퇴근 이력 조회 권한</label>${groupSwitch('history','본인 출퇴근 이력 조회 권한',g.history)}</div><div class="form-row"><label for="entry-group">소속 그룹 <span class="required">*</span></label><select id="entry-group" class="sf-Input" data-entry-group-select><option value="">선택</option>${groups.map(n=>`<option ${n===g.group?'selected':''}>${h(n)}</option>`).join('')}</select></div><div class="form-row group-leader-row"><label>리더 권한 ⓘ</label><div><div class="leader-tools">${groupSwitch('leader','리더 권한',g.leader)}${g.leader?button('+ 그룹 추가','data-entry-action="add-leader"'):''}</div>${g.leader?`<table class="leader-table"><thead><tr><th>그룹</th><th>승인 권한</th><th></th></tr></thead><tbody>${g.leaders.map((row,i)=>`<tr><td>${h(row.name)}</td><td><div class="approval-toggle">${[true,false].map(v=>`<button data-entry-action="approval" data-index="${i}" data-value="${v}" aria-pressed="${row.approval===v}">${v?'Y':'N'}</button>`).join('')}</div></td><td><button class="remove-item" data-entry-action="remove-leader" data-index="${i}" aria-label="${h(row.name)} 리더 그룹 삭제">${shoplIcon('CloseMedium')}</button></td></tr>`).join('')}</tbody></table>`:''}</div></div></div></div><div class="edit-footer">${entryFooter('group','저장')}</div></div>`;}
+function groupEditScreen(){const g=entryDraft.group;const groups=groupSamples.map(group=>group.name);return `<div class="edit-shell"><div class="edit-heading">구성원 편집<button class="close-button" data-action="close-entry" aria-label="닫기">${shoplIcon('CloseMedium')}</button></div><div class="edit-main"><div class="edit-card"><h3>그룹 및 권한</h3><div class="form-row"><label>본인 출퇴근 이력 조회 권한</label>${groupSwitch('history','본인 출퇴근 이력 조회 권한',g.history)}</div><div class="form-row"><label for="entry-group">소속 그룹 <span class="required">*</span></label><select id="entry-group" class="sf-Input" data-entry-group-select><option value="">선택</option>${groups.map(n=>`<option ${n===g.group?'selected':''}>${h(n)}</option>`).join('')}</select></div><div class="form-row group-leader-row"><label>리더 권한 ⓘ</label><div><div class="leader-tools">${groupSwitch('leader','리더 권한',g.leader)}${g.leader?button('+ 그룹 추가','data-entry-action="add-leader"'):''}</div>${g.leader?`<table class="leader-table"><thead><tr><th>그룹</th><th>승인 권한</th><th></th></tr></thead><tbody>${g.leaders.map((row,i)=>`<tr><td>${h(row.name)}</td><td><div class="approval-toggle">${[true,false].map(v=>`<button data-entry-action="approval" data-index="${i}" data-value="${v}" aria-pressed="${row.approval===v}">${v?'Y':'N'}</button>`).join('')}</div></td><td><button class="remove-item" data-entry-action="remove-leader" data-index="${i}" aria-label="${h(row.name)} 리더 그룹 삭제">${shoplIcon('CloseMedium')}</button></td></tr>`).join('')}</tbody></table>`:''}</div></div></div></div><div class="edit-footer">${entryFooter('group','저장')}</div></div>`;}
 function workplaceRow(w,multiple=false){const selected=multiple?entryDraft.assigned.includes(w.id):entryDraft.fixed===w.id;return `<label class="workplace-choice" data-search-text="${h(w.name+' '+w.code+' '+w.address)}"><input class="${multiple?'sf-Checkbox':'sf-Radio'}" type="${multiple?'checkbox':'radio'}" name="entry-workplace" value="${w.id}" data-entry-workplace="${multiple?'assigned':'fixed'}" ${selected?'checked':''}><span><span class="workplace-name">${h(w.name)} <span class="workplace-code">(${h(w.code)})</span>${!multiple&&w.id===entryOriginal.fixed?'<span class="sf-Tag">내 고정 근무지</span>':''}</span>${!multiple?`<span class="workplace-address">${h(w.address)}</span>`:''}</span></label>`;}
 function workplaceEditScreen(scope){const multi=scope==='assigned';const list=workplaceSamples.map(w=>workplaceRow(w,multi)).join('');let body;if(!multi){body=`<div class="entry-workplace-list"><input class="sf-Input workplace-search" data-entry-search placeholder="근무지명/코드/주소" aria-label="근무지 검색"><div class="workplace-list">${list}</div></div>`;}else{body=`<div class="entry-transfer"><section><div class="transfer-title">전체 <strong>${workplaceSamples.length}</strong></div><input class="sf-Input workplace-search" data-entry-search placeholder="근무지명/코드" aria-label="근무지 검색"><div class="workplace-list">${list}</div></section><section><div class="transfer-title">선택 <strong>${entryDraft.assigned.length}</strong><button data-entry-action="clear-assigned" class="text-button">전체 삭제</button></div><input class="sf-Input workplace-search" data-entry-search placeholder="근무지명/코드" aria-label="선택한 근무지 검색"><div class="workplace-list">${workplaceSamples.filter(w=>entryDraft.assigned.includes(w.id)).map(w=>`<div class="selected-workplace" data-search-text="${h(w.name+' '+w.code)}"><div>${h(w.name)}<span class="workplace-address">${h(w.code)}</span></div><button class="remove-item" data-entry-action="remove-assigned" data-value="${w.id}" aria-label="${h(w.name)} 선택 해제">${shoplIcon('CloseMedium')}</button></div>`).join('')||'<p class="muted">선택한 근무지가 없습니다.</p>'}</div></section></div>`;}return modal(multi?'담당 근무지':'고정 근무지',body,entryFooter(scope,'적용',true),multi,false).replace('class="sf-Modal','class="sf-Modal workplace-entry');}
 function syncBasicEntryButtons(){const valid=entryValid('basic');const schedule=document.getElementById('open-schedule');if(schedule)schedule.disabled=!valid||!changes().length;const save=document.querySelector('.edit-footer [data-action="save-now"]');if(save)save.disabled=!valid||!basicRawChanged();}
-document.addEventListener('click',e=>{const node=e.target.closest('[data-entry-action]');if(!node)return;const action=node.dataset.entryAction;const g=entryDraft.group;if(action==='group-switch'){g[node.dataset.entryKey]=!g[node.dataset.entryKey];if(node.dataset.entryKey==='leader'){g.leaders=g.leader?[{name:g.group||'강남1팀',approval:false}]:[];}}else if(action==='approval')g.leaders[Number(node.dataset.index)].approval=node.dataset.value==='true';else if(action==='remove-leader')g.leaders.splice(Number(node.dataset.index),1);else if(action==='add-leader'){const next=['강남1팀','강남2팀','강남3팀'].find(n=>!g.leaders.some(x=>x.name===n));if(next)g.leaders.push({name:next,approval:false});}else if(action==='clear-assigned')entryDraft.assigned=[];else if(action==='remove-assigned')entryDraft.assigned=entryDraft.assigned.filter(id=>id!==node.dataset.value);render();});
+document.addEventListener('click',e=>{const node=e.target.closest('[data-entry-action]');if(!node)return;const action=node.dataset.entryAction;const g=entryDraft.group;if(action==='group-switch'){g[node.dataset.entryKey]=!g[node.dataset.entryKey];if(node.dataset.entryKey==='leader'){g.leaders=g.leader?[{...(groupSamples.find(group=>group.name===g.group)||groupSamples[0]),approval:false}]:[];}}else if(action==='approval')g.leaders[Number(node.dataset.index)].approval=node.dataset.value==='true';else if(action==='remove-leader')g.leaders.splice(Number(node.dataset.index),1);else if(action==='add-leader'){const next=groupSamples.find(group=>!g.leaders.some(row=>row.id===group.id));if(next)g.leaders.push({...next,approval:false});}else if(action==='clear-assigned')entryDraft.assigned=[];else if(action==='remove-assigned')entryDraft.assigned=entryDraft.assigned.filter(id=>id!==node.dataset.value);render();});
 document.addEventListener('change',e=>{if(e.target.hasAttribute('data-entry-group-select')){entryDraft.group.group=e.target.value;render();}if(e.target.dataset.entryWorkplace){const scope=e.target.dataset.entryWorkplace;if(scope==='fixed')entryDraft.fixed=e.target.value;else if(e.target.checked)entryDraft.assigned.push(e.target.value);else entryDraft.assigned=entryDraft.assigned.filter(id=>id!==e.target.value);render();}});
 document.addEventListener('input',e=>{if(e.target.hasAttribute('data-entry-search')){const area=e.target.closest('section,.entry-workplace-list');const value=e.target.value.toLowerCase();area.querySelectorAll('[data-search-text]').forEach(row=>row.hidden=!row.dataset.searchText.toLowerCase().includes(value));}});
 
@@ -1523,6 +1549,12 @@ const escapeHTML=(value)=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 const t=(symbol,...args)=>DATA.copy[symbol].ko.replace(/\{(\d+)\}/g,(_,n)=>args[n]??'{'+n+'}');
 const h=escapeHTML;
 const state={screen:'S1',date:{},dateInput:{},dateErrors:{},month:{},resetMode:'immediate',resetScope:'fixed',resetExistingKind:'none',status:'complete',individualResult:'applied',replacementMailMode:'single',cancelMailMode:'single',cancelEmailCase:'standalone',cancelListSize:'sample',failure:'inactive',bulk:'partial',fallback:'individual',bulkPageKind:'assigned',bulkUploadReady:false,bulkNoChanges:false,bulkFileSelected:false,emailFilePending:false,bulkUsersSelected:false,bulkCollision:false,individualCollision:false,reservationScope:'basic',replacementOrigin:'S1',requestError:'',toast:'',form:{name:'김민지',nickname:'민지',email:'minji@example.com',phone:'01055550001',job:'점장',grade:'A등급',hire:'2024.03.04',id:'A-1024'}};
+const duplicateExamples = [
+  {field:'phone', value:'01055550002', message:'이미 등록된 휴대폰 번호입니다.'},
+  {field:'email', value:'member2@example.com', message:'이미 사용중인 이메일입니다.'},
+  {field:'id', value:'A-1025', message:'사번은 중복될 수 없습니다.'}
+];
+let reservationFieldError = null;
 const original={...state.form,job:'매장직'};
 // Customer-local clock examples for the wireframe's fixed sample date.
 state.clockExample = 'before';
@@ -1556,7 +1588,11 @@ function normalizedBasicValue(key,value,baseline=''){
 function changes(){return Object.keys(basicLabels).map(key=>{const before=normalizedBasicValue(key,original[key]);const after=normalizedBasicValue(key,state.form[key],original[key]);return before===after?null:[basicLabels[key],before||'없음',after||'없음'];}).filter(Boolean);}
 function basicRawChanged(){return Object.keys(basicLabels).some(key=>state.form[key]!==original[key]);}
 function person(name='김민지',id='A-1024'){return `<div class="person"><span class="person-label">${h(t('member'))}</span><strong>${h(name)}${id?' ('+h(id)+')':''}</strong></div>`;}
-function formField(key,label,type='text'){return `<div class="form-row"><label for="field-${key}">${h(label)}${['name','email','phone'].includes(key)?' <span class="required">*</span>':''}</label><input id="field-${key}" class="sf-Input" data-field="${key}" value="${h(state.form[key])}" type="${type}" autocomplete="off"></div>`;}
+function formField(key,label,type='text') {
+  const error = reservationFieldError?.field === key ? reservationFieldError.message : '';
+  const required = ['name','email','phone'].includes(key) ? ' <span class="required">*</span>' : '';
+  return `<div class="form-row"><label for="field-${key}">${h(label)}${required}</label><div><input id="field-${key}" class="sf-Input" data-field="${key}" value="${h(state.form[key])}" type="${type}" autocomplete="off" ${error ? `aria-invalid="true" aria-describedby="duplicate-${key}"` : ''}>${error ? `<div class="sf-HelperText error" id="duplicate-${key}">${h(error)}</div>` : ''}</div></div>`;
+}
 function basicSelect(key, choices) {
   const options = ['', ...choices].map(value => `<option value="${h(value)}" ${state.form[key] === value ? 'selected' : ''}>${h(value || '없음')}</option>`).join('');
   return `<div class="form-row"><label for="field-${key}">${h(basicLabels[key])}</label><select id="field-${key}" class="sf-Input" data-field="${key}">${options}</select></div>`;
@@ -1827,7 +1863,7 @@ function reservationDetailDialog() {
   }
   return reviewModal(modal('예약 상세', body, footer, false, false));
 }
-function showCancellationToast(message){clearTimeout(manager.cancelToastTimer);manager.cancelToast=message;render();manager.cancelToastTimer=setTimeout(()=>{manager.cancelToast='';document.querySelector('.cancellation-state-toast')?.remove();},4000);}
+function showFailureToast(message){clearTimeout(manager.cancelToastTimer);manager.cancelToast=message;render();manager.cancelToastTimer=setTimeout(()=>{manager.cancelToast='';document.querySelector('.cancellation-state-toast')?.remove();},4000);}
 function cancellationConfirmDialog() {
   const pending = Boolean(manager.cancelTimer) || state.cancelPreview === 'pending';
   const disabled = pending ? ' disabled' : '';
@@ -1995,7 +2031,7 @@ function finishImmediateSave(reviewed) {
     return;
   }
   if (latest && preview === 'executing') {
-    showCancellationToast('예약된 수정이 처리되고 있어 취소할 수 없습니다.');
+    showFailureToast('예약된 수정이 처리되고 있어 취소할 수 없습니다.');
     return;
   }
   applyImmediateSample();
@@ -2007,7 +2043,7 @@ function finishImmediateSave(reviewed) {
   go(manager.origin);
   document.querySelector('.product-preview').innerHTML = `<div class="edit-shell"><div class="edit-heading">${h(destination)}</div><div class="edit-main">${table(['대상 구성원','수정 정보 범위','처리'],[[reviewed.member,scopeNames[reviewed.scope],result]])}<p class="guide">기존 저장 성공 후 복귀 위치의 예시입니다.</p></div></div>`;
 }
-function finishCancellation(){if(manager.busy)return;if(['executing','completed','cancelled','replaced'].includes(state.cancelPreview)){const status=state.cancelPreview;manager.error='';if(status!=='executing'){const old=selectedReservation();(status==='completed'?manager.completed:manager.cancelled).add(old.id);if(status==='replaced'){reservationSamples.push({...old,id:old.id+'-replacement-'+Date.now(),creator:'김서연',creatorGroup:'인사팀',date:'2026.11.28',rows:old.rows.map(row=>[...row])});}go(manager.origin==='S10'&&status!=='replaced'?'S9':manager.origin);}showCancellationToast(status==='executing'?'예약된 수정이 처리되고 있어 취소할 수 없습니다.':'예약 상태가 변경되어 취소할 수 없습니다.');return;}if(state.cancelPreview==='network'||state.cancelPreview==='permission'){manager.error=t(state.cancelPreview==='network'?'registerError':'permissionError');render();return;}manager.busy=true;const r=selectedReservation();manager.cancelled.add(r.id);if(r.member==='김민지'){state.individualCollision=false;if(r.scope===state.resetScope)state.resetExistingKind='none';}manager.busy=false;const origin=manager.origin;go(origin==='S10'?'S9':origin);}
+function finishCancellation(){if(manager.busy)return;if(['executing','completed','cancelled','replaced'].includes(state.cancelPreview)){const status=state.cancelPreview;manager.error='';if(status!=='executing'){const old=selectedReservation();(status==='completed'?manager.completed:manager.cancelled).add(old.id);if(status==='replaced'){reservationSamples.push({...old,id:old.id+'-replacement-'+Date.now(),creator:'김서연',creatorGroup:'인사팀',date:'2026.11.28',rows:old.rows.map(row=>[...row])});}go(manager.origin==='S10'&&status!=='replaced'?'S9':manager.origin);}showFailureToast(status==='executing'?'예약된 수정이 처리되고 있어 취소할 수 없습니다.':'예약 상태가 변경되어 취소할 수 없습니다.');return;}if(state.cancelPreview==='network'||state.cancelPreview==='permission'){manager.error=t(state.cancelPreview==='network'?'registerError':'permissionError');render();return;}manager.busy=true;const r=selectedReservation();manager.cancelled.add(r.id);if(r.member==='김민지'){state.individualCollision=false;if(r.scope===state.resetScope)state.resetExistingKind='none';}manager.busy=false;const origin=manager.origin;go(origin==='S10'?'S9':origin);}
 document.addEventListener('click',e=>{
  const review=e.target.closest('[data-review]');if(review){if(review.disabled)return;e.preventDefault();e.stopImmediatePropagation();const action=review.dataset.review;
  if(action==='reservation-page'){manager.pages[review.dataset.list]=Number(review.dataset.page);render();}
@@ -2409,6 +2445,19 @@ if(!['S15','S16'].includes(id)&&['executing','completed','cancelled','replaced']
 function complete(){state.toast=t('registered');state.screen='S13';state.status='complete';state.requestError='';location.hash='S13';render();}
 document.addEventListener('click',e=>{const tab=e.target.closest('[data-target]');if(tab){go(tab.dataset.target);return;}const node=e.target.closest('[data-action]');if(!node||node.disabled)return;const action=node.dataset.action,key=node.dataset.key;if(action==='open-entry-reservation'||action==='open-schedule'){const scope=node.dataset.entry||'basic';if(!entryValid(scope)||!entryChanges(scope).length)return;state.reservationScope=scope;state.replacementOrigin=entryIds[scope];go(state.individualCollision?'S7':'S6');}else if(action==='save-entry-now'){state.toast='구성원 정보가 수정되었습니다.';render();}else if(action==='close-entry'){go('S1');}else if(action==='toggle-calendar'){const cal=document.getElementById('calendar-'+key);const open=!cal.classList.contains('open');document.querySelectorAll('.calendar.open').forEach(x=>x.classList.remove('open'));cal.classList.toggle('open',open);node.setAttribute('aria-expanded',String(open));}else if(action==='month-prev'||action==='month-next'){state.month[key]=(state.month[key]??10)+(action==='month-next'?1:-1);document.getElementById('calendar-'+key).innerHTML=calendar(key);}else if(action==='pick-date'){if(!isReservableDate(node.dataset.date))return;state.date[key]=node.dataset.date;state.dateInput[key]=fmt(node.dataset.date);state.dateErrors[key]='';render();}else if(action==='reset-mode'){go(node.dataset.mode==='immediate'?'S8':state.resetExistingKind==='none'?'S9':'S10');}else if(action==='cancel-dialog'){if(state.screen==='S6'||state.screen==='S7'){go(entryIds[state.reservationScope]);return;}if(state.screen==='S13'&&state.status==='race'){state.date.individual=state.date.status;state.dateInput.individual=fmt(state.date.status);go('S1');return;}if(state.screen==='S11'){go('S5');}else go('S1');}else if(action==='close-edit'){go('S1');}else if(action==='save-now'){state.toast='구성원 정보가 수정되었습니다.';render();}else if(action==='open-bulk'){if(state.bulkNoChanges){state.toast=t('noBulkChanges');render();}else go('S11');}else if(action==='email-demo-download'){state.toast='구성원 정보 다운로드 예시입니다.';render();}else if(action==='email-demo-cancel'){if(state.bulkUploadReady&&!confirm('수정 중인 내용을 취소하시겠습니까?'))return;state.emailFilePending=false;state.bulkFileSelected=false;state.bulkUploadReady=false;state.toast='';render();}else if(action==='bulk-demo-file'){if(state.bulkPageKind==='email')state.emailFilePending=true;else state.bulkFileSelected=true;render();}else if(action==='bulk-demo-users'){state.bulkUsersSelected=true;render();}else if(action==='bulk-demo-apply'){if(state.bulkPageKind==='email')state.emailFilePending=false;state.bulkUploadReady=true;render();}else if(action==='close-bulk-conflict'){go('S5');}else if(action==='submit-reset'){if(state.resetMode==='scheduled'&&!isReservableDate(state.date.reset))return;if(state.resetMode==='scheduled'){requestRegistration(complete);}else{go('S1');state.toast=state.resetScope==='assigned'?'담당근무지가 초기화되었습니다.':'고정근무지가 초기화되었습니다.';render();}}else if(action==='submit'){if(state.screen==='S13'&&(state.status==='permission'||state.status==='race'))return;if(!isReservableDate(state.date[key]))return;const submittedDate = state.date[key];
   requestRegistration(() => {
+    if (['individual','replacement'].includes(key) && state.reservationScope === 'basic') {
+      const duplicate = duplicateExamples.find(({field, value}) =>
+        normalizedBasicValue(field, state.form[field], original[field]) === value &&
+        normalizedBasicValue(field, original[field]) !== value
+      );
+      if (duplicate) {
+        reservationFieldError = duplicate;
+        go('S1');
+        showFailureToast('기존 구성원 정보와 중복되는 항목이 있습니다.');
+        document.getElementById('field-' + duplicate.field)?.focus();
+        return;
+      }
+    }
     if (key==='individual' && state.individualCollision) {
       prepareReplacement(submittedDate);
       go('S7');
@@ -2418,7 +2467,14 @@ document.addEventListener('click',e=>{const tab=e.target.closest('[data-target]'
       complete();
     }
   });}});
-document.addEventListener('input',e=>{if(e.target.dataset.dateInput){const key=e.target.dataset.dateInput;const value=formattedDateInput(e.target.value);e.target.value=value;updateDateInput(key,value);return;}if(!e.target.dataset.field)return;state.form[e.target.dataset.field]=e.target.value;const schedule=document.getElementById('open-schedule');if(schedule)schedule.disabled=!changes().length;const save=document.querySelector('.edit-footer [data-action=save-now]');if(save&&schedule)save.disabled=schedule.disabled;if(state.screen==='S1')syncBasicEntryButtons();});
+document.addEventListener('input',e=>{if(e.target.dataset.dateInput){const key=e.target.dataset.dateInput;const value=formattedDateInput(e.target.value);e.target.value=value;updateDateInput(key,value);return;}if(!e.target.dataset.field)return;state.form[e.target.dataset.field]=e.target.value;
+if (reservationFieldError?.field === e.target.dataset.field) {
+  reservationFieldError = null;
+  e.target.removeAttribute('aria-invalid');
+  e.target.removeAttribute('aria-describedby');
+  document.getElementById('duplicate-' + e.target.dataset.field)?.remove();
+}
+const schedule=document.getElementById('open-schedule');if(schedule)schedule.disabled=!changes().length;const save=document.querySelector('.edit-footer [data-action=save-now]');if(save&&schedule)save.disabled=schedule.disabled;if(state.screen==='S1')syncBasicEntryButtons();});
 document.addEventListener('focusout',e=>{const key=e.target.dataset.dateInput;if(key)updateDateInput(key,e.target.value,true);});
 document.addEventListener('change',e=>{const key=e.target.dataset.control;if(key){state[key]=e.target.type==='checkbox'?e.target.checked:e.target.value;if(key==='bulkUploadReady'&&state.bulkPageKind==='email')state.emailFilePending=false;if(key==='clockExample'){
  for(const dateKey of Object.keys(state.dateInput)){
@@ -2567,6 +2623,9 @@ Policy_01_용어_및_처리_단위.md
 - 기존 예약과 새 예약을 비교할 때, 한쪽 예약에 해당 정보가 들어 있지 않으면 ‘수정하지 않음’으로 표시한다. 새 예약에 닉네임 수정이 없다면 ‘없음’이 아니라 ‘수정하지 않음’이다.
 - 담당근무지처럼 값이 여러 개면 콤마로 구분해 모두 보여준다. 일부를 생략하거나 접지 않는다.
 - 한 항목 안에 여러 값을 나열하는 순서는 기존 화면을 따른다. 기존 순서가 없으면 이름 오름차순으로 정렬하고, 이름이 같을 때만 내부 ID로 순서를 구분한다. 내부 ID를 화면에 추가로 표시하지 않는다.
+- 본인 출퇴근 이력 조회 권한이 바뀌면 기존 그룹 및 권한 탭과 같이 허용은 ‘있음’, 해제는 ‘없음’으로 표시한다. [Update!]
+- 리더 권한은 전체 리더 그룹을, 승인 권한은 그중 승인을 허용한 그룹을 대상으로 한다. 편집 시작 시점과 최종 설정의 그룹 ID 집합을 권한별로 비교한다. 순서만 달라지면 변경으로 보지 않는다. [Update!]
+- 집합이 달라진 권한만 예약 항목에 담고, 그 권한의 최종 그룹명을 모두 표시한다. 마지막 그룹이 빠지면 ‘없음’으로 표시한다. 리더 권한을 끄면 리더 그룹과 승인 그룹을 각각 빈 집합으로 비교한다. [Update!]
 - 대시보드에서 구성원은 아바타·이름·그룹으로 표시한다. 일괄 예약 교체(S12), 기존 예약 내역(S14), 일괄 즉시 저장(S18)의 목록에서는 예약자를 아바타·이름만으로 표시한다. 개별 예약 상세와 기존 예약을 비교하는 화면의 예약자 프로필에는 그룹도 표시한다.
 - 이메일의 대상 구성원은 이름과 사번으로 보여준다. 자세한 기준은 [이메일 알림 정책](Policy_05_이메일_알림.md)을 따른다.
 
@@ -2703,6 +2762,7 @@ Policy_02_예약_대상_및_생성.md
 - 예약 생성 시 기존 즉시 저장과 같은 필수값·형식 검증을 수행한다.
 - 개별·일괄 모두 편집 또는 업로드에서 변경 대상으로 확인한 항목을 등록한다. 최종 등록 시 수정 전 값과 현재 DB값의 일치 여부는 검사하지 않는다. 예약할 항목이나 다른 항목의 값이 그사이 바뀌었어도 그 차이만으로 예약을 반려하지 않는다.
 - 최종 등록 직전에 현재 권한, 예약 목표값의 유효성(형식·중복 등), 적용 가능 날짜, 같은 범위의 기존 예약 충돌을 다시 확인한다.
+- 개별 기본 정보의 신규·교체 예약에서 목표값 중복은 기존 즉시 저장 검증 순서(휴대폰 번호 → 이메일 → 사번)를 따른다. 중복이 여러 개여도 첫 중복 항목 하나를 반환하고 등록을 중단한다. 교체 전 기존 예약은 유지한다. [Update!]
 - 예를 들어 화면에서 사번 100을 200으로 바꿨다면, 그사이 현재 사번이 150 또는 200이 되거나 닉네임이 바뀌어도 다른 등록 조건을 충족하면 사번 200으로 예약한다.
 - 예약이 등록되면 누가 언제 예약했는지, 언제 적용할지, 어떤 항목을 어떤 값으로 바꿀지, 어느 수정 범위에 속하는지 기록한다.
 - 정확한 등록 시각은 내부 이력에 보존하며 이메일에는 등록일만 표시한다.
@@ -3597,6 +3657,7 @@ Web_dc_01_기본_정보_수정.md
 | Case 2-3 | 통신·서버 오류로 기존 예약 조회 실패 | &lt;ul&gt;&lt;li&gt;현재 화면과 입력값을 유지하고 예약 모달을 열지 않는다.&lt;/li&gt;&lt;li&gt;실패 Toast 노출 (에러가 발생하였습니다. 잠시 후 다시 시도해보세요. / cm_error_tryagain)&lt;/li&gt;&lt;li&gt;[저장 예약] 버튼을 다시 누르면 기존 예약 유무부터 다시 조회한다.&lt;/li&gt;&lt;/ul&gt; |
 
 - 예약 화면에서 [취소]하면 기본 정보 수정 화면과 입력값을 유지한다.
+- 예약 등록 또는 교체 중 중복 오류를 받으면 예약 모달만 닫는다. 편집값과 예약 적용일을 유지하고 서버가 반환한 항목의 입력란 아래에 기존 오류 문구를 표시한다. 휴대폰 번호는 ‘이미 등록된 휴대폰 번호입니다.’, 이메일은 ‘이미 사용중인 이메일입니다.’, 사번은 ‘사번은 중복될 수 없습니다.’를 사용한다. 복귀한 편집 화면에 실패 토스트 ‘기존 구성원 정보와 중복되는 항목이 있습니다.’ (`ERROR_DUPLICATED_USER_INFO`)를 요청당 한 번 표시한다. [Update!]
 
 ## 3. [[저장] 버튼](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3046-23674)
 
@@ -3658,6 +3719,7 @@ Web_dc_02_그룹_및_권한_수정.md
 - 본인 출퇴근 이력 조회 권한, 소속 그룹, 리더 권한, 승인 권한을 같은 수정 범위로 관리한다.
 - 리더 그룹이 여러 개여도 그룹별 예약으로 분리하지 않는다.
 - 화면을 열었을 때의 값과 실제 반영될 최종값이 다른 정보만 포함한다. 소속 그룹과 리더 그룹은 ID를 기준으로 식별하며, 같은 리더 그룹의 승인 권한만 바꾼 경우도 수정에 포함한다. 모두 원래 값으로 되돌리면 [저장 예약]은 비활성화한다.
+- 승인 설정만 바꾸면 승인 권한만 예약에 포함한다. 리더 권한을 끄면 리더 권한을 ‘없음’으로 전달하고, 기존에 승인 권한이 있는 그룹이 있었을 때만 승인 권한도 ‘없음’으로 전달한다. [Update!]
 - 소속 그룹과 리더·승인 권한을 함께 수정한 경우 하나의 그룹 및 권한 예약에 포함할 내용으로 묶어 예약 화면에 전달한다.
 
 **클릭 시 처리**
@@ -3954,6 +4016,7 @@ Web_dc_06_정보_수정_예약.md
 
 - 예약에 포함된 항목과 각 항목에 적용할 목표값을 읽기 전용으로 표시한다. 수정 전 값이나 현재 DB값은 표에 표시하지 않는다.
 - 예약할 필드를 선택하거나 제외하는 UI를 제공하지 않는다.
+- 그룹 및 권한 예약에서 본인 출퇴근 이력 조회 권한은 ‘있음’ 또는 ‘없음’으로 표시한다. 리더 권한과 승인 권한은 별도 행으로 표시하며, 각 예약에 포함된 권한의 최종 그룹명을 모두 나열한다. 해당 권한을 모두 해제하면 ‘없음’으로 표시한다. 자세한 기준은 [값 표시](../policy/Policy_01_용어_및_처리_단위.md#4-값-표시)를 따른다. [Update!]
 
 | 케이스 | 조건 | 명세 |
 | --- | --- | --- |
@@ -4018,6 +4081,7 @@ Web_dc_06_정보_수정_예약.md
 | Case 5-3 | 통신·등록 오류 | &lt;ul&gt;&lt;li&gt;Modal·수정값·날짜·기존 예약을 유지한다.&lt;/li&gt;&lt;li&gt;실패 Toast 노출 (에러가 발생하였습니다. 잠시 후 다시 시도해보세요. / cm_error_tryagain)&lt;/li&gt;&lt;li&gt;다시 제출할 수 있게 한다.&lt;/li&gt;&lt;/ul&gt; |
 | Case 5-4 | 현재 수정 권한 없음 | &lt;ul&gt;&lt;li&gt;Modal·입력값·날짜·기존 예약을 유지한다.&lt;/li&gt;&lt;li&gt;정보 노출은 현재 조회 권한을 따른다.&lt;/li&gt;&lt;li&gt;실패 Toast 노출 (구성원 정보 수정 권한이 없습니다. / cm_deniedmember)&lt;/li&gt;&lt;/ul&gt; |
 | Case 5-5 | 23:00 또는 자정 경과 등으로 날짜 범위 변경 | &lt;ul&gt;&lt;li&gt;별도 결과 화면 없이 3번 예약 적용일 Input의 범위 오류로 처리한다.&lt;/li&gt;&lt;li&gt;입력값을 유지하고 정상 날짜로 수정할 수 있게 한다.&lt;/li&gt;&lt;/ul&gt; |
+| Case 5-6 | 기본 정보 목표값 중복 | 예약 모달만 닫고 입력값과 적용일을 유지한다. 기본 정보 편집 화면에 중복된 필드의 오류와 공통 실패 토스트 ‘기존 구성원 정보와 중복되는 항목이 있습니다.’ (`ERROR_DUPLICATED_USER_INFO`)를 한 번 표시한다. [Update!] |
 
 ## 6. [[예약] 버튼](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3067-7304)
 
@@ -4038,6 +4102,7 @@ Web_dc_06_정보_수정_예약.md
 | Case 6-3 | 비교 후 기존 예약이 다른 사용자에 의해 변경됨 | &lt;ul&gt;&lt;li&gt;오래된 비교 내용으로 기존 예약 취소·새 예약 생성을 실행하지 않는다.&lt;/li&gt;&lt;li&gt;최신 기존 예약을 자동 재조회한다.&lt;/li&gt;&lt;li&gt;새 입력과 날짜를 유지하고 사용자가 최신 예약과 다시 비교·확정하게 한다.&lt;/li&gt;&lt;li&gt;실패 Toast 노출 (에러가 발생하였습니다. 잠시 후 다시 시도해보세요. / cm_error_tryagain)&lt;/li&gt;&lt;/ul&gt; |
 | Case 6-4 | 현재 수정 권한 없음 | &lt;ul&gt;&lt;li&gt;Modal·새 입력·날짜·기존 예약을 유지한다.&lt;/li&gt;&lt;li&gt;정보 노출은 현재 조회 권한을 따른다.&lt;/li&gt;&lt;li&gt;실패 Toast 노출 (구성원 정보 수정 권한이 없습니다. / cm_deniedmember)&lt;/li&gt;&lt;/ul&gt; |
 | Case 6-5 | 23:00 또는 자정 경과 등으로 날짜 범위 변경 | &lt;ul&gt;&lt;li&gt;기존 예약을 유지한다.&lt;/li&gt;&lt;li&gt;별도 결과 화면 없이 3번 예약 적용일 Input의 범위 오류로 처리한다.&lt;/li&gt;&lt;li&gt;입력값을 유지하고 정상 날짜로 수정할 수 있게 한다.&lt;/li&gt;&lt;/ul&gt; |
+| Case 6-6 | 새 예약의 기본 정보 목표값 중복 | 기존 예약은 그대로 유지하고 예약 모달만 닫는다. 새 입력값과 적용일을 유지하며, 편집 화면의 필드 오류와 실패 토스트는 Case 5-6과 같다. [Update!] |
 
 ────────────────────────────────────────
 
