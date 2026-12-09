@@ -758,7 +758,7 @@ window.WF_DATA = {
     },
     "dateRange": {
       "key": "vc_1291_05",
-      "ko": "내일부터 30일 이내의 날짜를 선택할 수 있습니다.",
+      "ko": "내일부터 100일 이내의 날짜를 선택할 수 있습니다.",
       "platform": "dashboard"
     },
     "reservedChanges": {
@@ -836,6 +836,10 @@ window.WF_DATA = {
       "ko": "예약되었습니다.",
       "platform": "dashboard"
     },
+    "cancellationRunning": {"key": "vc_1291_89", "ko": "예약된 수정이 처리되고 있어 취소할 수 없습니다.", "platform": "dashboard"},
+    "cancellationChanged": {"key": "vc_1291_90", "ko": "예약 상태가 변경되어 취소할 수 없습니다.", "platform": "dashboard"},
+    "bulkResultIntro": {"key": "vc_1291_93", "ko": "구성원 정보 수정 예약의 처리 결과를 안내드립니다.", "platform": "server"},
+    "bulkDownloadGuide": {"key": "vc_1291_96", "ko": "전체 실패 명단은 엑셀로 다운로드할 수 있습니다.", "platform": "server"},
     "registerError": {
       "key": "cm_error_tryagain",
       "ko": "에러가 발생하였습니다. 잠시 후 다시 시도해보세요.",
@@ -908,7 +912,7 @@ window.WF_DATA = {
     },
     "inactiveDetail": {
       "key": "vc_1291_46",
-      "ko": "대상 구성원이 현재 수정 가능한 상태가 아니어서 예약 내용이 적용되지 않았습니다. 구성원의 상태를 확인해 주세요.",
+      "ko": "예약 적용 시점에 대상 구성원의 정보를 수정할 수 없어 예약 내용이 적용되지 않았습니다. 구성원 삭제 등의 사유로 정보를 수정할 수 없는 상태인지 확인해 주세요.",
       "platform": "server"
     },
     "duplicateDetail": {
@@ -999,7 +1003,7 @@ window.WF_DATA = {
     },
     "dateInvalid": {
       "key": "vc_1291_65",
-      "ko": "내일부터 30일 후까지의 날짜 중 선택해 주세요.",
+      "ko": "내일부터 100일 후까지의 날짜 중 선택해 주세요.",
       "platform": "dashboard"
     },
     "loading": {
@@ -1149,7 +1153,7 @@ window.WF_DATA = {
         "상단에는 선택한 적용일을 기준으로 반영된다는 점과 결과 이메일을 안내한다.",
         "진입한 수정 화면에서 확인한 대상 구성원은 이 팝업에 반복 표시하지 않는다. 제목은 예약하시겠습니까?, 미리보기 제목은 예약 내용으로 표시한다. 이메일의 대상 구성원·표 제목은 유지한다.",
         "헤더 X 없이 하단 취소로 돌아간다. 진입 버튼은 저장 예약, 팝업의 실행 버튼은 예약으로 구분한다.",
-        "적용일은 처음에는 미선택, 안내는 내일부터 30일 이내라는 고정 문구다. 23:00 이후에는 첫 선택 가능일만 모레로 바뀐다. 23:00 전 예시 선택 범위는 2026.11.13–2026.12.12이며 주말도 가능하다.",
+        "적용일은 처음에는 미선택, 안내는 내일부터 100일 이내라는 고정 문구다. 23:00 이후에는 첫 선택 가능일만 모레로 바뀐다. 23:00 전 예시 선택 범위는 2026.11.13–2027.02.20이며 주말도 가능하다.",
         "취소해도 기존 수정 폼의 입력과 선택한 적용일을 같은 수정 작업 안에서 유지한다. 다시 열거나 등록할 때 날짜 범위를 재확인한다. 달력이 열린 상태의 Escape는 달력만 닫는다.",
         "입사일 입력과 같이 숫자 8자리를 YYYY.MM.DD로 자동 정리하고 달력 선택도 제공한다. 입력칸을 벗어날 때 형식·실제 날짜·예약 가능 범위를 확인하며, 빈 값이나 유효하지 않은 값으로는 예약할 수 없다.",
         "상단 기능·이메일 안내는 유지한다. 날짜 범위 안내는 입력칸 아래에 표시하며 오류 문구가 표시되는 동안에는 숨긴다. 오류 해제 시 안내를 다시 보여준다. 형식·존재하지 않는 날짜와 범위 밖 날짜의 오류 문구는 기존대로다.",
@@ -1173,7 +1177,7 @@ window.WF_DATA = {
         "기존 예약 적용일은 비교표 위에서 기존 예약자와 함께 읽기 전용으로 표시한다. 표 아래에는 새 예약 적용일 입력칸을 둔다. 범위 안내는 새 입력칸 아래에 표시하며 오류 표시 중에는 숨긴다. 기존 날짜는 바꿀 수 없다.",
         "취소는 기존 예약을 유지하고 진입한 S1/2/3/4로 돌아간다. 같은 수정 작업의 입력 내용·적용일을 유지한다.",
         "수정하지 않음은 새 예약에 포함되지 않는다는 뜻이다. 함께 취소되는 기존 예약의 수정 내용 전체를 비교한다.",
-        "푸터 예약은 기존 예약 취소와 새 생성을 함께 처리한다. 권한·동시 변경·등록 실패 시 기존 예약을 유지한다.",
+        "푸터 예약은 기존 예약 취소와 새 생성을 함께 처리한다. 비교한 예약이 이미 취소됐고 같은 범위에 다른 예약이 없으면 현재 권한·입력·날짜 검증 후 한 번에 신규 등록한다. 새 예약으로 교체됐다면 최신 예약을 다시 확인한다.",
         "그룹 및 권한 예시는 본인 출퇴근 이력 조회 권한·소속 그룹·리더 권한·승인 권한을 모두 수정한 상황이다. 실제로는 수정한 정보만 표시하며 네 항목은 같은 수정 범위로 관리한다. S6는 ‘정보’와 ‘수정할 내용’ 두 열에 항목명과 목표값을 표시하고, S7는 기존 예약값과 새 예약값을 비교한다.",
         "원래 수정·선택 화면의 저장 예약 버튼 위치는 S1 기본 정보/S2 그룹 및 권한/S3 고정근무지/S4 담당근무지에서 확인한다. 표는 그 화면에서 입력한 실제 변경값을 사용한다.",
         "날짜 입력의 공통 레이블은 예약 적용일이다. 기존 예약 적용일·새 예약 적용일은 그대로 사용한다.",
@@ -1207,7 +1211,7 @@ window.WF_DATA = {
         "제목 초기화하시겠습니까?·즉시/예약 토글·취소/확인 푸터를 유지한다. S8·S9·S10은 하나의 초기화 확인 팝업을 상태별로 나누어 검토하는 화면 번호다.",
         "고정근무지와 담당근무지는 선택한 범위에 맞는 운영 초기화 확인창을 As-Is로 표시한다. 취소 시 실제 제품은 원래 상세로 돌아간다. 목업에서는 공통 S1 예시로 복귀를 대체한다.",
         "예약 선택 시 초기화 전용 안내와 적용일 입력을 표시한다. 확인하면 초기화 예약을 등록하고 현재 값은 비우지 않는다. 기존 예약 비교 표는 표시하지 않는다.",
-        "적용일의 직접 입력·달력 선택, 내일부터 30일 이내, 안내/오류 교대 표시 규칙을 적용한다. 날짜는 즉시/예약 전환 시 같은 작업 안에서 유지한다.",
+        "적용일의 직접 입력·달력 선택, 내일부터 100일 이내, 안내/오류 교대 표시 규칙을 적용한다. 날짜는 즉시/예약 전환 시 같은 작업 안에서 유지한다.",
         "날짜 입력의 공통 레이블은 예약 적용일이다. 기존 예약 적용일·새 예약 적용일은 그대로 사용한다.",
         "즉시/예약을 전환해도 같은 작업에서 입력한 예약 적용일을 유지한다. 예약 등록 시 현재 근무지는 비우지 않으며 성공·오류·복귀는 공통 예약 등록 결과 규칙을 따른다.",
         "예약은 정보 범위별로 독립 관리한다. 예약 내역 보기는 같은 근무지 범위만 조회하며 취소해도 직급 등 다른 범위의 예약은 유지한다."
@@ -1324,7 +1328,7 @@ window.WF_DATA = {
         "상세에서 확인한 예약의 취소 여부만 확인하는 단순 확인창이다. 대상·예약자·예약 내용은 반복 표시하지 않는다.",
         "현재 구성원 정보는 수정하지 않고 해당 예약 한 건만 취소함을 확인한다. 다른 구성원·범위 예약은 유지한다.",
         "취소 후 상세를 닫고 진입한 화면 또는 목록을 갱신한다. 다른 사람이 취소했다면 E4를 발송한다.",
-        "실행 시작 전까지만 취소할 수 있다. 검토할 요청 상태에서 실행 중·처리 완료·이미 취소·새 예약으로 교체를 선택하고 취소를 눌러 Toast를 확인한다.",
+        "통신 오류는 확인창에서 다시 시도할 수 있다. 수정 권한만 회수되면 오류를 알리고 예약 상세를 조회 전용으로 표시한다. 실행 시작 전까지만 취소할 수 있다. 검토할 요청 상태에서 실행 중·처리 완료·이미 취소·새 예약으로 교체를 선택하고 취소를 눌러 Toast를 확인한다.",
         "실행 중: 예약된 수정이 처리되고 있어 취소할 수 없습니다. 취소 확인창·상세·목록과 취소 버튼을 유지하고 재요청 시 상태를 다시 확인한다.",
         "처리 완료: 예약 상태가 변경되어 취소할 수 없습니다. 취소 확인창·상세를 닫고 예약 유무·목록을 갱신하며 Toast를 표시한다. 완료된 예약은 제외하며 편집 입력은 유지한다.",
         "이미 취소: 예약 상태가 변경되어 취소할 수 없습니다. Toast 표시와 함께 확인창·상세를 닫고 예약 유무·목록을 갱신한다. 입력은 유지하며 이번 요청에 따른 취소 알림은 추가 발송하지 않는다.",
@@ -1356,7 +1360,7 @@ window.WF_DATA = {
         "실제 수정되는 구성원·범위에 해당하는 기존 예약만 표시한다. 예약 없는 구성원도 원래 일괄 저장 대상에 포함한다.",
         "상세보기는 S15를 사용하며 닫으면 이 확인 목록으로 돌아온다.",
         "닫기는 저장·예약 취소 없이 S5로 돌아가며 파일·입력·검증 결과를 유지한다.",
-        "저장 시 권한과 취소 대상을 재확인한다. 0건이면 바로 저장하고, 새로 취소할 예약이 있으면 최신 목록을 보여주고 다시 확인받는다.",
+        "저장 시 권한과 취소 대상을 재확인한다. 취소 대상만 줄면 기존 업로드 내용은 그대로 저장하고 남은 대상만 취소한다. 새로 생기거나 교체된 예약이 있으면 최신 목록을 보여주고 다시 확인받는다.",
         "성공 후 기존 일괄 저장 완료 흐름으로 복귀한다. 이 HTML은 실제 저장 없이 결과 예시를 표시한다.",
         "예약 적용일이 빠른 순서로 표시하고, 적용일이 같으면 구성원 이름순으로 표시한다. 같은 구성원·같은 적용일의 예약은 기본 정보 → 그룹 및 권한 → 고정 근무지 → 담당 근무지 순서로 표시한다.",
         "예약 내역 20개씩 페이지 이동한다. 20개 이하면 페이지 이동을 숨기고 검색·페이지 크기 선택은 제공하지 않는다. 상세 복귀와 페이지 이동 시 입력을 유지하며 작업은 전체 대상에 적용한다."
@@ -1373,7 +1377,7 @@ window.WF_DATA = {
         "적용 완료는 성공 제목과 상단 문장을 사용하고 별도 결과 설명을 표시하지 않는다. 적용 실패는 실패 제목과 원인별 안내 문단 하나를 사용한다.",
         "공통 정보는 별도 예약 정보 제목이나 표 없이 예약자·예약 등록일·예약 적용일·처리 결과·처리 일시 순서로 표시한다. 고객사명·예약 유형·인사말은 넣지 않는다.",
         "대상 구성원은 결과 확정 시점의 실제 이름·사번을 표시한다. 예약 내용 표에는 성공·실패 모두 예약 항목과 목표값만 표시한다.",
-        "적용 실패 시 이번 예약으로 어떤 정보도 추가 수정하지 않고 다른 범위의 처리 결과는 되돌리지 않는다. 실패 원인·후속 조치 레이블 없이 원인에 맞는 설명 한 문단만 표시한다.",
+        "적용 실패 시 이번 예약으로 어떤 정보도 추가 수정하지 않고 다른 범위의 처리 결과는 되돌리지 않는다. ‘적용 실패’ 바로 아래, ‘처리 일시’ 앞에 사유 하나를 한 문단으로 표시한다. 대상 구성원 수정 불가, 고유값 중복, 그룹·근무지 사용 불가, 고객사 설정 변경 순으로 우선한다.",
         "일시적인 시스템 오류만 최초 실행 포함 총 3회 시도한 뒤 실패로 확정한다. 중간 재시도에는 이메일을 발송하지 않고 최종 결과 확정 후 한 번만 안내한다.",
         "값이 없으면 없음, 여러 값은 콤마로 구분해 모두 표시한다. 긴 목표값은 셀 안에서 줄바꿈해 전체를 표시한다. 본문 끝에는 세 줄의 공통 푸터를 왼쪽 정렬한다.",
         "이메일 제목에 [Shopl] 접두사를 붙이지 않는다. 성공은 `vc_1291_40`, 실패는 `vc_1291_44`를 제목과 상단 문장에 함께 사용한다.",
@@ -1560,7 +1564,7 @@ const original={...state.form,job:'매장직'};
 state.clockExample = 'before';
 function isReservableDate(iso) {
   const earliest = state.clockExample === 'before' ? '2026-11-13' : '2026-11-14';
-  const latest = state.clockExample === 'midnight' ? '2026-12-13' : '2026-12-12';
+  const latest = state.clockExample === 'midnight' ? '2027-02-21' : '2027-02-20';
   return iso >= earliest && iso <= latest;
 }
 function clockControl(screen) {
@@ -1600,9 +1604,9 @@ function basicSelect(key, choices) {
 function editScreen(disabled=false){disabled=disabled||!entryValid('basic');return `<div class="edit-shell"><div class="edit-heading">구성원 편집<button class="close-button" data-action="close-edit" aria-label="닫기">${shoplIcon('CloseMedium')}</button></div><div class="edit-main"><div class="edit-card"><h3>기본 정보</h3>${formField('name','이름')}${formField('nickname',basicLabels.nickname)}${formField('email','이메일','email')}${formField('phone','휴대폰 번호','tel')}${basicSelect('job',['매장직','점장','매니저','사원','주임','대리','과장'])}${basicSelect('grade',['A등급','B등급','C등급'])}${formField('hire','입사일')}${formField('id','사번')}</div></div><div class="edit-footer">${reservationViewButton('basic')}${button(t('scheduleSave'),`id="open-schedule" data-action="open-schedule" ${disabled||!changes().length?'disabled':''}`)}${button('저장',`data-action="save-now" ${disabled||!basicRawChanged()?'disabled':''}`,true)}</div></div>${state.toast?`<div class="status-toast" role="status"><span class="success-check">${shoplIcon('Check')}</span>${h(state.toast)}</div>`:''}`;}
 function formattedDateInput(raw){const digits=raw.replace(/\D/g,'').slice(0,8);return digits.slice(0,4)+(digits.length>4?'.'+digits.slice(4,6):'')+(digits.length>6?'.'+digits.slice(6,8):'');}
 function checkDateInput(raw){if(!raw)return {iso:'',error:''};if(!/^\d{4}\.\d{2}\.\d{2}$/.test(raw))return {iso:'',error:t('dateFormatError')};const [y,m,d]=raw.split('.').map(Number);const date=new Date(0);date.setUTCFullYear(y,m-1,d);date.setUTCHours(0,0,0,0);if(y<1||date.getUTCFullYear()!==y||date.getUTCMonth()!==m-1||date.getUTCDate()!==d)return {iso:'',error:t('dateFormatError')};const iso=raw.replaceAll('.','-');if(!isReservableDate(iso))return {iso:'',error:t('dateInvalid')};return {iso,error:''};}
-function updateDateInput(key,raw,showError=false){state.dateInput[key]=raw;const checked=checkDateInput(raw);state.date[key]=checked.iso;state.dateErrors[key]=showError?checked.error:'';if(checked.iso)state.month[key]=Number(checked.iso.slice(5,7))-1;const input=document.getElementById('date-input-'+key);if(input)input.setAttribute('aria-invalid',String(!!state.dateErrors[key]));const error=document.getElementById('date-error-'+key);if(error){error.textContent=state.dateErrors[key];error.hidden=!state.dateErrors[key];}const help=document.getElementById('date-help-'+key);if(help?.dataset.errorExclusive==='true')help.hidden=!!state.dateErrors[key];const submit=document.querySelector('[data-action="submit"][data-key="'+key+'"]');if(submit)submit.disabled=!checked.iso||registrationPending()||(key==='individual'&&!reservationChanges().length)||(state.screen==='S13'&&state.status==='permission');const bulkReserve=document.querySelector('[data-review="confirm-bulk-reserve"]');if(bulkReserve&&key==='bulk')bulkReserve.disabled=!checked.iso||registrationPending()||manager.busy;const reset=document.querySelector('[data-action="submit-reset"]');if(reset&&key==='reset')reset.disabled=!checked.iso||registrationPending();const cal=document.getElementById('calendar-'+key);if(cal)cal.innerHTML=calendar(key);}
+function updateDateInput(key,raw,showError=false){state.dateInput[key]=raw;const checked=checkDateInput(raw);state.date[key]=checked.iso;state.dateErrors[key]=showError?checked.error:'';if(checked.iso)state.month[key]=(Number(checked.iso.slice(0,4))-2026)*12+Number(checked.iso.slice(5,7))-1;const input=document.getElementById('date-input-'+key);if(input)input.setAttribute('aria-invalid',String(!!state.dateErrors[key]));const error=document.getElementById('date-error-'+key);if(error){error.textContent=state.dateErrors[key];error.hidden=!state.dateErrors[key];}const help=document.getElementById('date-help-'+key);if(help?.dataset.errorExclusive==='true')help.hidden=!!state.dateErrors[key];const submit=document.querySelector('[data-action="submit"][data-key="'+key+'"]');if(submit)submit.disabled=!checked.iso||registrationPending()||(key==='individual'&&!reservationChanges().length)||(state.screen==='S13'&&state.status==='permission');const bulkReserve=document.querySelector('[data-review="confirm-bulk-reserve"]');if(bulkReserve&&key==='bulk')bulkReserve.disabled=!checked.iso||registrationPending()||manager.busy;const reset=document.querySelector('[data-action="submit-reset"]');if(reset&&key==='reset')reset.disabled=!checked.iso||registrationPending();const cal=document.getElementById('calendar-'+key);if(cal)cal.innerHTML=calendar(key);}
 function datePicker(key,label=t('dateLabel')){const value=state.dateInput[key]??fmt(state.date[key]);const error=state.dateErrors[key]||'';const hintBelow=['individual','replacement','status','reset','bulk'].includes(key);const hint=`<div class="sf-HelperText ${hintBelow?'date-hint-below':''}" id="date-help-${key}" data-error-exclusive="${hintBelow}" ${hintBelow&&error?'hidden':''}>${h(t('dateRange'))}</div>`;return `<div class="date-select" data-date-key="${key}"><label class="field-label" id="date-label-${key}" for="date-input-${key}">${h(label)}</label>${hintBelow?'':hint}<div class="date-input-row"><input id="date-input-${key}" class="sf-Input date-text-input" data-date-input="${key}" value="${h(value)}" placeholder="${h(t('inputDate'))}" inputmode="numeric" autocomplete="off" aria-invalid="${!!error}" aria-describedby="date-help-${key} date-error-${key}"><button class="date-button" data-action="toggle-calendar" data-key="${key}" aria-label="${h(label)} 달력 열기" aria-controls="calendar-${key}" aria-expanded="false"><span class="calendar-symbol" aria-hidden="true">${shoplIcon('CalendarLine')}</span></button><div class="calendar" id="calendar-${key}" aria-label="${h(t('dateLabel'))} 달력">${calendar(key)}</div></div>${hintBelow?hint:''}<p class="form-error" id="date-error-${key}" role="alert" ${error?'':'hidden'}>${h(error)}</p></div>`;}
-function calendar(key){const month=state.month[key]??10;const first=new Date(Date.UTC(2026,month,1));const end=new Date(Date.UTC(2026,month+1,0)).getUTCDate();let days='<span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>';days+='<i></i>'.repeat(first.getUTCDay());for(let d=1;d<=end;d++){const iso=`2026-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;days+=`<button data-action="pick-date" data-key="${key}" data-date="${iso}" aria-label="${fmt(iso)}" ${!isReservableDate(iso)?'disabled':''} class="${state.date[key]===iso?'selected':''}">${d}</button>`;}return `<div class="calendar-top"><button data-action="month-prev" data-key="${key}" aria-label="이전 달" ${month===10?'disabled':''}>${shoplIcon('LeftArrow')}</button><span>2026.${String(month+1).padStart(2,'0')}</span><button data-action="month-next" data-key="${key}" aria-label="다음 달" ${month===11?'disabled':''}>${shoplIcon('RightArrow')}</button></div><div class="calendar-grid">${days}</div>`;}
+function calendar(key){const month=state.month[key]??10;const first=new Date(Date.UTC(2026,month,1));const end=new Date(Date.UTC(2026,month+1,0)).getUTCDate();let days='<span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>';days+='<i></i>'.repeat(first.getUTCDay());for(let d=1;d<=end;d++){const iso=`${first.toISOString().slice(0,7)}-${String(d).padStart(2,'0')}`;days+=`<button data-action="pick-date" data-key="${key}" data-date="${iso}" aria-label="${fmt(iso)}" ${!isReservableDate(iso)?'disabled':''} class="${state.date[key]===iso?'selected':''}">${d}</button>`;}return `<div class="calendar-top"><button data-action="month-prev" data-key="${key}" aria-label="이전 달" ${month===10?'disabled':''}>${shoplIcon('LeftArrow')}</button><span>${fmt(first.toISOString().slice(0,7))}</span><button data-action="month-next" data-key="${key}" aria-label="다음 달" ${month===13?'disabled':''}>${shoplIcon('RightArrow')}</button></div><div class="calendar-grid">${days}</div>`;}
 function modal(title,body,footer,wide=false,showClose=true){return `<div class="mock-backdrop"><div class="sf-Modal${wide?' wide':''}" role="dialog" aria-label="${h(title)}"><div class="header"><span>${h(title)}</span>${showClose?closeButton():''}</div><div class="body">${body}</div>${footer?`<div class="footer">${footer}</div>`:''}</div></div>`;}
 let profilePreviewSequence=0;
 function userProfile(name,group,showGroup=true){
@@ -1693,7 +1697,7 @@ function bulkConflict(){return bulkSaveDialog(true);}
 function statusScreen(){if(state.status==='complete')return `<div class="edit-shell"><div class="edit-heading">구성원 관리</div><div class="edit-main"><div class="sf-Card">${table(['이름','사번','직무/직급'],[['김민지','A-1024','매장직']])}</div><div class="status-toast" role="status"><span class="success-check">${shoplIcon('Check')}</span>${h(t('registered'))}</div></div></div>`;const old=state.requestError;const toast=state.status==='network'?t('registerError'):state.status==='permission'?t('permissionError'):state.status==='race'?t('raceError'):'';state.requestError='';if(!state.date.status&&!state.dateInput.status)state.date.status='2026-11-20';let result=scheduleDialog('status',state.status==='race');if(state.status==='permission')result=result.replace('data-action="submit"','disabled data-action="submit"');if(toast)result=result.replace('class="mock-backdrop"','class="mock-backdrop has-status-toast"').replace(/<\/div>$/,`<div class="status-toast preview-error-toast" role="alert"><span class="error-mark" aria-hidden="true">!</span>${h(toast)}</div></div>`);state.requestError=old;return result;}
 function emailFooter(fallback=false){return `<footer class="email-footer">${fallback?`<p class="fallback-footer">${h(t('fallbackDetail'))}</p>`:''}<div>Copyright Shopl &amp; Company, Inc. All rights reserved.</div><div>샤플앤컴퍼니 · 문의 <a href="mailto:support@shoplworks.com">support@shoplworks.com</a></div><div>서울특별시 강남구 도곡로 111 미진빌딩 8층</div></footer>`;}
 function emailFrame(subject,body,fallback=false){if(fallback){subject='구성원 정보 수정 예약의 처리 결과를 안내드립니다.';}return `<div class="mail-client"><div class="mail-subject">${h(subject)}</div><div class="mail-pad"><article class="email"><div class="email-brand">shopl</div>${body}${emailFooter(fallback)}</article></div></div>`;}
-function commonInfo(result,bulk=false){const entries=[[t('creator'),'김서연'],[t('createdDate'),'2026.11.12'],[t('dateLabel'),'2026.11.20'],[t('result'),result],[t('processedAt'),bulk ? bulkResultPreviewTime.slice(0,16) : '2026.11.20 00:03']];return `<dl>${entries.filter(([k])=>!bulk||k!==t('result')).map(([k,v])=>`<dt>${h(k)}</dt><dd${k===t('result')?' class="result-emphasis"':''}>${h(v)}</dd>`).join('')}</dl>`;}
+function commonInfo(result,bulk=false,failureReason=''){const entries=[[t('creator'),'김서연'],[t('createdDate'),'2026.11.12'],[t('dateLabel'),'2026.11.20'],[t('result'),result],[t('processedAt'),bulk ? bulkResultPreviewTime.slice(0,16) : '2026.11.20 00:03']];return `<dl>${entries.filter(([k])=>!bulk||k!==t('result')).map(([k,v])=>`<dt>${h(k)}</dt><dd${k===t('result')?' class="result-emphasis"':''}>${h(v)}${k===t('result') && failureReason ? `<p class="detail">${h(failureReason)}</p>` : ''}</dd>`).join('')}</dl>`;}
 function modificationTable(rows){return `<span class="section-label">${h(t('reservedChanges'))}</span>${reservationValueTable(rows)}`;}
 function individualEmail(kind = 'applied', fallback = false) {
   const failed = kind === 'failed';
@@ -1701,8 +1705,10 @@ function individualEmail(kind = 'applied', fallback = false) {
     ? [['소속 그룹', '강남1팀', '강남2팀'], ['리더 권한', '없음', '강남2팀']]
     : [['이메일', 'kim@shopl.com', 'kim.shopl@shopl.com'], ['직무/직급', '사원', '대리']];
   const heading = t(failed ? 'individualFailureHeading' : 'individualSuccessHeading');
-  const detail = failed ? `<p class="detail">${h(t(state.failure + 'Detail'))}</p>` : '';
-  const body = `<h2>${h(heading)}</h2>${commonInfo(t(failed ? 'failed' : 'applied'))}${person('김샤플', '1024')}${modificationTable(rows)}${detail}`;
+  const failures = state.failure === 'multiple' ? ['duplicate','inactive','settings','target'] : [state.failure];
+  const firstFailure = ['inactive','duplicate','target','settings','system'].find(code => failures.includes(code));
+  const reason = failed ? t(firstFailure + 'Detail') : '';
+  const body = `<h2>${h(heading)}</h2>${commonInfo(t(failed ? 'failed' : 'applied'),false,reason)}${person('김샤플', '1024')}${modificationTable(rows)}`;
   return emailFrame(heading, body, fallback);
 }
 const bulkResultWorkbooks = {
@@ -1773,10 +1779,10 @@ function bulkEmail(fallback=false) {
     return `<p class="member-scope-result">${h(displayName)}${completed}<br><span>수정 실패: ${h(member.failed.join(', '))}</span></p>`;
   }).join('');
   const extra = showDownload ? `<p>외 ${countText(count - visible.length)}</p>
-    <p>전체 실패 명단은 엑셀로 다운로드할 수 있습니다.</p>
+    <p>${h(t('bulkDownloadGuide'))}</p>
     <a class="sf-Button failure-download" href="${failureDownloadUrl(count)}" download="${failureFileName}">다운로드</a>` : '';
   const failures = count ? `<section class="failed-members"><h3>${h(t('failedMembers'))}</h3>${list}${extra}</section>` : '';
-  const body = `<h2>구성원 정보 수정 예약의 처리 결과를 안내드립니다.</h2>${commonInfo(result,true)}<h3 class="summary-title">${h(t('summary'))}</h3><div class="summary-rows"><div class="total"><span>${h(t('member'))}</span><span>${countText(total)}</span></div>${summary}</div>${failures}`;
+  const body = `<h2>${h(t('bulkResultIntro'))}</h2>${commonInfo(result,true)}<h3 class="summary-title">${h(t('summary'))}</h3><div class="summary-rows"><div class="total"><span>${h(t('member'))}</span><span>${countText(total)}</span></div>${summary}</div>${failures}`;
   return emailFrame(t('bulkSubject'),body,fallback);
 }
 function replacementEmail() {
@@ -1795,10 +1801,12 @@ function replacementEmail() {
 }
 function controls(id){
  if(id==='S15'&&!isConfirmationDetail())return selectControl('detailAccess','상세 진입 시 권한',[['edit','조회·수정 가능'],['view','조회만 가능']]);
-const listControls=['S12','S14','S18'].includes(id)?selectControl('listSampleSize','검토할 목록 개수',[['small','기존 예시'],['20','20개'],['21','21개'],['41','41개']]):'';if(id==='S14')return listControls;if(id==='S16')return selectControl('cancelPreview','검토할 요청 상태',[['success','정상 처리'],['pending','취소 요청 중'],['executing','실행 중'],['completed','처리 완료'],['cancelled','이미 취소'],['replaced','새 예약으로 교체'],['network','통신 오류'],['permission','현재 권한 없음']]);if(id==='S15'&&isConfirmationDetail())return '<p>확인창에서 연 상세는 조회 전용이며 닫기만 제공합니다.</p>';if(id==='S17')return selectControl('immediatePreview','저장 요청 상태',[
+const listControls=['S12','S14','S18'].includes(id)?selectControl('listSampleSize','검토할 목록 개수',[['small','기존 예시'],['20','20개'],['21','21개'],['41','41개']]):'';if(id==='S14')return listControls;if(id==='S16')return selectControl('cancelPreview','검토할 요청 상태',[['success','정상 처리'],['pending','취소 요청 중'],['executing','실행 중'],['completed','처리 완료'],['cancelled','이미 취소'],['replaced','새 예약으로 교체'],['network','통신 오류'],['permission','조회 가능 · 수정 권한 회수']]);if(id==='S15'&&isConfirmationDetail())return '<p>확인창에서 연 상세는 조회 전용이며 닫기만 제공합니다.</p>';if(id==='S17')return selectControl('immediatePreview','저장 요청 상태',[
   ['success','정상 처리'],['pending','저장 요청 중'],['gone','취소 대상 0건'],
   ['replaced','새 예약으로 교체'],['executing','예약 실행 중'],['network','통신 오류'],['permission','권한 오류']
- ]);if(['S12','S18'].includes(id))return listControls+selectControl('cancelPreview','검토할 요청 상태',[['success','정상 처리'],['network','통신 오류'],['permission','현재 권한 없음']]);if(id==='E3')return selectControl('replacementMailMode','검토할 발송 유형',[['single','단건'],['bulk','일괄 · 수신자별 묶음']])+cancellationCountControl(state.replacementMailMode==='bulk');if(id==='E4')return selectControl('cancelEmailCase','검토할 취소 케이스',[['standalone','단독 취소'],['single','즉시 수정 · 단건'],['bulk','즉시 수정 · 일괄']])+cancellationCountControl(state.cancelEmailCase==='bulk');if(id==='S5')return selectControl('bulkPageKind','기존 일괄 수정 페이지',bulkPageKinds)+`<label><input type="checkbox" data-control="bulkUploadReady" ${state.bulkUploadReady?'checked':''}> 파일 적용·검증 완료 예시</label><label><input type="checkbox" data-control="bulkCollision" ${state.bulkCollision?'checked':''}> 같은 범위에 기존 예약이 있는 예시</label><label><input type="checkbox" data-control="bulkNoChanges" ${state.bulkNoChanges?'checked':''}> 실제 변경 0건 예시</label>`;if(['S1','S2','S3','S4'].includes(id))return `<label><input type="checkbox" data-control="individualCollision" ${state.individualCollision?'checked':''}> 같은 범위에 기존 예약이 있는 예시</label>`;if(id==='S6'||id==='S7')return selectControl('reservationScope','진입한 기존 수정 화면',scopeOptions);if(['S8','S9','S10'].includes(id))return selectControl('resetScope','초기화할 정보',[['fixed','고정근무지'],['assigned','담당근무지']])+(['S8','S9','S10'].includes(id)?selectControl('resetExistingKind','기존 예약에 담긴 내용 (비교 대상)',[['none','기존 예약 없음'],['reset','근무지 초기화'],['change','다른 근무지로 수정']]):'');if(id==='S11')return `<label><input type="checkbox" data-control="bulkCollision" ${state.bulkCollision?'checked':''}> 기존 예약이 있는 예시로 등록</label>`;if(id==='S13')return selectControl('status','검토할 상태',[['complete','예약 등록 완료'],['loading','예약 등록 중'],['network','통신 오류'],['permission','현재 권한 없음'],['race','비교 중인 기존 예약이 교체됨']]);if(id==='E1')return selectControl('individualResult','검토할 결과',[['applied','E1-1 · 적용 완료'],['failed','E1-2 · 적용 실패']])+(state.individualResult==='failed'?selectControl('failure','검토할 실패 원인',[['inactive','E1-F1 · 대상 구성원 수정 불가'],['duplicate','E1-F2 · 예약 목표값 중복'],['target','E1-F3 · 그룹·근무지 사용 불가'],['settings','E1-F4 · 관련 고객사 설정 변경'],['system','E1-F5 · 일시 오류 3회 지속']]):'');if(id==='E2')return selectControl('bulk','검토할 결과',[['partial','일부 실패 포함 · 10명'],['success','전원 적용 완료 · 10명'],['failed','전원 실패 · 3명'],['limit50','실패 50명'],['limit51','실패 51명'],['limit2000','전원 실패 · 2,000명']]);if(id==='E6')return selectControl('fallback','대체 수신 이메일',[['individualApplied','개별 적용 완료'],['individual','개별 실패 결과'],['bulkSuccess','일괄 전원 적용 완료'],['bulk','일괄 일부 실패 결과'],['bulkFailed','일괄 전원 실패 결과'],['bulk50','일괄 실패 50명'],['bulk51','일괄 실패 51명'],['bulk2000','일괄 전원 실패 · 2,000명']]);return '';}
+ ]);if(['S12','S18'].includes(id))return listControls+selectControl('cancelPreview','검토할 요청 상태',
+  [['success','정상 처리'],...(id==='S18' ? [['fewer','취소 대상만 감소']] : []),['network','통신 오류'],['permission','현재 권한 없음']]);if(id==='E3')return selectControl('replacementMailMode','검토할 발송 유형',[['single','단건'],['bulk','일괄 · 수신자별 묶음']])+cancellationCountControl(state.replacementMailMode==='bulk');if(id==='E4')return selectControl('cancelEmailCase','검토할 취소 케이스',[['standalone','단독 취소'],['single','즉시 수정 · 단건'],['bulk','즉시 수정 · 일괄']])+cancellationCountControl(state.cancelEmailCase==='bulk');if(id==='S5')return selectControl('bulkPageKind','기존 일괄 수정 페이지',bulkPageKinds)+`<label><input type="checkbox" data-control="bulkUploadReady" ${state.bulkUploadReady?'checked':''}> 파일 적용·검증 완료 예시</label><label><input type="checkbox" data-control="bulkCollision" ${state.bulkCollision?'checked':''}> 같은 범위에 기존 예약이 있는 예시</label><label><input type="checkbox" data-control="bulkNoChanges" ${state.bulkNoChanges?'checked':''}> 실제 변경 0건 예시</label>`;if(['S1','S2','S3','S4'].includes(id))return `<label><input type="checkbox" data-control="individualCollision" ${state.individualCollision?'checked':''}> 같은 범위에 기존 예약이 있는 예시</label>`;if(id==='S6'||id==='S7')return selectControl('reservationScope','진입한 기존 수정 화면',scopeOptions)
+  + (id==='S7' ? selectControl('replacementPreview','최종 등록 시 기존 예약', [['same','진행 중'],['gone','취소됨 · 같은 범위에 다른 예약 없음'],['permission','수정 권한 회수']]) : '');if(['S8','S9','S10'].includes(id))return selectControl('resetScope','초기화할 정보',[['fixed','고정근무지'],['assigned','담당근무지']])+(['S8','S9','S10'].includes(id)?selectControl('resetExistingKind','기존 예약에 담긴 내용 (비교 대상)',[['none','기존 예약 없음'],['reset','근무지 초기화'],['change','다른 근무지로 수정']]):'');if(id==='S11')return `<label><input type="checkbox" data-control="bulkCollision" ${state.bulkCollision?'checked':''}> 기존 예약이 있는 예시로 등록</label>`;if(id==='S13')return selectControl('status','검토할 상태',[['complete','예약 등록 완료'],['loading','예약 등록 중'],['network','통신 오류'],['permission','현재 권한 없음'],['race','비교 중인 기존 예약이 교체됨']]);if(id==='E1')return selectControl('individualResult','검토할 결과',[['applied','E1-1 · 적용 완료'],['failed','E1-2 · 적용 실패']])+(state.individualResult==='failed'?selectControl('failure','검토할 실패 원인',[['inactive','E1-F1 · 대상 구성원 수정 불가'],['duplicate','E1-F2 · 예약 목표값 중복'],['target','E1-F3 · 그룹·근무지 사용 불가'],['settings','E1-F4 · 관련 고객사 설정 변경'],['system','E1-F5 · 일시 오류 3회 지속'],['multiple','복수 사유 · 우선순위 확인']]):'');if(id==='E2')return selectControl('bulk','검토할 결과',[['partial','일부 실패 포함 · 10명'],['success','전원 적용 완료 · 10명'],['failed','전원 실패 · 3명'],['limit50','실패 50명'],['limit51','실패 51명'],['limit2000','전원 실패 · 2,000명']]);if(id==='E6')return selectControl('fallback','대체 수신 이메일',[['individualApplied','개별 적용 완료'],['individual','개별 실패 결과'],['bulkSuccess','일괄 전원 적용 완료'],['bulk','일괄 일부 실패 결과'],['bulkFailed','일괄 전원 실패 결과'],['bulk50','일괄 실패 50명'],['bulk51','일괄 실패 51명'],['bulk2000','일괄 전원 실패 · 2,000명']]);return '';}
 function selectControl(key,label,options){return `<fieldset class="wf-case-group"><legend>${h(label)}</legend><div class="wf-case-options">${options.map(([value,text])=>`<button type="button" class="wf-case-option" data-control="${key}" value="${h(value)}" aria-pressed="${state[key]===value}">${h(text)}</button>`).join('')}</div></fieldset>`;}
 document.addEventListener('click',e=>{const button=e.target.closest('.wf-case-option');if(!button)return;if(manager.cancelTimer||manager.immediateTimer)return;const key=button.dataset.control,value=button.value;button.dispatchEvent(new Event('change',{bubbles:true}));document.querySelectorAll('.wf-case-option').forEach(next=>{if(next.dataset.control===key&&next.value===value)next.focus({preventScroll:true});});});
 /* Review-only reservation model. No service requests or persistence. */
@@ -1814,6 +1822,7 @@ const manager={bulkReviewRows:[],pages:{S12:0,S14:0,S18:0},cancelled:new Set(),c
 state.cancelPreview='success';
 state.detailAccess='edit';
 state.immediatePreview='success';
+state.replacementPreview='same';
 function activeReservation(scope){return reservationSamples.find(r=>r.member==='김민지'&&r.scope===scope&&!manager.cancelled.has(r.id)&&!manager.completed.has(r.id));}
 function selectedReservation(){const list=state.screen==='S15' && isConfirmationDetail()?manager.bulkReviewRows:reservationSamples;const r=list.find(r=>r.id===manager.selected)||list[0];return manager.reset&&state.resetExistingKind==='reset'?{...r,rows:r.rows.map(row=>[row[0],row[1],'없음'])}:r;}
 function bulkScopes(){return state.bulkPageKind==='assigned'?['assigned']:state.bulkPageKind==='email'?['basic']:Object.keys(scopeNames);}
@@ -1917,7 +1926,13 @@ if(old.length && JSON.stringify(old)!==JSON.stringify(manager.bulkReviewRows)){
  return;
 }
 manager.busy=true;const scope=state.bulkPageKind==='assigned'?'assigned':'basic';const members=bulkTargetMembers();const date=fmt(submittedDate);old.forEach(r=>manager.cancelled.add(r.id));members.forEach(([member,group],i)=>reservationSamples.push({id:'bulk-new-'+Date.now()+'-'+i,member,group,scope,creator:'김서연',creatorGroup:'인사팀',date,rows:scope==='assigned'?[['담당근무지',i===0?'강남점, 역삼점':'강남점',['강남점, 삼성점','역삼점','선릉점'][i]]]:state.bulkPageKind==='email'?[['이메일','member@example.com','updated@example.com']]:[['직무/직급','매장직',['점장','매니저','매장직'][i]],['등급','없음',['A등급','B등급','A등급'][i]]]}));manager.busy=false;state.bulkCollision=false;go('S5');document.querySelector('.product-preview').innerHTML=`<div class="edit-shell"><div class="edit-heading">구성원 목록</div><div class="edit-main"><p class="guide">예약되었습니다.</p><p>대상 구성원 3명의 새 예약을 등록했습니다. 기존 예약이 있는 대상은 예약을 교체했습니다.</p></div></div>`;}
-function finishBulkSave(){if(manager.busy)return;if(state.cancelPreview!=='success'){manager.error=t(state.cancelPreview==='permission'?'permissionError':'registerError');render();return;}const rows=bulkSaveReservations();const reviewed=new Set(manager.bulkReviewRows.map(row=>row.id));
+function finishBulkSave(){if(manager.busy)return;
+if (state.cancelPreview==='fewer') {
+  const removed=manager.bulkReviewRows[0];
+  if (removed) manager.cancelled.add(removed.id);
+  state.cancelPreview='success';
+}
+if(state.cancelPreview!=='success'){manager.error=t(state.cancelPreview==='permission'?'permissionError':'registerError');render();return;}const rows=bulkSaveReservations();const reviewed=new Set(manager.bulkReviewRows.map(row=>row.id));
 if(rows.some(row=>!reviewed.has(row.id))){
  manager.bulkReviewRows=structuredClone(rows);
  manager.pages.S18=0;
@@ -1943,8 +1958,19 @@ function cancellationPreviewMembers(immediate) {
   }
   return first;
 }
-function cancellationDownloadUrl(event, filename) {
-  return 'downloads/' + event + '/' + filename;
+// Standalone preview keeps the same example workbooks available offline.
+const cancellationSamples = {
+  "e3": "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",
+  "e4": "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"
+};
+const cancellationObjectUrls = new Map();
+function cancellationDownloadUrl(event) {
+  if (!cancellationObjectUrls.has(event)) {
+    const bytes = Uint8Array.from(atob(cancellationSamples[event]), char => char.charCodeAt(0));
+    const file = new Blob([bytes], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    cancellationObjectUrls.set(event, URL.createObjectURL(file));
+  }
+  return cancellationObjectUrls.get(event);
 }
 function groupedChangeEmail(immediate = false) {
   const sampleSize = state.cancelListSize === 'sample' ? (immediate ? 2 : 3) : Number(state.cancelListSize);
@@ -2031,7 +2057,7 @@ function finishImmediateSave(reviewed) {
     return;
   }
   if (latest && preview === 'executing') {
-    showFailureToast('예약된 수정이 처리되고 있어 취소할 수 없습니다.');
+    showFailureToast(t('cancellationRunning'));
     return;
   }
   applyImmediateSample();
@@ -2043,7 +2069,22 @@ function finishImmediateSave(reviewed) {
   go(manager.origin);
   document.querySelector('.product-preview').innerHTML = `<div class="edit-shell"><div class="edit-heading">${h(destination)}</div><div class="edit-main">${table(['대상 구성원','수정 정보 범위','처리'],[[reviewed.member,scopeNames[reviewed.scope],result]])}<p class="guide">기존 저장 성공 후 복귀 위치의 예시입니다.</p></div></div>`;
 }
-function finishCancellation(){if(manager.busy)return;if(['executing','completed','cancelled','replaced'].includes(state.cancelPreview)){const status=state.cancelPreview;manager.error='';if(status!=='executing'){const old=selectedReservation();(status==='completed'?manager.completed:manager.cancelled).add(old.id);if(status==='replaced'){reservationSamples.push({...old,id:old.id+'-replacement-'+Date.now(),creator:'김서연',creatorGroup:'인사팀',date:'2026.11.28',rows:old.rows.map(row=>[...row])});}go(manager.origin==='S10'&&status!=='replaced'?'S9':manager.origin);}showFailureToast(status==='executing'?'예약된 수정이 처리되고 있어 취소할 수 없습니다.':'예약 상태가 변경되어 취소할 수 없습니다.');return;}if(state.cancelPreview==='network'||state.cancelPreview==='permission'){manager.error=t(state.cancelPreview==='network'?'registerError':'permissionError');render();return;}manager.busy=true;const r=selectedReservation();manager.cancelled.add(r.id);if(r.member==='김민지'){state.individualCollision=false;if(r.scope===state.resetScope)state.resetExistingKind='none';}manager.busy=false;const origin=manager.origin;go(origin==='S10'?'S9':origin);}
+function finishCancellation(){if(manager.busy)return;if(['executing','completed','cancelled','replaced'].includes(state.cancelPreview)){const status=state.cancelPreview;manager.error='';if(status!=='executing'){const old=selectedReservation();(status==='completed'?manager.completed:manager.cancelled).add(old.id);if(status==='replaced'){reservationSamples.push({...old,id:old.id+'-replacement-'+Date.now(),creator:'김서연',creatorGroup:'인사팀',date:'2026.11.28',rows:old.rows.map(row=>[...row])});}go(manager.origin==='S10'&&status!=='replaced'?'S9':manager.origin);}showFailureToast(t(status==='executing'?'cancellationRunning':'cancellationChanged'));return;}
+if (state.cancelPreview === 'permission') {
+  state.detailAccess = 'view';
+  state.cancelPreview = 'success';
+  go('S15');
+  showFailureToast(t('permissionError'));
+  return;
+}
+if (state.cancelPreview === 'network') {
+  state.cancelPreview = 'success';
+  showFailureToast(t('registerError'));
+  return;
+}
+manager.busy=true;const r=selectedReservation();manager.cancelled.add(r.id);if(r.member==='김민지'){state.individualCollision=false;if(r.scope===state.resetScope)state.resetExistingKind='none';}manager.busy=false;const origin=manager.origin;go(origin==='S10'?'S9':origin);
+  showFailureToast(t('replacementSubject'));
+}
 document.addEventListener('click',e=>{
  const review=e.target.closest('[data-review]');if(review){if(review.disabled)return;e.preventDefault();e.stopImmediatePropagation();const action=review.dataset.review;
  if(action==='reservation-page'){manager.pages[review.dataset.list]=Number(review.dataset.page);render();}
@@ -2440,10 +2481,12 @@ function go(id){
  clearRegistrationPreview();
  if(manager.immediateTimer){clearTimeout(manager.immediateTimer);manager.immediateTimer=null;}
  if(id!=='S17')state.immediatePreview='success';
+ if(id!=='S7')state.replacementPreview='same';
+ if(id!=='S18' && state.cancelPreview==='fewer')state.cancelPreview='success';
  if(manager.cancelTimer){clearTimeout(manager.cancelTimer);manager.cancelTimer=null;}
 if(!['S15','S16'].includes(id)&&['executing','completed','cancelled','replaced'].includes(state.cancelPreview))state.cancelPreview='success';clearTimeout(manager.cancelToastTimer);manager.cancelToast='';manager.pending='';manager.error='';if(!DATA.screens.some(x=>x.id===id))return;configureScreen(id);state.screen=id;state.requestError='';state.toast='';location.hash=scenario?.id==='P02' && ['S6','S7'].includes(id) ? id+'-'+state.reservationScope : id;render();if(id==='S15'&&isConfirmationDetail())document.querySelector('.detail-overlay [data-review="close-detail"]')?.focus();document.getElementById('live-status').textContent=DATA.screens.find(s=>s.id===id).title;}
 function complete(){state.toast=t('registered');state.screen='S13';state.status='complete';state.requestError='';location.hash='S13';render();}
-document.addEventListener('click',e=>{const tab=e.target.closest('[data-target]');if(tab){go(tab.dataset.target);return;}const node=e.target.closest('[data-action]');if(!node||node.disabled)return;const action=node.dataset.action,key=node.dataset.key;if(action==='open-entry-reservation'||action==='open-schedule'){const scope=node.dataset.entry||'basic';if(!entryValid(scope)||!entryChanges(scope).length)return;state.reservationScope=scope;state.replacementOrigin=entryIds[scope];go(state.individualCollision?'S7':'S6');}else if(action==='save-entry-now'){state.toast='구성원 정보가 수정되었습니다.';render();}else if(action==='close-entry'){go('S1');}else if(action==='toggle-calendar'){const cal=document.getElementById('calendar-'+key);const open=!cal.classList.contains('open');document.querySelectorAll('.calendar.open').forEach(x=>x.classList.remove('open'));cal.classList.toggle('open',open);node.setAttribute('aria-expanded',String(open));}else if(action==='month-prev'||action==='month-next'){state.month[key]=(state.month[key]??10)+(action==='month-next'?1:-1);document.getElementById('calendar-'+key).innerHTML=calendar(key);}else if(action==='pick-date'){if(!isReservableDate(node.dataset.date))return;state.date[key]=node.dataset.date;state.dateInput[key]=fmt(node.dataset.date);state.dateErrors[key]='';render();}else if(action==='reset-mode'){go(node.dataset.mode==='immediate'?'S8':state.resetExistingKind==='none'?'S9':'S10');}else if(action==='cancel-dialog'){if(state.screen==='S6'||state.screen==='S7'){go(entryIds[state.reservationScope]);return;}if(state.screen==='S13'&&state.status==='race'){state.date.individual=state.date.status;state.dateInput.individual=fmt(state.date.status);go('S1');return;}if(state.screen==='S11'){go('S5');}else go('S1');}else if(action==='close-edit'){go('S1');}else if(action==='save-now'){state.toast='구성원 정보가 수정되었습니다.';render();}else if(action==='open-bulk'){if(state.bulkNoChanges){state.toast=t('noBulkChanges');render();}else go('S11');}else if(action==='email-demo-download'){state.toast='구성원 정보 다운로드 예시입니다.';render();}else if(action==='email-demo-cancel'){if(state.bulkUploadReady&&!confirm('수정 중인 내용을 취소하시겠습니까?'))return;state.emailFilePending=false;state.bulkFileSelected=false;state.bulkUploadReady=false;state.toast='';render();}else if(action==='bulk-demo-file'){if(state.bulkPageKind==='email')state.emailFilePending=true;else state.bulkFileSelected=true;render();}else if(action==='bulk-demo-users'){state.bulkUsersSelected=true;render();}else if(action==='bulk-demo-apply'){if(state.bulkPageKind==='email')state.emailFilePending=false;state.bulkUploadReady=true;render();}else if(action==='close-bulk-conflict'){go('S5');}else if(action==='submit-reset'){if(state.resetMode==='scheduled'&&!isReservableDate(state.date.reset))return;if(state.resetMode==='scheduled'){requestRegistration(complete);}else{go('S1');state.toast=state.resetScope==='assigned'?'담당근무지가 초기화되었습니다.':'고정근무지가 초기화되었습니다.';render();}}else if(action==='submit'){if(state.screen==='S13'&&(state.status==='permission'||state.status==='race'))return;if(!isReservableDate(state.date[key]))return;const submittedDate = state.date[key];
+document.addEventListener('click',e=>{const tab=e.target.closest('[data-target]');if(tab){go(tab.dataset.target);return;}const node=e.target.closest('[data-action]');if(!node||node.disabled)return;const action=node.dataset.action,key=node.dataset.key;if(action==='open-entry-reservation'||action==='open-schedule'){const scope=node.dataset.entry||'basic';if(!entryValid(scope)||!entryChanges(scope).length)return;state.reservationScope=scope;state.replacementOrigin=entryIds[scope];go(state.individualCollision?'S7':'S6');}else if(action==='save-entry-now'){state.toast='구성원 정보가 수정되었습니다.';render();}else if(action==='close-entry'){go('S1');}else if(action==='toggle-calendar'){const cal=document.getElementById('calendar-'+key);const open=!cal.classList.contains('open');document.querySelectorAll('.calendar.open').forEach(x=>x.classList.remove('open'));cal.classList.toggle('open',open);node.setAttribute('aria-expanded',String(open));}else if(action==='month-prev'||action==='month-next'){state.month[key]=(state.month[key]??10)+(action==='month-next'?1:-1);document.getElementById('calendar-'+key).innerHTML=calendar(key);}else if(action==='pick-date'){if(!isReservableDate(node.dataset.date))return;state.date[key]=node.dataset.date;state.dateInput[key]=fmt(node.dataset.date);state.dateErrors[key]='';render();}else if(action==='reset-mode'){go(node.dataset.mode==='immediate'?'S8':state.resetExistingKind==='none'?'S9':'S10');}else if(action==='cancel-dialog'){if(state.screen==='S6'||state.screen==='S7'){go(entryIds[state.reservationScope]);return;}if(state.screen==='S13'&&state.status==='race'){state.date.individual=state.date.status;state.dateInput.individual=fmt(state.date.status);go('S1');return;}if(state.screen==='S11'){go('S5');}else go('S1');}else if(action==='close-edit'){go('S1');}else if(action==='save-now'){state.toast='구성원 정보가 수정되었습니다.';render();}else if(action==='open-bulk'){if(state.bulkNoChanges){state.toast=t('noBulkChanges');render();}else go('S11');}else if(action==='email-demo-download'){state.toast='구성원 정보 다운로드 예시입니다.';render();}else if(action==='email-demo-cancel'){if(state.bulkUploadReady&&!confirm('수정 중인 내용을 취소하시겠습니까?'))return;state.emailFilePending=false;state.bulkFileSelected=false;state.bulkUploadReady=false;state.toast='';render();}else if(action==='bulk-demo-file'){if(state.bulkPageKind==='email')state.emailFilePending=true;else state.bulkFileSelected=true;render();}else if(action==='bulk-demo-users'){state.bulkUsersSelected=true;render();}else if(action==='bulk-demo-apply'){if(state.bulkPageKind==='email')state.emailFilePending=false;state.bulkUploadReady=true;render();}else if(action==='close-bulk-conflict'){go('S5');}else if(action==='submit-reset'){if(state.resetMode==='scheduled'&&!isReservableDate(state.date.reset))return;if(state.resetMode==='scheduled'){requestRegistration(complete);}else{go('S1');state.toast=state.resetScope==='assigned'?'담당근무지가 초기화되었습니다.':'고정근무지가 초기화되었습니다.';render();}}else if(action==='submit'){const reviewed = key==='replacement' ? previewExistingReservation(state.reservationScope) : null;if(state.screen==='S13'&&(state.status==='permission'||state.status==='race'))return;if(!isReservableDate(state.date[key]))return;const submittedDate = state.date[key];
   requestRegistration(() => {
     if (['individual','replacement'].includes(key) && state.reservationScope === 'basic') {
       const duplicate = duplicateExamples.find(({field, value}) =>
@@ -2457,6 +2500,32 @@ document.addEventListener('click',e=>{const tab=e.target.closest('[data-target]'
         document.getElementById('field-' + duplicate.field)?.focus();
         return;
       }
+    }
+    if (key === 'replacement' && reviewed) {
+      const scope = state.reservationScope;
+      if (state.replacementPreview === 'permission') {
+        showFailureToast(t('permissionError'));
+        return;
+      }
+      if (!entryValid(scope) || !isReservableDate(submittedDate)) {
+        state.requestError = t('registerError');
+        render();
+        return;
+      }
+      if (state.replacementPreview === 'gone') manager.cancelled.add(reviewed.id);
+      const latest = activeReservation(scope);
+      if (latest && latest.id !== reviewed.id) {
+        state.replacementPreview = 'same';
+        render();
+        return;
+      }
+      if (latest) manager.cancelled.add(latest.id);
+      reservationSamples.push({...reviewed, id:'individual-new-'+Date.now(), scope,
+        creator:'김서연',creatorGroup:'인사팀',date:fmt(submittedDate),
+        rows:reservationChanges().map(row=>[...row])});
+      state.replacementPreview = 'same';
+      complete();
+      return;
     }
     if (key==='individual' && state.individualCollision) {
       prepareReplacement(submittedDate);
@@ -2743,8 +2812,8 @@ Policy_02_예약_대상_및_생성.md
 
 ## 6. 예약 적용일
 
-- 고객사 시간대 기준 23:00 전에는 내일부터, 23:00부터 자정 전까지는 모레부터 선택할 수 있다. 마지막 선택 가능일은 두 경우 모두 오늘부터 30일 후이며 양 끝 날짜를 포함한다. 개별·일괄 예약 등록과 교체에 같은 기준을 적용한다.
-- 당일·과거·31일 이후 날짜는 허용하지 않는다.
+- 고객사 시간대 기준 23:00 전에는 내일부터, 23:00부터 자정 전까지는 모레부터 선택할 수 있다. 마지막 선택 가능일은 두 경우 모두 오늘부터 100일 후이며 양 끝 날짜를 포함한다. 개별·일괄 예약 등록과 교체에 같은 기준을 적용한다.
+- 오늘과 과거 날짜는 선택할 수 없으며, 오늘 기준 101일 후부터도 예약할 수 없다.
 - 주말과 공휴일도 선택할 수 있다.
 - 날짜만 지정하며 시간 선택 UI를 제공하지 않는다.
 - 최초 진입 시 날짜는 미선택 상태다.
@@ -2776,7 +2845,7 @@ Policy_02_예약_대상_및_생성.md
 - 예약할 필드를 새로 고르는 별도 UI
 - 예약 전용 권한
 - 일괄 수정의 다중 리더 그룹 신규 편집 UI
-- 당일 예약, 시간 직접 지정, 30일 초과 예약
+- 당일 예약, 시간 직접 지정, 100일 초과 예약
 - 대시보드 알림, 앱 푸시, 앱 예약 화면
 
 ────────────────────────────────────────
@@ -2803,6 +2872,7 @@ Policy_03_권한_및_기존_예약.md
 - 취소되는 기존 예약과 새 예약의 항목별 목표값을 나란히 표시한다. 새 예약에 포함하지 않은 기존 정보도 함께 취소됨을 확인할 수 있어야 한다.
 - 기존 예약과 내용·날짜가 모두 같아도 사용자가 [예약]을 확정하면 기존 예약을 취소하고 새로 등록한다. 내용이 같다는 이유로 지금 바로 적용하거나 기존 예약을 그대로 두지는 않는다.
 - 비교 중 다른 사용자가 기존 예약을 변경하면 오래된 내용으로 취소하지 않는다. 최신 예약을 다시 조회하고 새 입력과 날짜를 유지한 채 사용자가 다시 비교·확정한다.
+- 비교했던 예약의 취소가 확정되고 같은 구성원·같은 수정 범위에 다른 진행 중 예약이 없으면, 신규 등록에 필요한 현재 수정 권한·목표값·적용일을 검증한 뒤 이번 [예약] 요청으로 바로 신규 예약을 등록한다. 사용자가 확인한 새 내용과 적용일을 그대로 사용하며, 별도 확인을 받지 않는다. [Update!]
 - 기존 예약자와 새 예약자가 다르면 기존 예약자에게 [예약 변경 알림](Policy_05_이메일_알림.md#6-예약-변경-알림)을 발송한다.
 
 ## 3. 일괄 예약의 기존 예약 교체
@@ -2839,6 +2909,7 @@ Policy_03_권한_및_기존_예약.md
 - 일괄 즉시 저장은 실제로 수정되는 구성원·범위의 기존 예약 목록을 보여준다. 상세보기로 내용을 확인하고 [저장]으로 기존 예약 취소와 일괄 저장을 함께 진행한다. 예약이 없는 구성원도 원래 저장 대상에 포함한다.
 - [닫기]는 저장과 예약 취소 없이 일괄 수정 화면으로 돌아가며 파일·입력·검증 결과를 유지한다.
 - 일괄 즉시 저장 직전에 현재 권한과 취소 대상 예약을 다시 확인한다. 취소 대상이 0건이면 추가 확인 없이 업로드한 수정 내용을 저장한다. 새로 취소할 예약이 있으면 최신 목록을 보여주고 다시 [저장]으로 확인받는다. 기존 예약이 새 예약으로 교체된 경우도 포함한다. 저장에 실패한 대상의 예약만 취소되지 않도록 함께 처리한다.
+- 일괄 즉시 저장 시 처음 확인한 예약 중 일부만 취소 대상에서 빠지고, 남은 예약이 모두 처음 확인한 예약이면 추가 확인 없이 원래 일괄 수정 대상의 업로드 내용을 저장하고 남은 예약만 취소한다. [Update!]
 
 ### 앱 하위 버전의 즉시 수정
 
@@ -2906,12 +2977,20 @@ Policy_04_예약_적용_및_실행.md
 ## 1. 처리 시각과 시간대
 
 - 고객사 시간대 기준으로 예약 적용일 전날 23시에 스케줄러를 실행하는 방향으로 협의했다.
-- 자정에 집중되는 배치 부하를 줄이고, 근무정책·스케줄 등 근무지를 참조하는 기능이 적용일에 맞는 정보를 사용할 수 있도록 한다. 연계 작업의 실행 순서와 실제 반영 시점은 서버 설계에서 확인한다.
+- 자정에 집중되는 배치 부하를 줄이고, 근무정책·스케줄 등 근무지를 참조하는 기능이 적용일에 맞는 정보를 사용할 수 있도록 한다.
+- ~~연계 작업의 실행 순서와 실제 반영 시점은 서버 설계에서 확인한다.~~ [Update!]
+- 해당 예약의 처리가 완료되는 즉시 구성원 정보에 변경값을 반영한다. 고객사 시간대 기준으로 예약 적용일 전날에 완료된 경우에도 구성원 정보 화면을 조회하면 변경값을 표시한다. [Update!]
+- 근무지를 참조하는 연계 작업이 자정 무렵에 실행되므로, 근무지 변경을 먼저 반영할 수 있도록 예약 처리를 전날 23시에 시작한다. [Update!]
+- 근무지 변경 예약이 정상 완료되면 적용일의 근무정책과 스케줄은 모두 변경된 근무지를 기준으로 처리한다. [Update!]
 - 예약 화면에서는 선택한 적용일을 기준으로 반영된다고 안내한다. 실행 시각과 시간대는 별도로 표시하지 않는다.
+- 다음 예약 처리가 시작되면 실행 시각이 지났지만 아직 실행을 시도하지 않은 예약을 찾아, 그 시점에도 유효한 예약을 실행한다. [Update!]
 - 예약 이후 고객사 시간대가 변경되면 예약 적용일 날짜는 유지하고 변경된 시간대를 기준으로 적용일 전날의 실행 시각을 다시 계산한다.
 - 바뀐 시간대로 계산했을 때 이미 처리할 시각이 지났다면, 시스템이 다음번 예약 처리를 시작할 때 실행한다.
 - 이미 완료한 예약은 시간대 변경으로 다시 실행하지 않는다.
-- 내일 적용할 예약의 등록·교체는 고객사 시간대 기준 전날 23:00에 마감한다. 마감 직전 접수한 예약의 배치 포함 방식과 처리 중 취소 요청의 처리 순서는 서버와 확인한다.
+- 내일 적용할 예약의 등록·교체는 고객사 시간대 기준 전날 23:00에 마감한다.
+- ~~마감 직전 접수한 예약의 배치 포함 방식과 처리 중 취소 요청의 처리 순서는 서버와 확인한다.~~ [Update!]
+- 서버가 고객사 시간 기준 23:00 전에 정상 접수한 내일 적용 예약은 등록·교체 모두 그날 23시 배치의 처리 대상에 포함한다. [Update!]
+- 예약 처리 중 접수한 취소 요청의 처리 순서는 서버와 확인한다. [Update!]
 
 ## 2. 실행 대상과 중복 수정 방지
 
@@ -2938,6 +3017,7 @@ Policy_04_예약_적용_및_실행.md
   - 이메일·휴대폰 번호·사번 등 고유값 중복
   - 그룹·근무지 사용 불가
   - 관련 고객사 설정에 따른 유효성 실패
+- 같은 개별 예약에서 위 오류가 둘 이상 성립하면 대상 구성원 수정 불가 → 고유값 중복 → 그룹·근무지 사용 불가 → 고객사 설정 변경으로 예약 목표값이 유효하지 않음 순으로 결과 이메일에 안내할 실패 이유 하나를 정한다. [Update!]
 - 예약과 관계없는 설정 변경만으로 실패시키지 않는다.
 
 ## 5. 재시도
@@ -3184,6 +3264,7 @@ Email_dc_01_개별_처리_결과.md
 ## 4. [예약 내용](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3096-4702)
 
 - 실제 예약한 항목을 원래 수정 화면의 필드 순서대로 표시한다. 기본 정보 같은 상위 범위명이 아닌 직무/직급·이메일·고정 근무지·담당 근무지 등 실제 항목명을 사용한다.
+- ‘예약 내용’ 표의 ‘정보’ 열에는 [예약 항목명 공통 표](../policy/Policy_01_용어_및_처리_단위.md#예약-항목명-다국어-키)의 항목명을 표시한다. [Update!]
 
 | 정보 | 수정할 내용 |
 | --- | --- |
@@ -3199,13 +3280,15 @@ Email_dc_01_개별_처리_결과.md
 | 케이스 | 조건 | 명세 |
 | --- | --- | --- |
 | Case 5-1 | 적용 완료 | &lt;ul&gt;&lt;li&gt;처리 결과는 `적용 완료`(vc_1291_36)로 표시한다.&lt;/li&gt;&lt;li&gt;예약 내용 아래에 결과 설명을 추가하지 않는다.&lt;/li&gt;&lt;/ul&gt; |
-| Case 5-2 | 적용 실패 | &lt;ul&gt;&lt;li&gt;처리 결과는 `적용 실패`(vc_1291_38)로 표시한다.&lt;/li&gt;&lt;li&gt;예약 내용 아래에 실패 원인에 해당하는 설명 한 문단만 표시한다.&lt;/li&gt;&lt;li&gt;`실패 원인`, `후속 조치` 등의 별도 레이블을 추가하지 않는다.&lt;/li&gt;&lt;/ul&gt; |
+| Case 5-2 | 적용 실패 | &lt;ul&gt;&lt;li&gt;처리 결과는 `적용 실패`(vc_1291_38)로 표시한다.&lt;/li&gt;&lt;li&gt;~~예약 내용 아래에 실패 원인에 해당하는 설명 한 문단만 표시한다.~~ [Update!]&lt;/li&gt;&lt;li&gt;처리 결과 ‘적용 실패’ 바로 아래, ‘처리 일시’ 앞에 실패 이유를 한 문단으로 표시한다. [Update!]&lt;/li&gt;&lt;li&gt;`실패 원인`, `후속 조치` 등의 별도 레이블을 추가하지 않는다.&lt;/li&gt;&lt;/ul&gt; |
 
 ## 6. [적용 실패 원인별 설명](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3096-4693)
 
+- 개별 예약에 실패 이유가 둘 이상이면 대상 구성원 수정 불가 → 고유값 중복 → 그룹·근무지 사용 불가 → 고객사 설정 변경으로 예약 목표값이 유효하지 않음 순으로 가장 앞선 사유의 안내 문구 한 문단만 표시한다. [Update!]
+
 | 케이스 | 조건 | 명세 |
 | --- | --- | --- |
-| Case 6-1 · [E1-F1](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3030-5274) | 대상 구성원이 삭제되는 등 현재 수정 불가 상태 | `대상 구성원이 현재 수정 가능한 상태가 아니어서 예약 내용이 적용되지 않았습니다. 구성원의 상태를 확인해 주세요.` (vc_1291_46) |
+| Case 6-1 · [E1-F1](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3030-5274) | 대상 구성원이 삭제되는 등 현재 수정 불가 상태 | ~~`대상 구성원이 현재 수정 가능한 상태가 아니어서 예약 내용이 적용되지 않았습니다. 구성원의 상태를 확인해 주세요.`~~ [Update!]&lt;br&gt;`예약 적용 시점에 대상 구성원의 정보를 수정할 수 없어 예약 내용이 적용되지 않았습니다. 구성원 삭제 등의 사유로 정보를 수정할 수 없는 상태인지 확인해 주세요.` (vc_1291_46) [Update!] |
 | Case 6-2 · [E1-F2](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3030-5284) | 이메일·휴대폰 번호·사번 등 예약 목표값 중복 | `예약한 수정 정보가 다른 구성원의 정보와 중복되어 예약 내용이 적용되지 않았습니다. 현재 구성원 정보를 확인한 후 다시 예약해 주세요.` (vc_1291_47) |
 | Case 6-3 · [E1-F3](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3030-5294) | 예약한 그룹 또는 근무지를 현재 사용할 수 없음 | `예약한 그룹 또는 근무지를 현재 사용할 수 없어 예약 내용이 적용되지 않았습니다. 그룹 또는 근무지의 상태를 확인한 후 다시 예약해 주세요.` (vc_1291_48) |
 | Case 6-4 · [E1-F4](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3030-5304) | 관련 고객사 설정 변경으로 예약 목표값이 유효하지 않음 | `설정이 수정되어 예약 내용을 적용할 수 없습니다. 현재 설정과 구성원 정보를 확인한 후 다시 예약해 주세요.` (vc_1291_49) |
@@ -3252,7 +3335,9 @@ Email_dc_02_일괄_처리_결과.md
 
 - 정상 처리·일부 실패·전체 실패 모두 같은 제목을 사용한다.
 - 제목은 `예약한 구성원 정보 수정이 처리되었습니다.`(vc_1291_51)를 사용한다.
-- 본문 첫 문장은 `구성원 정보 수정 예약의 처리 결과를 안내드립니다.`로 표시한다. 다국어 키는 미정이다.
+- 본문 첫 문장은 `구성원 정보 수정 예약의 처리 결과를 안내드립니다.`로 표시한다.
+- ~~다국어 키는 미정이다.~~ [Update!]
+- 본문 첫 문장의 다국어 키는 `vc_1291_93`이다. [Update!]
 
 ## 2. [공통 정보](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3091-4631)
 
@@ -3298,12 +3383,15 @@ Email_dc_02_일괄_처리_결과.md
 - 본문과 다운로드 파일 모두 취소된 예약의 항목과 구성원별 상세 실패 원인은 표시하지 않는다.
 
 - 기본 정보·그룹 및 권한 같은 상위 범위명 대신 예약한 실제 항목명을 표시한다. 예약하지 않은 항목은 표시하지 않는다.
+- ‘수정 완료’(`vc_1291_94`)와 ‘수정 실패’(`vc_1291_95`)의 `{0}`에는 [예약 항목명 공통 표](../policy/Policy_01_용어_및_처리_단위.md#예약-항목명-다국어-키)에서 해당 결과에 속한 항목의 표시명을 가져와 쉼표와 공백으로 이어 넣는다. [Update!]
 - 결과 판정은 기존 정보 범위별 처리 기준을 유지한다. 예를 들어 기본 정보 예약의 직무/직급·이메일이 함께 실패했다면 두 항목 모두 수정 실패에 표시한다. 오류 원인이 이메일에만 있어도 직무/직급을 수정 완료로 표시하지 않는다.
 - 항목은 해당 예약에 저장된 수정 예정 내용을 기준으로 하며 결과 확정 후 현재 구성원 정보에서 다시 추정하지 않는다. 같은 결과의 동일 항목명은 중복 없이 표시한다.
 
 ### [전체 실패 명단 다운로드](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3305-5525)
 
-- Case 4-3에서는 ‘외 N명’ 아래에 ‘전체 실패 명단은 엑셀로 다운로드할 수 있습니다.’를 표시하고, 다음 줄에 [다운로드] 버튼을 둔다. 안내 문구의 다국어 키는 미정이다.
+- Case 4-3에서는 ‘외 N명’ 아래에 ‘전체 실패 명단은 엑셀로 다운로드할 수 있습니다.’를 표시하고, 다음 줄에 [다운로드] 버튼을 둔다.
+- ~~안내 문구의 다국어 키는 미정이다.~~ [Update!]
+- 전체 실패 명단 다운로드 안내 문구의 다국어 키는 `vc_1291_96`이다. [Update!]
 - 발송 전에 해당 일괄 작업의 다운로드 주소를 버튼에 연결한다. 버튼을 선택하면 본문의 앞 20명을 포함해 실패 구성원 전원을 업로드 순서대로 담은 엑셀을 받는다. 재다운로드해도 같은 작업의 확정 결과를 제공한다. 시트 구성·열별 값·파일명은 [수정 예약 실패 내역 엑셀 명세](Excel_dc_01_수정_예약_실패_내역.md)를 따른다.
 - [실패 구성원 엑셀 양식 (Google 스프레드시트)](https://docs.google.com/spreadsheets/d/1shWuGEJF_VbwF6y7MpFURkIya2HzsxrfgMBXJ5TbCAg/edit#gid=889763137)
 
@@ -3900,11 +3988,13 @@ Web_dc_05_정보_일괄_수정.md
 
 - 와이어프레임 S5·S18에 해당한다.
 - 파일을 업로드해 여러 구성원의 정보를 한 번에 수정하는 화면이다. 수정한 내용을 즉시 저장하거나, 적용할 날짜를 지정해 저장을 예약할 수 있다.
-- 기본 정보·담당근무지는 기존 파일 업로드 STEP 1·STEP 2와 상단 버튼 구성을 유지한다. [이메일 주소](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3392-5552)는 JSP의 구성원 정보 다운로드, 파일 선택·적용, 하단 버튼 배치를 유지한다.
+- ~~기존 제목, 파일 업로드 STEP 1·STEP 2와 상단 버튼 구성을 유지한다.~~ [Update!]
+- 기본 정보·담당근무지는 기존 파일 업로드 STEP 1·STEP 2와 상단 버튼 구성을 유지한다. [이메일 주소](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3392-5552)는 JSP의 구성원 정보 다운로드, 파일 선택·적용, 하단 버튼 배치를 유지한다. [Update!]
 
 ## 1. [[저장 예약] 버튼](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3072-14488)
 
-- 기존 [저장] 바로 왼쪽에 표시한다. 이메일 주소 화면에서는 하단 [취소]와 [저장] 사이에 표시한다.
+- ~~상단 기존 [저장] 버튼 옆에 표시한다.~~ [Update!]
+- 기존 [저장] 바로 왼쪽에 표시한다. 이메일 주소 화면에서는 하단 [취소]와 [저장] 사이에 표시한다. [Update!]
 - 파일 미적용·업로드 오류 등 기존 [저장] 비활성 조건을 동일하게 적용한다.
 - 전체 실제 변경 0건이라는 이유만으로 추가 비활성화하지 않는다.
 - [저장 예약] 버튼 : 업로드 결과에서 구성원별로 실제 수정된 정보를 확인하고, 아래 조건에 따라 예약 화면을 열거나 변경 내용이 없음을 안내한다.
@@ -3931,7 +4021,7 @@ Web_dc_05_정보_일괄_수정.md
 ## 3. [파일 업로드 영역](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3072-14354)
 
 - 기존 파일 업로드와 검증 동작을 유지한다.
-- 이메일 주소 화면에서 [적용하기]를 누르면 파일명 표시를 비우고 [적용하기]를 비활성화한다. 적용 결과는 표에 표시한다.
+- 이메일 주소 화면에서 [적용하기]를 누르면 파일명 표시를 비우고 [적용하기]를 비활성화한다. 적용 결과는 표에 표시한다. [Update!]
 - 일괄 대상 정보와 최대 인원은 [예약 대상 및 생성 정책](../policy/Policy_02_예약_대상_및_생성.md#5-일괄-수정)을 따른다.
 - 업로드 파일의 빈 셀 의미·필수값·형식·오류 판정은 기존 일괄 수정 규칙을 따른다.
 - 이메일 빈 셀은 업로드 오류로 처리한다.
@@ -3972,6 +4062,7 @@ Web_dc_05_정보_일괄_수정.md
 
 - 기존 일괄 저장의 권한·입력 검증과 취소 대상 예약 전체에 대한 수정 권한을 충족해야 한다. 요청 중 중복 제출을 차단한다.
 - [저장] 시 취소 대상 예약을 다시 확인한다. 취소 대상이 0건이면 추가 확인 없이 업로드한 수정 내용을 즉시 저장한다.
+- 취소 대상만 줄고 새로 생기거나 교체된 예약이 없으면 [저장]을 다시 누를 필요 없이 원래 일괄 수정 대상의 업로드 내용을 저장하고, 남아 있는 취소 대상 예약만 취소한다. [Update!]
 - 새로 취소할 예약이 있으면 최신 목록을 표시하고 [저장]으로 다시 확인받는다. 기존 예약이 새 예약으로 교체된 경우도 포함한다. 사용자가 확인하지 않은 예약은 취소하지 않는다.
 - 기존 예약이 없는 구성원까지 포함해 원래 일괄 저장 대상의 수정을 요청하고 해당하는 기존 예약 취소를 함께 처리한다.
 - 저장에 실패한 대상의 예약만 취소되지 않도록 함께 처리한다. 실패 시 해당 예약과 업로드 입력을 유지한다.
@@ -4015,6 +4106,7 @@ Web_dc_06_정보_수정_예약.md
 ## 1. [예약 내용](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3067-5102)
 
 - 예약에 포함된 항목과 각 항목에 적용할 목표값을 읽기 전용으로 표시한다. 수정 전 값이나 현재 DB값은 표에 표시하지 않는다.
+- 예약 확인과 기존·새 예약 비교 표의 ‘정보’ 열에는 [예약 항목명 공통 표](../policy/Policy_01_용어_및_처리_단위.md#예약-항목명-다국어-키)의 항목명을 표시한다. [Update!]
 - 예약할 필드를 선택하거나 제외하는 UI를 제공하지 않는다.
 - 그룹 및 권한 예약에서 본인 출퇴근 이력 조회 권한은 ‘있음’ 또는 ‘없음’으로 표시한다. 리더 권한과 승인 권한은 별도 행으로 표시하며, 각 예약에 포함된 권한의 최종 그룹명을 모두 나열한다. 해당 권한을 모두 해제하면 ‘없음’으로 표시한다. 자세한 기준은 [값 표시](../policy/Policy_01_용어_및_처리_단위.md#4-값-표시)를 따른다. [Update!]
 
@@ -4042,8 +4134,8 @@ Web_dc_06_정보_수정_예약.md
 - 숫자 최대 8자리를 `YYYY.MM.DD`로 정리한다.
 - 직접 입력·붙여넣기에서 숫자가 아닌 문자는 제외하고 초과 숫자는 반영하지 않는다.
 - 윤년을 포함해 실제 존재하는 날짜인지 검사한다.
-- 고객사 시간대 기준 23:00 전에는 내일부터, 23:00부터 자정 전까지는 모레부터 선택할 수 있다. 마지막 선택 가능일은 오늘부터 30일 후다.
-- 당일·과거·31일 이후 날짜는 허용하지 않는다.
+- 고객사 시간대 기준 23:00 전에는 내일부터, 23:00부터 자정 전까지는 모레부터 선택할 수 있다. 마지막 선택 가능일은 오늘부터 100일 후다.
+- 오늘과 과거 날짜는 선택할 수 없으며, 오늘 기준 101일 후부터도 예약할 수 없다.
 - 오류 값을 임의로 보정하거나 삭제하지 않는다.
 - 입력 중에는 값을 유지하며 포커스 이탈, 화면 복귀, 23:00 또는 자정 경과, 최종 제출 시 최신 고객사 시각으로 다시 검사한다.
 
@@ -4051,7 +4143,7 @@ Web_dc_06_정보_수정_예약.md
 | --- | --- | --- |
 | Case 3-1 | 미입력 | &lt;ul&gt;&lt;li&gt;오류 문구를 표시하지 않는다.&lt;/li&gt;&lt;li&gt;기본 범위 안내를 표시한다.&lt;/li&gt;&lt;/ul&gt; |
 | Case 3-2 | 숫자 1~7자리 또는 존재하지 않는 날짜 | &lt;ul&gt;&lt;li&gt;포커스 이탈 시 유효하지 않은 날짜임을 입력 오류로 안내한다.&lt;/li&gt;&lt;li&gt;기본 범위 안내를 숨긴다.&lt;/li&gt;&lt;/ul&gt; |
-| Case 3-3 | 당일·과거·30일 초과 날짜 또는 23:00 이후 선택한 내일 | &lt;ul&gt;&lt;li&gt;포커스 이탈 시 예약 가능 기간을 벗어났음을 입력 오류로 안내한다.&lt;/li&gt;&lt;li&gt;기본 범위 안내를 숨긴다.&lt;/li&gt;&lt;/ul&gt; |
+| Case 3-3 | 당일·과거·100일 초과 날짜 또는 23:00 이후 선택한 내일 | &lt;ul&gt;&lt;li&gt;포커스 이탈 시 예약 가능 기간을 벗어났음을 입력 오류로 안내한다.&lt;/li&gt;&lt;li&gt;기본 범위 안내를 숨긴다.&lt;/li&gt;&lt;/ul&gt; |
 | Case 3-4 | 허용 범위의 유효한 날짜 | &lt;ul&gt;&lt;li&gt;오류를 해제하고 기본 범위 안내를 표시한다.&lt;/li&gt;&lt;li&gt;Input과 달력 선택값을 동기화한다.&lt;/li&gt;&lt;/ul&gt; |
 
 - 달력이 열린 상태에서 Escape를 누르면 달력만 닫고 Modal과 입력값은 유지한다.
@@ -4072,11 +4164,12 @@ Web_dc_06_정보_수정_예약.md
 - 예약 생성 기준은 [예약 대상 및 생성 정책](../policy/Policy_02_예약_대상_및_생성.md)을 따른다.
 
 - 등록 요청을 보내면 응답을 받을 때까지 [취소]를 비활성화하고 [예약] 버튼에는 로딩 스피너를 표시해 중복 제출을 막는다. 보조 기술에도 등록 진행 상태를 알린다. 응답 후 같은 모달을 유지하면 [취소]를 다시 활성화하고 [예약] 버튼의 활성 여부는 현재 입력값과 권한에 따라 정한다.
+  - 신규 등록과 기존 예약 교체 모두 요청 중에는 스크린 리더에 `예약을 등록하고 있습니다.` (`vc_1291_66`)를 안내한다. [Update!]
 - 등록 오류는 Modal 밖의 실패 Toast로 안내하며, Modal 안에 별도 오류 박스를 추가하지 않는다. 날짜 오류는 예약 적용일 Input에 표시한다.
 
 | 케이스 | 조건 | 명세 |
 | --- | --- | --- |
-| Case 5-1 | 예약 생성 성공 | &lt;ul&gt;&lt;li&gt;현재 구성원 정보는 변경하지 않는다.&lt;/li&gt;&lt;li&gt;성공 Toast 노출 (예약되었습니다. / vc_1291_25)&lt;/li&gt;&lt;li&gt;기본 정보·그룹 및 권한 수정에서 진입한 경우 예약 Modal과 기존 편집창을 닫고, 편집을 열었던 구성원 목록 또는 상세로 돌아간다.&lt;/li&gt;&lt;li&gt;고정근무지·담당근무지 수정에서 진입한 경우 예약 Modal과 근무지 선택 Modal을 닫고, 현재 구성원 상세의 근무 정보 화면으로 돌아간다.&lt;/li&gt;&lt;li&gt;편집 작업 종료 시 미저장 경고를 표시하지 않는다.&lt;/li&gt;&lt;/ul&gt; |
+| Case 5-1 | 예약 생성 성공 | &lt;ul&gt;&lt;li&gt;현재 구성원 정보는 변경하지 않는다.&lt;/li&gt;&lt;li&gt;기본 정보·그룹 및 권한 수정에서 진입한 경우 예약 Modal과 기존 편집창을 닫고, 편집을 열었던 구성원 목록 또는 상세로 돌아간다.&lt;/li&gt;&lt;li&gt;고정근무지·담당근무지 수정에서 진입한 경우 예약 Modal과 근무지 선택 Modal을 닫고, 현재 구성원 상세의 근무 정보 화면으로 돌아간다.&lt;/li&gt;&lt;li&gt;~~성공 Toast 노출 (예약되었습니다. / vc_1291_25)~~ [Update!]&lt;/li&gt;&lt;li&gt;복귀한 화면에서 성공 토스트 노출 (예약되었습니다. / vc_1291_25) [Update!]&lt;/li&gt;&lt;li&gt;편집 작업 종료 시 미저장 경고를 표시하지 않는다.&lt;/li&gt;&lt;/ul&gt; |
 | Case 5-2 | 최종 검사에서 같은 범위의 진행 중 예약 발견 | &lt;ul&gt;&lt;li&gt;현재 입력과 날짜를 유지한다.&lt;/li&gt;&lt;li&gt;Modal을 Case 2 구성으로 전환하고 최신 기존 예약을 표시한다.&lt;/li&gt;&lt;/ul&gt; |
 | Case 5-3 | 통신·등록 오류 | &lt;ul&gt;&lt;li&gt;Modal·수정값·날짜·기존 예약을 유지한다.&lt;/li&gt;&lt;li&gt;실패 Toast 노출 (에러가 발생하였습니다. 잠시 후 다시 시도해보세요. / cm_error_tryagain)&lt;/li&gt;&lt;li&gt;다시 제출할 수 있게 한다.&lt;/li&gt;&lt;/ul&gt; |
 | Case 5-4 | 현재 수정 권한 없음 | &lt;ul&gt;&lt;li&gt;Modal·입력값·날짜·기존 예약을 유지한다.&lt;/li&gt;&lt;li&gt;정보 노출은 현재 조회 권한을 따른다.&lt;/li&gt;&lt;li&gt;실패 Toast 노출 (구성원 정보 수정 권한이 없습니다. / cm_deniedmember)&lt;/li&gt;&lt;/ul&gt; |
@@ -4097,12 +4190,13 @@ Web_dc_06_정보_수정_예약.md
 
 | 케이스 | 조건 | 명세 |
 | --- | --- | --- |
-| Case 6-1 | 기존 예약 취소와 새 예약 생성 성공 | &lt;ul&gt;&lt;li&gt;현재 구성원 정보는 변경하지 않는다.&lt;/li&gt;&lt;li&gt;기존 예약자와 새 예약자가 다르면 기존 예약자 대상 변경 이메일을 생성한다.&lt;/li&gt;&lt;li&gt;성공 Toast 노출 (예약되었습니다. / vc_1291_25)&lt;/li&gt;&lt;li&gt;기본 정보·그룹 및 권한 수정에서 진입한 경우 예약 Modal과 기존 편집창을 닫고, 편집을 열었던 구성원 목록 또는 상세로 돌아간다.&lt;/li&gt;&lt;li&gt;고정근무지·담당근무지 수정에서 진입한 경우 예약 Modal과 근무지 선택 Modal을 닫고, 현재 구성원 상세의 근무 정보 화면으로 돌아간다.&lt;/li&gt;&lt;li&gt;편집 작업 종료 시 미저장 경고를 표시하지 않는다.&lt;/li&gt;&lt;/ul&gt; |
+| Case 6-1 | 기존 예약 취소와 새 예약 생성 성공 | &lt;ul&gt;&lt;li&gt;현재 구성원 정보는 변경하지 않는다.&lt;/li&gt;&lt;li&gt;기존 예약자와 새 예약자가 다르면 기존 예약자 대상 변경 이메일을 생성한다.&lt;/li&gt;&lt;li&gt;기본 정보·그룹 및 권한 수정에서 진입한 경우 예약 Modal과 기존 편집창을 닫고, 편집을 열었던 구성원 목록 또는 상세로 돌아간다.&lt;/li&gt;&lt;li&gt;고정근무지·담당근무지 수정에서 진입한 경우 예약 Modal과 근무지 선택 Modal을 닫고, 현재 구성원 상세의 근무 정보 화면으로 돌아간다.&lt;/li&gt;&lt;li&gt;~~성공 Toast 노출 (예약되었습니다. / vc_1291_25)~~ [Update!]&lt;/li&gt;&lt;li&gt;복귀한 화면에서 성공 토스트 노출 (예약되었습니다. / vc_1291_25) [Update!]&lt;/li&gt;&lt;li&gt;편집 작업 종료 시 미저장 경고를 표시하지 않는다.&lt;/li&gt;&lt;/ul&gt; |
 | Case 6-2 | 통신·등록 검증 실패 | &lt;ul&gt;&lt;li&gt;기존 예약을 유지한다.&lt;/li&gt;&lt;li&gt;Modal과 새 입력·날짜를 유지한다.&lt;/li&gt;&lt;li&gt;실패 Toast 노출 (에러가 발생하였습니다. 잠시 후 다시 시도해보세요. / cm_error_tryagain)&lt;/li&gt;&lt;li&gt;다시 제출할 수 있게 한다.&lt;/li&gt;&lt;/ul&gt; |
 | Case 6-3 | 비교 후 기존 예약이 다른 사용자에 의해 변경됨 | &lt;ul&gt;&lt;li&gt;오래된 비교 내용으로 기존 예약 취소·새 예약 생성을 실행하지 않는다.&lt;/li&gt;&lt;li&gt;최신 기존 예약을 자동 재조회한다.&lt;/li&gt;&lt;li&gt;새 입력과 날짜를 유지하고 사용자가 최신 예약과 다시 비교·확정하게 한다.&lt;/li&gt;&lt;li&gt;실패 Toast 노출 (에러가 발생하였습니다. 잠시 후 다시 시도해보세요. / cm_error_tryagain)&lt;/li&gt;&lt;/ul&gt; |
 | Case 6-4 | 현재 수정 권한 없음 | &lt;ul&gt;&lt;li&gt;Modal·새 입력·날짜·기존 예약을 유지한다.&lt;/li&gt;&lt;li&gt;정보 노출은 현재 조회 권한을 따른다.&lt;/li&gt;&lt;li&gt;실패 Toast 노출 (구성원 정보 수정 권한이 없습니다. / cm_deniedmember)&lt;/li&gt;&lt;/ul&gt; |
 | Case 6-5 | 23:00 또는 자정 경과 등으로 날짜 범위 변경 | &lt;ul&gt;&lt;li&gt;기존 예약을 유지한다.&lt;/li&gt;&lt;li&gt;별도 결과 화면 없이 3번 예약 적용일 Input의 범위 오류로 처리한다.&lt;/li&gt;&lt;li&gt;입력값을 유지하고 정상 날짜로 수정할 수 있게 한다.&lt;/li&gt;&lt;/ul&gt; |
 | Case 6-6 | 새 예약의 기본 정보 목표값 중복 | 기존 예약은 그대로 유지하고 예약 모달만 닫는다. 새 입력값과 적용일을 유지하며, 편집 화면의 필드 오류와 실패 토스트는 Case 5-6과 같다. [Update!] |
+| Case 6-7 | [예약] 시 비교했던 예약이 이미 취소됐고, 같은 구성원·같은 수정 범위에 다른 진행 중 예약이 없음 | 현재 수정 권한·목표값·적용일을 다시 검증한다. 유효하면 추가 확인 없이 입력한 내용과 적용일로 신규 예약 한 건을 등록한다. 등록 성공 시 Case 5-1에 따라 기존 화면으로 복귀하고 ‘예약되었습니다.’를 표시한다. [Update!] |
 
 ────────────────────────────────────────
 
@@ -4396,6 +4490,7 @@ Web_dc_11_예약_상세_및_취소.md
 ## 1. [예약 내용](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3078-5394)
 
 - 개별·일괄 어느 경로로 등록했든 예약 상세의 ‘예약 내용’ 표에는 해당 구성원에 대해 예약한 항목명과 목표값만 `정보 | 수정할 내용` 두 열로 표시한다. 예약 후 구성원 정보가 바뀌어도 표에는 같은 예약값을 표시한다.
+- ‘정보’ 열의 예약 항목명은 [예약 항목명 공통 표](../policy/Policy_01_용어_및_처리_단위.md#예약-항목명-다국어-키)를 따른다. [Update!]
 - 표의 행은 개별·일괄 등록 경로와 관계없이 해당 정보 범위의 원래 수정 화면에 있는 필드 순서대로 표시한다.
 - 빈 값은 없음으로 표시하고 여러 값은 콤마로 구분한다. [예약 내용 표 공통 규칙](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3089-5160)에 따라 값이 두 줄을 넘으면 말줄임하고, 해당 셀에 마우스를 올리면 툴팁으로 전체 값을 표시한다.
 - 다른 범위의 예약은 표시하거나 함께 취소하지 않는다.
@@ -4422,8 +4517,11 @@ Web_dc_11_예약_상세_및_취소.md
 
 - 확인 Modal의 바깥 영역 클릭으로 취소·닫기를 수행하지 않는다.
 - [취소 요청 중(S16-2)](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3027-4581)에는 응답을 받을 때까지 [닫기]를 비활성화하고 [취소]는 로딩 상태로 표시해 중복 제출을 차단한다. 확인창을 유지하는 응답이면 로딩을 해제한다.
-- 성공 시 확인·상세창을 닫고 진입 화면으로 돌아가 예약 유무·목록을 갱신한다. 편집 입력은 보존하고 현재 정보는 수정하지 않는다.
+- ~~성공 시 확인·상세창을 닫고 진입 화면으로 돌아가 예약 유무·목록을 갱신한다. 편집 입력은 보존하고 현재 정보는 수정하지 않는다.~~ [Update!]
+- 취소 성공 시 확인·상세창을 닫고 진입 화면의 예약 유무·목록을 갱신한 뒤 성공 토스트를 노출한다 (구성원 정보 수정 예약이 취소되었습니다. / vc_1291_58). 편집 입력은 보존하고 현재 정보는 수정하지 않는다. [Update!]
 - 실패 시 예약과 입력을 유지한다. 통신 오류는 실패 Toast 노출 (에러가 발생하였습니다. 잠시 후 다시 시도해보세요. / cm_error_tryagain), 권한 오류는 실패 Toast 노출 (구성원 정보 수정 권한이 없습니다. / cm_deniedmember)로 안내한다.
+- 통신 오류가 발생하면 취소 확인창(S16)과 그 아래 예약 상세(S15)를 유지한다. [취소] 버튼의 로딩을 해제하고 [닫기] 버튼을 다시 활성화한다. 사용자는 같은 확인창에서 [취소]를 눌러 다시 요청하거나 [닫기]를 눌러 예약 상세로 돌아갈 수 있다. [Update!]
+- 취소 확인창(S16)을 연 뒤 예약 조회 권한은 유지되고 수정 권한만 회수된 경우, [취소] 요청에 권한 오류 토스트를 표시하고 S16만 닫는다. 그 아래 예약 상세(S15)는 조회 전용으로 유지하며 하단에는 [닫기] 버튼만 표시한다. [Update!]
 - 다른 사용자가 예약을 교체했다면 새 예약을 자동 취소하지 않는다. 최신 내용을 다시 조회해 확인받는다.
 - 다른 사람이 취소한 경우 [예약 취소 알림](Email_dc_05_예약_취소_알림.md)을 발송한다. 본인이 취소하면 발송하지 않는다.
 
@@ -4442,7 +4540,8 @@ Web_dc_11_예약_상세_및_취소.md
 
 - 처리 완료는 성공·실패 모두 최종 처리가 끝난 상태다. 완료된 예약을 정상 조회 목록에 계속 표시하는 것이 아니라, 화면을 열어둔 사이 처리가 끝난 경우의 예외 안내다.
 - 이번 요청으로 취소가 수행된 것이 아니므로 취소 성공으로 처리하지 않으며 취소 알림 이메일을 추가 발송하지 않는다.
-- 위 두 Toast 문구의 공통 키는 미정이다.
+- ~~위 두 Toast 문구의 공통 키는 미정이다.~~ [Update!]
+- 실행 중 안내(Case 4-1)에는 `vc_1291_89`를, 처리 완료·이미 취소·새 예약 교체 안내(Case 4-2~4-4)에는 `vc_1291_90`을 사용한다. [Update!]
 
 - 처리 완료·이미 취소·새 예약으로 교체는 같은 [상태 변경 Toast(S16-T2)](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3029-5021) 문구를 사용한다. 실행 중 문구와 확인창 유지 동작은 별도로 유지한다.
 
@@ -4476,6 +4575,7 @@ Web_dc_12_즉시_저장_및_예약_취소.md
 ## 1. [기존 예약과 저장할 내용 비교](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3079-29368)
 
 - 표는 `정보 | 기존 예약 | 저장할 내용` 세 열로 구성한다. 기존 예약에 포함된 항목과 이번에 즉시 수정할 항목을 합쳐 원래 수정 화면의 필드 순서대로 한 번씩 표시한다.
+- 기존 예약과 즉시 저장 내용을 비교할 때 ‘정보’ 열의 항목명은 [예약 항목명 공통 표](../policy/Policy_01_용어_및_처리_단위.md#예약-항목명-다국어-키)를 따른다. [Update!]
 - 기존 예약 열에는 예약대로 적용할 목표값을, 저장할 내용 열에는 지금 저장하면 적용할 목표값을 표시한다.
 - [예약 내용 표 공통 규칙](https://www.figma.com/design/U6f090m4bdJi7krzipXf8l/?node-id=3089-5160)에 따라 각 값 셀은 최대 두 줄까지 표시한다. 두 줄을 넘으면 말줄임하고 해당 셀에 마우스를 올리면 전체 값을 툴팁으로 보여준다.
 - 한쪽에만 있는 정보는 반대쪽에 수정하지 않음, 실제 빈 값은 없음으로 표시한다.
@@ -4500,7 +4600,7 @@ Web_dc_12_즉시_저장_및_예약_취소.md
 | Case 3-3 | 수정 권한 없음 | &lt;ul&gt;&lt;li&gt;실패 Toast 노출 (구성원 정보 수정 권한이 없습니다. / cm_deniedmember)&lt;/li&gt;&lt;li&gt;입력값을 유지한다.&lt;/li&gt;&lt;/ul&gt; |
 | Case 3-4 | 확인한 예약이 새 예약으로 교체됨 | &lt;ul&gt;&lt;li&gt;저장과 취소를 보류하고 입력을 유지한다. 최신 예약자·적용일·목표값으로 비교 내용을 갱신한다.&lt;/li&gt;&lt;li&gt;사용자가 다시 [저장]을 누르면 최신 상태를 재확인한다.&lt;/li&gt;&lt;/ul&gt; |
 | Case 3-5 | 취소할 예약이 0건 | &lt;ul&gt;&lt;li&gt;검증을 통과하면 추가 확인 없이 즉시 저장한다.&lt;/li&gt;&lt;li&gt;이번 저장으로 취소한 예약이 없으므로 취소 알림을 발송하지 않는다.&lt;/li&gt;&lt;/ul&gt; |
-| Case 3-6 | 기존 예약이 이미 실행 중 | &lt;ul&gt;&lt;li&gt;즉시 저장과 예약 취소를 모두 중단하고 수정 입력과 선택을 유지한다.&lt;/li&gt;&lt;li&gt;실패 Toast 노출 (예약된 수정이 처리되고 있어 취소할 수 없습니다.) 공통 키는 [WEB 11의 실행 중 취소 안내](Web_dc_11_예약_상세_및_취소.md#4-취소-요청-시-예약-상태-안내)와 함께 확정한다. 다시 [저장]하면 그때의 권한과 예약 상태를 확인한다.&lt;/li&gt;&lt;/ul&gt; |</pre></dialog>
+| Case 3-6 | 기존 예약이 이미 실행 중 | &lt;ul&gt;&lt;li&gt;즉시 저장과 예약 취소를 모두 중단하고 수정 입력과 선택을 유지한다.&lt;/li&gt;&lt;li&gt;실패 Toast 노출 (예약된 수정이 처리되고 있어 취소할 수 없습니다.)&lt;/li&gt;&lt;li&gt;~~공통 키는 [WEB 11의 실행 중 취소 안내](Web_dc_11_예약_상세_및_취소.md#4-취소-요청-시-예약-상태-안내)와 함께 확정한다.~~ [Update!]&lt;br&gt;[WEB 11의 실행 중 취소 안내](Web_dc_11_예약_상세_및_취소.md#4-취소-요청-시-예약-상태-안내)와 같은 공통 키 `vc_1291_89`를 사용한다. [Update!]&lt;/li&gt;&lt;li&gt;다시 [저장]하면 그때의 권한과 예약 상태를 확인한다.&lt;/li&gt;&lt;/ul&gt; |</pre></dialog>
 <script>
 document.getElementById('export-close-plan').addEventListener('click',()=>document.getElementById('export-plan').close());
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="data:image/"]');if(!a)return;e.preventDefault();const [head,data]=a.href.split(',');const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));const url=URL.createObjectURL(new Blob([bytes],{type:head.slice(5).split(';')[0]}));window.open(url,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(url),60000);});
